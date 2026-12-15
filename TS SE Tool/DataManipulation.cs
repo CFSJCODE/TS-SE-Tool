@@ -141,7 +141,8 @@ namespace TS_SE_Tool
                 if (MainSaveFileInfoData.Version > SupportedSavefileVersionETS2[1])
                 {
                     string dialogCaption = "", dialogText = "";
-                    string[] returnValues = HelpTranslateDialog("UnsupportedVersion");
+                    string[] returnValues = HelpTranslateDialogOrDefault("UnsupportedVersion", "Unsupported save version",
+                        "Save version {0} is newer than the versions this build was tested with.\nUnknown data is kept unchanged.\nDo you want to continue?");
 
                     dialogText = Regex.Unescape(String.Format(returnValues[1], MainSaveFileInfoData.Version));
 
@@ -157,7 +158,8 @@ namespace TS_SE_Tool
                 if (MainSaveFileInfoData.Version < SupportedSavefileVersionETS2[0])
                 {
                     string dialogCaption = "", dialogText = "";
-                    string[] returnValues = HelpTranslateDialog("NoBackwardCompatibility");
+                    string[] returnValues = HelpTranslateDialogOrDefault("NoBackwardCompatibility", "Unsupported save version",
+                        "Save version {0} is older than the oldest version this build supports.");
 
                     dialogText = Regex.Unescape(String.Format(returnValues[1], MainSaveFileInfoData.Version));
 
@@ -872,11 +874,12 @@ namespace TS_SE_Tool
 
                     idx = SiiNunitData.Player.drivers.IndexOf(tmp);
 
+                    if (idx < 0)
+                        continue;
+
                     SiiNunitData.Economy.driver_pool.Add(tmp);
 
-                    SiiNunitData.Player.drivers.RemoveAt(idx);
-                    SiiNunitData.Player.driver_readiness_timer.RemoveAt(idx);
-                    SiiNunitData.Player.driver_quit_warned.RemoveAt(idx);
+                    SiiNunitData.Player.RemoveStaffDriverAt(idx);
 
                     ((Save.Items.Driver_AI)SiiNunitData.SiiNitems[tmp]).SetForDriverPool();
                 }
@@ -905,10 +908,12 @@ namespace TS_SE_Tool
 
                 foreach (string drvrNameless in grg.drivers)
                 {
-                    if (drvrNameless != null && drvrNameless != SiiNunitData.Player.drivers[0])
+                    if (drvrNameless != null && drvrNameless != "null" && drvrNameless != SiiNunitData.Player.drivers[0] &&
+                        SiiNunitData.SiiNitems.TryGetValue(drvrNameless, out dynamic drvrItem) && drvrItem is Driver_AI)
                     {
-                        string grgName = grgNameless.Split('.')[1];
-                        Driver_AI drvr = SiiNunitData.SiiNitems[drvrNameless];
+                        //"garage.berlin" -> "berlin"
+                        string grgName = grgNameless.Substring(grgNameless.IndexOf('.') + 1);
+                        Driver_AI drvr = drvrItem;
 
                         if (String.IsNullOrEmpty(drvr.hometown.Value))
                         {

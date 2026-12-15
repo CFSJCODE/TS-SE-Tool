@@ -91,6 +91,63 @@ namespace TS_SE_Tool.Save.Items
         //v1.49
 
         #endregion
+
+        #region staff arrays
+        //set when the save has driver_flags (savefile 71+)
+        internal bool staff_flags_present { get; set; } = false;
+
+        //player.drivers has parallel per-driver arrays. They must keep the same length as
+        //drivers, otherwise the game ignores the new hire and the driver stays idle forever
+        //(upstream #75, #96). Current saves keep driver_quit_warned empty: flags and
+        //undrivable timers replaced it, so it is only kept in step when it is in use.
+        //Rules follow TruckCraft's staff handling (Apache-2.0, github.com/chrissts/TruckCraft).
+
+        internal void AddStaffDriver(string _driver)
+        {
+            int before = drivers.Count;
+
+            bool flags = staff_flags_present && driver_flags.Count == before;
+            bool undrivable = staff_flags_present && driver_undrivable_truck_timers.Count == before;
+            bool quitWarned = driver_quit_warned.Count == before && !(staff_flags_present && driver_quit_warned.Count == 0);
+
+            drivers.Add(_driver);
+
+            if (driver_readiness_timer.Count == before)
+                driver_readiness_timer.Add(0);
+
+            if (flags)
+                driver_flags.Add(0);
+
+            if (undrivable)
+                driver_undrivable_truck_timers.Add(0);
+
+            if (quitWarned)
+                driver_quit_warned.Add(false);
+        }
+
+        internal void RemoveStaffDriverAt(int _index)
+        {
+            if (_index < 0 || _index >= drivers.Count)
+                return;
+
+            int before = drivers.Count;
+
+            drivers.RemoveAt(_index);
+
+            if (driver_readiness_timer.Count == before)
+                driver_readiness_timer.RemoveAt(_index);
+
+            if (driver_flags.Count == before)
+                driver_flags.RemoveAt(_index);
+
+            if (driver_undrivable_truck_timers.Count == before)
+                driver_undrivable_truck_timers.RemoveAt(_index);
+
+            if (driver_quit_warned.Count == before)
+                driver_quit_warned.RemoveAt(_index);
+        }
+        #endregion
+
         internal Player()
         { }
 
@@ -391,6 +448,7 @@ namespace TS_SE_Tool.Save.Items
 
                         case "driver_flags":
                             {
+                                staff_flags_present = true;
                                 driver_flags.Capacity = int.Parse(dataLine);
                                 break;
                             }

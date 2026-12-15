@@ -41,7 +41,7 @@ namespace TS_SE_Tool.Save.Items
 
         //trailing array index, e.g. "companies[17]" -> base "companies"
         private static readonly Regex ArrayIndex =
-            new Regex(@"\[\d+\]$", RegexOptions.Compiled);
+            new Regex(@"\[\d*\]$", RegexOptions.Compiled);
 
         /// <summary>
         /// Tag of an attribute line, or null when the line carries no attribute.
@@ -185,12 +185,57 @@ namespace TS_SE_Tool.Save.Items
             List<string> merged = new List<string>();
             HashSet<string> consumed = new HashSet<string>();
 
+            //Arrays whose size line ("name: N") the tool re-emitted are owned by the tool:
+            //its element list is authoritative. Keeping original "name[i]" lines the tool
+            //no longer emits would leave a size that disagrees with the element count
+            //(e.g. wheels_wear: 0 followed by six wheels_wear[i] lines), which the game
+            //rejects - the trailer chain and its cargo were lost that way (upstream #140).
+            HashSet<string> ownedArrays = new HashSet<string>();
+
+            foreach (string tag in generatedOrder)
+            {
+                string baseTag = BaseTagOf(tag);
+
+                if (baseTag != tag && generated.ContainsKey(baseTag))
+                    ownedArrays.Add(baseTag);
+            }
+
+            foreach (string tag in originalTags)
+            {
+                string baseTag = BaseTagOf(tag);
+
+                if (baseTag != tag && generated.ContainsKey(baseTag))
+                    ownedArrays.Add(baseTag);
+            }
+
             //1. walk the original body, substituting values the tool re-emitted
             foreach (string line in _originalBody)
             {
                 string tag = TagOf(line);
 
-                if (tag != null && generated.ContainsKey(tag))
+                if (tag != null && ownedArrays.Contains(BaseTagOf(tag)))
+                {
+                    string baseTag = BaseTagOf(tag);
+
+                    if (tag != baseTag)
+                        continue; //elements are written together with the size line
+
+                    if (consumed.Contains(baseTag))
+                        continue;
+
+                    merged.Add(generated[baseTag]);
+                    consumed.Add(baseTag);
+
+                    foreach (string elementTag in generatedOrder)
+                    {
+                        if (elementTag != baseTag && BaseTagOf(elementTag) == baseTag)
+                        {
+                            merged.Add(generated[elementTag]);
+                            consumed.Add(elementTag);
+                        }
+                    }
+                }
+                else if (tag != null && generated.ContainsKey(tag))
                 {
                     merged.Add(generated[tag]);
                     consumed.Add(tag);

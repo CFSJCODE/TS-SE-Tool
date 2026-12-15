@@ -853,12 +853,37 @@ namespace TS_SE_Tool
                 return;
             }
 
+            //The loader threw, or it never produced data: show why instead of crashing
+            //on a null SiiNunitData (upstream #121).
+            if (e.Error != null || SiiNunitData == null)
+            {
+                string details = e.Error != null ? DescribeException(e.Error) : "Save data was not created.";
+
+                IO_Utilities.ErrorLogWriter("Error during Loading save file" + Environment.NewLine + details);
+
+                SetDefaultValues(false);
+                ToggleMainControlsAccess(true);
+                ToggleControlsAccess(false);
+                toolStripProgressBarMain.Value = 0;
+
+                MessageBox.Show("Something went wrong while loading the save file." + Environment.NewLine + Environment.NewLine +
+                    details + Environment.NewLine + Environment.NewLine +
+                    "Full details were appended to errorlog.log",
+                    "Error during Loading save file", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                return;
+            }
+
+            //Unknown blocks are kept verbatim and written back unchanged, so they do not
+            //stop editing. Newer game versions add blocks often (upstream #144, #145):
+            //log them instead of interrupting the user with a dialog every load.
             if (SiiNunitData.UnidentifiedBlocks.Count > 0)
             {
-                MessageBox.Show("Some of the blocks in save file was not recognized and it may affect Program behavior." + Environment.NewLine + Environment.NewLine +
-                    "Please contact Developer via e-mail <" + Utilities.Web_Utilities.External.linkMailDeveloper + ">" + Environment.NewLine + Environment.NewLine +
-                    "Information can be found in error.log file.",
-                    "Unidentified blocks in save file", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                IO_Utilities.LogWriter("Save | " + SiiNunitData.UnidentifiedBlocks.Count +
+                    " block(s) of unknown type were kept unchanged. Details in errorlog.log");
+
+                UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Info, "Save loaded. " +
+                    SiiNunitData.UnidentifiedBlocks.Count + " unknown block(s) will be kept unchanged.");
             }
 
             SiiNunitData.NamelessControlList.Sort();
@@ -1041,15 +1066,93 @@ namespace TS_SE_Tool
         {
             string tempPath = _path + ".tsset_tmp";
 
-            using (StreamWriter writer = new StreamWriter(tempPath, false))
+            try
             {
-                writer.Write(_content);
+                using (StreamWriter writer = new StreamWriter(tempPath, false))
+                {
+                    writer.Write(_content);
+                }
+
+                if (File.Exists(_path))
+                {
+                    //Cloud sync clients and some installers leave save files read-only,
+                    //which made every write fail with "Access ... is denied" (upstream #62).
+                    FileAttributes attributes = File.GetAttributes(_path);
+
+                    if ((attributes & FileAttributes.ReadOnly) != 0)
+                        File.SetAttributes(_path, attributes & ~FileAttributes.ReadOnly);
+
+                    File.Delete(_path);
+                }
+
+                File.Move(tempPath, _path);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                if (File.Exists(tempPath))
+                    try { File.Delete(tempPath); } catch { }
+
+                throw new UnauthorizedAccessException("Windows refused to write " + _path + "." + Environment.NewLine +
+                    "Close the game, pause OneDrive / Steam Cloud sync for the profile folder, or run the tool with permissions for that folder.", ex);
+            }
+        }
+
+        //Recovery copy of the files a write replaces, kept outside the game's folders so the
+        //game never lists it as a save. The newest 10 per save are kept.
+        //Idea from TruckCraft's recovery snapshots (Apache-2.0, github.com/chrissts/TruckCraft).
+        private string CreateRecoverySnapshot(params string[] _files)
+        {
+            try
+            {
+                string saveName = new DirectoryInfo(Globals.SelectedSavePath).Name;
+                string profileName = new DirectoryInfo(Globals.SelectedProfilePath).Name;
+
+                string saveRoot = Path.Combine(Directory.GetCurrentDirectory(), "backups", GameType ?? "game", profileName, saveName);
+                string snapshot = Path.Combine(saveRoot, DateTime.Now.ToString("yyyyMMdd-HHmmss"));
+
+                Directory.CreateDirectory(snapshot);
+
+                foreach (string file in _files)
+                {
+                    if (File.Exists(file))
+                        File.Copy(file, Path.Combine(snapshot, Path.GetFileName(file)), true);
+                }
+
+                foreach (DirectoryInfo old in new DirectoryInfo(saveRoot).GetDirectories().OrderByDescending(x => x.Name).Skip(10))
+                {
+                    try { old.Delete(true); } catch { }
+                }
+
+                IO_Utilities.LogWriter("Recovery snapshot created in " + snapshot);
+
+                return snapshot;
+            }
+            catch (Exception ex)
+            {
+                //a failed snapshot must not block saving - game_backup.sii still exists
+                IO_Utilities.ErrorLogWriter("Recovery snapshot failed" + Environment.NewLine + ex.ToString());
+
+                return null;
+            }
+        }
+
+        private static void CopyIfExists(string _source, string _destination)
+        {
+            if (!File.Exists(_source))
+            {
+                IO_Utilities.LogWriter("Backup skipped, file not found: " + _source);
+                return;
             }
 
-            if (File.Exists(_path))
-                File.Delete(_path);
+            if (File.Exists(_destination))
+            {
+                FileAttributes attributes = File.GetAttributes(_destination);
 
-            File.Move(tempPath, _path);
+                if ((attributes & FileAttributes.ReadOnly) != 0)
+                    File.SetAttributes(_destination, attributes & ~FileAttributes.ReadOnly);
+            }
+
+            File.Copy(_source, _destination, true);
         }
 
         //button_save_file
@@ -1104,9 +1207,13 @@ namespace TS_SE_Tool
                 string SiiInfoPathBackup = Globals.SelectedSavePath + "\\info_backup.sii";
                 string SiiSavePathBackup = Globals.SelectedSavePath + "\\game_backup.sii";
 
-                File.Copy(ProfileFolderPath, ProfileFolderPathBackup, true);
-                File.Copy(SiiInfoPath, SiiInfoPathBackup, true);
-                File.Copy(SiiSavePath, SiiSavePathBackup, true);
+                CreateRecoverySnapshot(ProfileFolderPath, SiiInfoPath, SiiSavePath);
+
+                //a profile or info file can be missing (e.g. after a cloud sync) - do not
+                //abort the whole write on a missing source (upstream #72)
+                CopyIfExists(ProfileFolderPath, ProfileFolderPathBackup);
+                CopyIfExists(SiiInfoPath, SiiInfoPathBackup);
+                CopyIfExists(SiiSavePath, SiiSavePathBackup);
 
                 //Write Profile data
                 if (profileText != null)

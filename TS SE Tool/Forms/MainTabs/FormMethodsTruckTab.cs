@@ -329,16 +329,17 @@ namespace TS_SE_Tool
                     tmpTruckState = 2;
 
                     //Garage
-                    tmpGarageName = GaragesList.Find(x => x.Vehicles.Contains(truckNameless)).GarageNameTranslated;
+                    //a bought truck is not always parked in a garage (upstream #104)
+                    tmpGarageName = GaragesList.Find(x => x.Vehicles.Contains(truckNameless))?.GarageNameTranslated ?? "";
                 }
 
                 //Brand
                 foreach (string accLink in UserTruck.Value.TruckMainData.accessories)
                 {
-                    if (!String.IsNullOrEmpty(accLink))
-                        if (SiiNunitData.SiiNitems[accLink].GetType().Name == "Vehicle_Accessory")
+                    if (!String.IsNullOrEmpty(accLink) && SiiNunitData.SiiNitems.TryGetValue(accLink, out dynamic accItem))
+                        if (accItem is Save.Items.Vehicle_Accessory)
                         {
-                            var tmpAcc = (Save.Items.Vehicle_Accessory) SiiNunitData.SiiNitems[accLink];
+                            var tmpAcc = (Save.Items.Vehicle_Accessory) accItem;
 
                             if (tmpAcc.accType == "basepart")
                             {
@@ -384,7 +385,7 @@ namespace TS_SE_Tool
                 }
 
                 //Driver
-                Garages tmpGrg = GaragesList.Where(tX => tX.Vehicles.Contains(truckNameless))?.SingleOrDefault() ?? null;
+                Garages tmpGrg = GaragesList.FirstOrDefault(tX => tX.Vehicles.Contains(truckNameless));
 
                 if (tmpGrg != null)
                 {
@@ -392,12 +393,12 @@ namespace TS_SE_Tool
                 }
                 else
                 {
-                    tmpDriverName = UserDriverDictionary.Where(tX => tX.Value.AssignedTruck == truckNameless)?.SingleOrDefault().Key ?? "null";
+                    tmpDriverName = UserDriverDictionary.FirstOrDefault(tX => tX.Value.AssignedTruck == truckNameless).Key ?? "null";
                 }
 
                 if (!String.IsNullOrEmpty(tmpDriverName) && tmpDriverName != "null")
                 {
-                    if (SiiNunitData.Player.drivers[0] == tmpDriverName || tmpTruckType == 0)
+                    if ((SiiNunitData.Player.drivers.Count > 0 && SiiNunitData.Player.drivers[0] == tmpDriverName) || tmpTruckType == 0)
                     {
                         tmpDriverName = "> " + Utilities.TextUtilities.FromHexToString(Globals.SelectedProfile);
                     }
@@ -966,13 +967,13 @@ namespace TS_SE_Tool
             SelectedUserCompanyTruck.TruckMainData.transmission_wear = 0;
             SelectedUserCompanyTruck.TruckMainData.chassis_wear = 0;
             SelectedUserCompanyTruck.TruckMainData.cabin_wear = 0;
-            SelectedUserCompanyTruck.TruckMainData.wheels_wear = new List<Save.DataFormat.SCS_Float>();
+            SelectedUserCompanyTruck.TruckMainData.wheels_wear = ZeroedWear(SelectedUserCompanyTruck.TruckMainData.wheels_wear);
 
             SelectedUserCompanyTruck.TruckMainData.engine_wear_unfixable = 0;
             SelectedUserCompanyTruck.TruckMainData.transmission_wear_unfixable = 0;
             SelectedUserCompanyTruck.TruckMainData.chassis_wear_unfixable = 0;
             SelectedUserCompanyTruck.TruckMainData.cabin_wear_unfixable = 0;
-            SelectedUserCompanyTruck.TruckMainData.wheels_wear_unfixable = new List<Save.DataFormat.SCS_Float>();
+            SelectedUserCompanyTruck.TruckMainData.wheels_wear_unfixable = ZeroedWear(SelectedUserCompanyTruck.TruckMainData.wheels_wear_unfixable);
 
             SelectedUserCompanyTruck.TruckMainData.integrity_odometer = 0;
             SelectedUserCompanyTruck.TruckMainData.integrity_odometer_float_part = 0;
@@ -1013,8 +1014,8 @@ namespace TS_SE_Tool
                     SelectedUserCompanyTruck.TruckMainData.cabin_wear_unfixable = 0;
                     break;
                 case 4:
-                    SelectedUserCompanyTruck.TruckMainData.wheels_wear = new List<Save.DataFormat.SCS_Float>();
-                    SelectedUserCompanyTruck.TruckMainData.wheels_wear_unfixable = new List<Save.DataFormat.SCS_Float>();
+                    SelectedUserCompanyTruck.TruckMainData.wheels_wear = ZeroedWear(SelectedUserCompanyTruck.TruckMainData.wheels_wear);
+                    SelectedUserCompanyTruck.TruckMainData.wheels_wear_unfixable = ZeroedWear(SelectedUserCompanyTruck.TruckMainData.wheels_wear_unfixable);
                     break;
             }
 

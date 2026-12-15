@@ -36,6 +36,55 @@ namespace TS_SE_Tool
             buttonUserCompanyGaragesManage.Text = "";
             buttonUserCompanyGaragesManage.BackgroundImage = CustomizeImg;
             buttonUserCompanyGaragesManage.BackgroundImageLayout = ImageLayout.Center;
+
+            AddSelectAllHelpers(listBoxGarages);
+            AddSelectAllHelpers(listBoxVisitedCities);
+        }
+
+        //Select / unselect every garage or city at once (upstream PR #103 by its author,
+        //reworked as a context menu + Ctrl+A / Esc so the tab layout stays unchanged).
+        private void AddSelectAllHelpers(ListBox _listBox)
+        {
+            ContextMenuStrip menu = new ContextMenuStrip();
+
+            ToolStripMenuItem selectAll = new ToolStripMenuItem("Select all", null, (s, e) => SetAllSelected(_listBox, true));
+            selectAll.ShortcutKeyDisplayString = "Ctrl+A";
+
+            ToolStripMenuItem unselectAll = new ToolStripMenuItem("Unselect all", null, (s, e) => SetAllSelected(_listBox, false));
+            unselectAll.ShortcutKeyDisplayString = "Esc";
+
+            menu.Items.Add(selectAll);
+            menu.Items.Add(unselectAll);
+
+            _listBox.ContextMenuStrip = menu;
+
+            _listBox.KeyDown += (s, e) =>
+            {
+                if (e.Control && e.KeyCode == Keys.A)
+                {
+                    SetAllSelected(_listBox, true);
+                    e.Handled = e.SuppressKeyPress = true;
+                }
+                else if (e.KeyCode == Keys.Escape)
+                {
+                    SetAllSelected(_listBox, false);
+                    e.Handled = e.SuppressKeyPress = true;
+                }
+            };
+        }
+
+        private static void SetAllSelected(ListBox _listBox, bool _selected)
+        {
+            if (_listBox.SelectionMode == SelectionMode.None || _listBox.SelectionMode == SelectionMode.One)
+                return;
+
+            _listBox.BeginUpdate();
+
+            for (int i = 0; i < _listBox.Items.Count; i++)
+                _listBox.SetSelected(i, _selected);
+
+            _listBox.TopIndex = 0;
+            _listBox.EndUpdate();
         }
 
         private void tableLayoutPanel2_EnabledChanged(object sender, EventArgs e)
@@ -1285,9 +1334,7 @@ namespace TS_SE_Tool
                         extraVehicles.Add(null);
                     }
 
-                    SiiNunitData.Player.drivers.Add(item.driverNameless);
-                    SiiNunitData.Player.driver_quit_warned.Add(false);
-                    SiiNunitData.Player.driver_readiness_timer.Add(0);
+                    SiiNunitData.Player.AddStaffDriver(item.driverNameless);
 
                     if (item.state == Driver.driverState.FreeDriver)
                         SiiNunitData.Economy.driver_pool.Remove(item.driverNameless);
@@ -1326,7 +1373,7 @@ namespace TS_SE_Tool
                         extraVehicles.RemoveAt(idx);
                     }
 
-                    Garages tmpGarage = GaragesList.Where(x => x.Drivers.Contains(item.driverNameless)).SingleOrDefault();
+                    Garages tmpGarage = GaragesList.FirstOrDefault(x => x.Drivers.Contains(item.driverNameless));
 
                     if (tmpGarage != null)
                     {
@@ -1339,17 +1386,18 @@ namespace TS_SE_Tool
 
                     // Get driver job
                     string driverJobNameless = ((Save.Items.Driver_AI)SiiNunitData.SiiNitems[item.driverNameless]).driver_job;
-                    Save.Items.Job_Info driverJobInfo = (Save.Items.Job_Info)SiiNunitData.SiiNitems[driverJobNameless];
+                    Save.Items.Job_Info driverJobInfo = null;
+
+                    if (driverJobNameless != null && SiiNunitData.SiiNitems.TryGetValue(driverJobNameless, out dynamic jobItem))
+                        driverJobInfo = jobItem as Save.Items.Job_Info;
 
                     // Check if job is active
 
-                    if (driverJobInfo.cargo == "null")
+                    if (driverJobInfo == null || driverJobInfo.cargo == "null")
                     {
                         int drvrIdx = SiiNunitData.Player.drivers.IndexOf(item.driverNameless);
 
-                        SiiNunitData.Player.drivers.RemoveAt(drvrIdx);
-                        SiiNunitData.Player.driver_quit_warned.RemoveAt(drvrIdx);
-                        SiiNunitData.Player.driver_readiness_timer.RemoveAt(drvrIdx);
+                        SiiNunitData.Player.RemoveStaffDriverAt(drvrIdx);
 
                         SiiNunitData.Economy.driver_pool.Add(item.driverNameless);
 

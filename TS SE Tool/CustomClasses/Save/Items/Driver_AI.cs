@@ -335,7 +335,7 @@ namespace TS_SE_Tool.Save.Items
             slot_truck_mass = 10000;
 
             adopted_trailer = "null";
-            assigned_truck = "null";
+            assigned_trailer = "null";
 
             old_hometown = "";
         }

@@ -350,11 +350,11 @@ namespace TS_SE_Tool
                     }
 
                     //Driver
-                    tmpDriverName = UserDriverDictionary.Where(x => x.Value.AssignedTrailer == trailerNameless)?.SingleOrDefault().Key ?? "null";
+                    tmpDriverName = UserDriverDictionary.FirstOrDefault(x => x.Value.AssignedTrailer == trailerNameless).Key ?? "null";
 
                     if (!String.IsNullOrEmpty(tmpDriverName) && tmpDriverName != "null")
                     {
-                        if (SiiNunitData.Player.drivers[0] == tmpDriverName)
+                        if (SiiNunitData.Player.drivers.Count > 0 && SiiNunitData.Player.drivers[0] == tmpDriverName)
                         {
                             tmpDriverName = "> " + Utilities.TextUtilities.FromHexToString(Globals.SelectedProfile);
                         }
@@ -927,11 +927,11 @@ namespace TS_SE_Tool
                 selectedTrailerData.cargo_damage = 0;
                 selectedTrailerData.trailer_body_wear = 0;
                 selectedTrailerData.chassis_wear = 0;
-                selectedTrailerData.wheels_wear = new List<Save.DataFormat.SCS_Float>();
+                selectedTrailerData.wheels_wear = ZeroedWear(selectedTrailerData.wheels_wear);
 
                 selectedTrailerData.trailer_body_wear_unfixable = 0;
                 selectedTrailerData.chassis_wear_unfixable = 0;
-                selectedTrailerData.wheels_wear_unfixable = new List<Save.DataFormat.SCS_Float>();
+                selectedTrailerData.wheels_wear_unfixable = ZeroedWear(selectedTrailerData.wheels_wear_unfixable);
 
                 selectedTrailerData.integrity_odometer = 0;
                 selectedTrailerData.integrity_odometer_float_part = 0;
@@ -999,8 +999,8 @@ namespace TS_SE_Tool
                         break;
 
                     case 3:
-                        selectedTrailerData.wheels_wear = new List<Save.DataFormat.SCS_Float>();
-                        selectedTrailerData.wheels_wear_unfixable = new List<Save.DataFormat.SCS_Float>();
+                        selectedTrailerData.wheels_wear = ZeroedWear(selectedTrailerData.wheels_wear);
+                        selectedTrailerData.wheels_wear_unfixable = ZeroedWear(selectedTrailerData.wheels_wear_unfixable);
                         break;
                 }
 
