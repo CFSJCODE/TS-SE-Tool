@@ -1,6 +1,8 @@
 # TS SET
 Truck Simulator Save Editor Tool
 
+Maintained fork of [LIPtoH/TS-SE-Tool](https://github.com/LIPtoH/TS-SE-Tool). See [CHANGELOG.md](CHANGELOG.md) for what changed.
+
 ## Description
 Small tool for editing save files of Euro Truck Simulator 2 and American Truck Simulator.
 

@@ -31,6 +31,7 @@ using System.IO;
 using System.Threading;
 using System.Net.Mime;
 using System.Security.Cryptography;
+using System.Text.RegularExpressions;
 using TS_SE_Tool.Utilities;
 using System.Security.Policy;
 
@@ -52,10 +53,22 @@ namespace TS_SE_Tool.Utilities
 
         internal string linkSCSforum = "https://forum.scssoft.com/viewtopic.php?f=34&t=266092";
         internal string linkTMPforum = "https://forum.truckersmp.com/index.php?/topic/79561-ts-saveeditor-tool";
-        internal string linkGithub = "https://github.com/LIPtoH/TS-SE-Tool";
+        internal string linkGithub = "https://github.com/CFSJCODE/TS-SE-Tool";
+        internal string linkGithubOriginal = "https://github.com/LIPtoH/TS-SE-Tool";
 
-        internal string linkGithubReleases = "https://github.com/LIPtoH/TS-SE-Tool/releases";
-        internal string linkGithubReleasesLatest = "https://github.com/LIPtoH/TS-SE-Tool/releases/latest";
+        internal string linkGithubReleases = "https://github.com/CFSJCODE/TS-SE-Tool/releases";
+        internal string linkGithubReleasesLatest = "https://github.com/CFSJCODE/TS-SE-Tool/releases/latest";
+
+        //Update check of the maintained fork: GitHub "latest release" API. The release must carry
+        //an asset named "TS.SE.Tool.<version>.zip" (same layout as the original releases).
+        internal string linkGithubApiLatestRelease = "https://api.github.com/repos/CFSJCODE/TS-SE-Tool/releases/latest";
+
+        //Filled by GetLatestVersionData(): direct download link of the release zip.
+        internal string linkLatestReleaseAsset = null;
+
+        private static readonly Regex ReleaseTagRegex = new Regex("\"tag_name\"\\s*:\\s*\"v?(?<v>[0-9.]+)\"", RegexOptions.Compiled);
+        private static readonly Regex ReleaseDateRegex = new Regex("\"published_at\"\\s*:\\s*\"(?<d>[^\"]+)\"", RegexOptions.Compiled);
+        private static readonly Regex ReleaseAssetRegex = new Regex("\"browser_download_url\"\\s*:\\s*\"(?<u>[^\"]*/TS\\.SE\\.Tool\\.[0-9.]+\\.zip)\"", RegexOptions.Compiled);
 
         private static System.Timers.Timer aTimer;
         private static byte atimerCounter = 0;
@@ -101,33 +114,46 @@ namespace TS_SE_Tool.Utilities
             }
         }
 
+        /// <summary>
+        /// Returns "TS.SE.Tool.&lt;version&gt;.zip\t&lt;date&gt;" for the latest release of the maintained
+        /// fork, or null. The original author's endpoints (linkCheckVersion*) are no longer queried:
+        /// they would offer the unmaintained upstream build as an "update" and replace the fork.
+        /// </summary>
         private string GetLatestVersionData()
         {
-            string result = null;
+            linkLatestReleaseAsset = null;
 
-            foreach(string url in new[] { linkCheckVersion, linkCheckVersion2 })
+            try
             {
-                
-                bool available = RemoteFileExists(url);
+                //.NET 4.7.2 on older Windows may not offer TLS 1.2 by default - GitHub requires it
+                ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
 
-                if (available)
+                using (WebClientWithTO client = new WebClientWithTO())
                 {
-                    using (WebClientWithTO client = new WebClientWithTO())
-                    {
-                        client.Timeout_S = 10;
+                    client.Timeout_S = 10;
+                    client.Headers[HttpRequestHeader.UserAgent] = "TS-SE-Tool/" + AssemblyData.AssemblyVersion;
+                    client.Headers[HttpRequestHeader.Accept] = "application/vnd.github+json";
 
-                        try
-                        {
-                            result = client.DownloadString(url);
-                        }
-                        catch { }
+                    string json = client.DownloadString(linkGithubApiLatestRelease);
 
-                        client.Dispose();
-                    }
+                    Match tag = ReleaseTagRegex.Match(json);
+                    Match asset = ReleaseAssetRegex.Match(json);
+
+                    if (!tag.Success || !asset.Success)
+                        return null;
+
+                    linkLatestReleaseAsset = asset.Groups["u"].Value;
+
+                    Match date = ReleaseDateRegex.Match(json);
+
+                    return "TS.SE.Tool." + tag.Groups["v"].Value + ".zip\t" + (date.Success ? date.Groups["d"].Value : "-");
                 }
             }
-
-            return result;
+            catch (Exception ex)
+            {
+                IO_Utilities.ErrorLogWriter("Update check failed: " + ex.Message);
+                return null;
+            }
         }
 
         internal bool? CheckNewVersionStatus(string[] _NewVersion)

@@ -291,26 +291,28 @@ namespace TS_SE_Tool
 
                 var filename = Directory.GetCurrentDirectory() + @"\updater\ts.set.newversion.zip";
 
-                foreach (string url in new[] { Web_Utilities.External.linkDownloadVersion, Web_Utilities.External.linkDownloadVersion2 })
-                {
-                    bool available =  Web_Utilities.External.RemoteFileExists(url);
+                //zip of the latest release of the maintained fork, found by the update check
+                string url = Web_Utilities.External.linkLatestReleaseAsset;
 
-                    if (available)
+                if (string.IsNullOrEmpty(url))
+                {
+                    Process.Start(Web_Utilities.External.linkGithubReleasesLatest);
+                    return;
+                }
+
+                try
+                {
+                    using (Web_Utilities.WebClientWithTO webClient = new Web_Utilities.WebClientWithTO())
                     {
-                        try
-                        {
-                            using (Web_Utilities.WebClientWithTO webClient = new Web_Utilities.WebClientWithTO())
-                            {
-                                webClient.DownloadProgressChanged += new DownloadProgressChangedEventHandler(client_DownloadProgressChanged);
-                                webClient.DownloadFileCompleted += new AsyncCompletedEventHandler(client_DownloadFileCompleted);
-                                webClient.DownloadFile(new Uri(url), filename); //DownloadFileTaskAsync
-                            }
-                        }
-                        catch (Exception ex)
-                        {
-                            MessageBox.Show(ex.Message);
-                        }
+                        webClient.Headers[HttpRequestHeader.UserAgent] = "TS-SE-Tool/" + AssemblyData.AssemblyVersion;
+                        webClient.DownloadProgressChanged += new DownloadProgressChangedEventHandler(client_DownloadProgressChanged);
+                        webClient.DownloadFileCompleted += new AsyncCompletedEventHandler(client_DownloadFileCompleted);
+                        webClient.DownloadFile(new Uri(url), filename); //DownloadFileTaskAsync
                     }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
                 }
 
             });
