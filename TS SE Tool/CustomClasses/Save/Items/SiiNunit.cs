@@ -409,6 +409,16 @@ namespace TS_SE_Tool.Save.Items
                         return new Flare_blink(_input);
                     }
 
+                //v1.62 - known blocks this tool does not edit. They are kept and written back
+                //verbatim, so they must not be reported as unidentified.
+
+                case "player_vehicles":
+                case "car_job_log":
+                case "car_job_generator":
+                    {
+                        return new Unidentified(_input.ToList());
+                    }
+
                 default:
                     {
                         List<string> tmpNewBlockLines = _input.ToList();
