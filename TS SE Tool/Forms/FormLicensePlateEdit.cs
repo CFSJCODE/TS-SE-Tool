@@ -20,6 +20,7 @@ namespace TS_SE_Tool
         public FormLicensePlateEdit(string _licenseplatetext)
         {
             InitializeComponent();
+            Utilities.UiTheme.Apply(this);
 
             this.Icon = Utilities.Graphics_TSSET.IconFromImage(MainForm.ProgUIImgsDict["Settings"]);
 
@@ -108,13 +109,13 @@ namespace TS_SE_Tool
             string leftText = sb.ToString();
 
             sb = new StringBuilder();
-            sb.AppendLine("Color in HEX Format ABGR");
-            sb.AppendLine("Font scale");
-            sb.AppendLine("Offset Next symbols & images");
-            sb.AppendLine("Add Image with possible Scaling");
-            sb.AppendLine("Place Symbols in columns with offset");
-            sb.AppendLine("Upper & Lower index");
-            sb.AppendLine("Start over to Change column (align) or make Multilayer plate");
+            sb.AppendLine("Cor em HEX no formato ABGR");
+            sb.AppendLine("Escala da fonte");
+            sb.AppendLine("Deslocar próximos símbolos e imagens");
+            sb.AppendLine("Adicionar imagem com escala opcional");
+            sb.AppendLine("Posicionar símbolos em colunas com deslocamento");
+            sb.AppendLine("Sobrescrito e subscrito");
+            sb.AppendLine("Recomeçar para mudar a coluna (alinhamento) ou criar placa com várias camadas");
 
             string rightText = sb.ToString();
 
@@ -139,9 +140,9 @@ namespace TS_SE_Tool
         private void ToggleTagHelpText()
         {
             if (WindowsSizeState)
-                buttonShowTagHelp.Text = "Expand help";
+                buttonShowTagHelp.Text = "Mostrar ajuda";
             else
-                buttonShowTagHelp.Text = "Collapse help";
+                buttonShowTagHelp.Text = "Ocultar ajuda";
         }
 
         private void textBoxLicensePlateNumber_TextChanged(object sender, EventArgs e)

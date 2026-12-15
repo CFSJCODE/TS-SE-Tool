@@ -47,10 +47,10 @@ namespace TS_SE_Tool
         {
             ContextMenuStrip menu = new ContextMenuStrip();
 
-            ToolStripMenuItem selectAll = new ToolStripMenuItem("Select all", null, (s, e) => SetAllSelected(_listBox, true));
+            ToolStripMenuItem selectAll = new ToolStripMenuItem("Selecionar tudo", null, (s, e) => SetAllSelected(_listBox, true));
             selectAll.ShortcutKeyDisplayString = "Ctrl+A";
 
-            ToolStripMenuItem unselectAll = new ToolStripMenuItem("Unselect all", null, (s, e) => SetAllSelected(_listBox, false));
+            ToolStripMenuItem unselectAll = new ToolStripMenuItem("Desmarcar tudo", null, (s, e) => SetAllSelected(_listBox, false));
             unselectAll.ShortcutKeyDisplayString = "Esc";
 
             menu.Items.Add(selectAll);
@@ -285,7 +285,7 @@ namespace TS_SE_Tool
                 if (txtbx.TextLength == 0)
                 {
                     // Cancel the event and select the text to be corrected by the user.
-                    MessageBox.Show("Company name is empty." + Environment.NewLine + "It must contain at least 1 letter. ", "Company name", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("O nome da empresa está vazio." + Environment.NewLine + "Ele precisa ter pelo menos 1 letra. ", "Nome da empresa", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     e.Cancel = true;
                 }
         }

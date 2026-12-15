@@ -118,7 +118,7 @@
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(84, 29);
             this.buttonCancel.TabIndex = 0;
-            this.buttonCancel.Text = "Cancel";
+            this.buttonCancel.Text = "Cancelar";
             this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
@@ -141,7 +141,7 @@
             this.labelLicensePlate.Name = "labelLicensePlate";
             this.labelLicensePlate.Size = new System.Drawing.Size(71, 13);
             this.labelLicensePlate.TabIndex = 5;
-            this.labelLicensePlate.Text = "License Plate";
+            this.labelLicensePlate.Text = "Placa";
             // 
             // labelCountry
             // 
@@ -151,7 +151,7 @@
             this.labelCountry.Name = "labelCountry";
             this.labelCountry.Size = new System.Drawing.Size(43, 13);
             this.labelCountry.TabIndex = 6;
-            this.labelCountry.Text = "Country";
+            this.labelCountry.Text = "País";
             // 
             // labelLicensePlateTagsHelp
             // 
@@ -169,7 +169,7 @@
             this.buttonShowTagHelp.Name = "buttonShowTagHelp";
             this.buttonShowTagHelp.Size = new System.Drawing.Size(128, 29);
             this.buttonShowTagHelp.TabIndex = 8;
-            this.buttonShowTagHelp.Text = "Expand help";
+            this.buttonShowTagHelp.Text = "Mostrar ajuda";
             this.buttonShowTagHelp.UseVisualStyleBackColor = true;
             this.buttonShowTagHelp.Click += new System.EventHandler(this.buttonShowTagHelp_Click);
             // 
@@ -193,7 +193,7 @@
             this.labelLicensePlateTagsHelp2.Name = "labelLicensePlateTagsHelp2";
             this.labelLicensePlateTagsHelp2.Size = new System.Drawing.Size(60, 13);
             this.labelLicensePlateTagsHelp2.TabIndex = 8;
-            this.labelLicensePlateTagsHelp2.Text = "Description";
+            this.labelLicensePlateTagsHelp2.Text = "Descrição";
             this.labelLicensePlateTagsHelp2.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // FormLicensePlateEdit

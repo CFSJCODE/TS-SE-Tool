@@ -165,7 +165,7 @@ namespace TS_SE_Tool
             //label
             Label labelPlate = new Label();
             labelPlate.Name = "labelUserTrailerLicensePlate";
-            labelPlate.Text = "License plate";
+            labelPlate.Text = "Placa";
             labelPlate.Margin = new Padding(0);
             labelPlate.Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top | AnchorStyles.Bottom;
             labelPlate.TextAlign = ContentAlignment.MiddleCenter;

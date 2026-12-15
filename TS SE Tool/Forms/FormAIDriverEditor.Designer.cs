@@ -68,7 +68,7 @@
             this.labelDriverName.Name = "labelDriverName";
             this.labelDriverName.Size = new System.Drawing.Size(71, 45);
             this.labelDriverName.TabIndex = 37;
-            this.labelDriverName.Text = "Driver name:";
+            this.labelDriverName.Text = "Nome do motorista:";
             this.labelDriverName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // groupBoxDriverSkill
@@ -79,7 +79,7 @@
             this.groupBoxDriverSkill.Size = new System.Drawing.Size(420, 435);
             this.groupBoxDriverSkill.TabIndex = 35;
             this.groupBoxDriverSkill.TabStop = false;
-            this.groupBoxDriverSkill.Text = "Skills";
+            this.groupBoxDriverSkill.Text = "Habilidades";
             // 
             // labelDriverNameText
             // 
@@ -111,7 +111,7 @@
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(165, 55);
             this.buttonCancel.TabIndex = 1;
-            this.buttonCancel.Text = "Cancel";
+            this.buttonCancel.Text = "Cancelar";
             this.buttonCancel.UseVisualStyleBackColor = true;
             // 
             // buttonSave
@@ -120,7 +120,7 @@
             this.buttonSave.Name = "buttonSave";
             this.buttonSave.Size = new System.Drawing.Size(165, 55);
             this.buttonSave.TabIndex = 0;
-            this.buttonSave.Text = "Save";
+            this.buttonSave.Text = "Salvar";
             this.buttonSave.UseVisualStyleBackColor = true;
             // 
             // FormAIDriverEditor

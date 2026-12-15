@@ -185,6 +185,7 @@ namespace TS_SE_Tool
         {
             IO_Utilities.LogWriter("Initializing form...");
             InitializeComponent();
+            Utilities.UiTheme.Apply(this);
             IO_Utilities.LogWriter("Form initialized.");
 
             //Program
@@ -271,9 +272,9 @@ namespace TS_SE_Tool
                 return;
 
             if (AddedJobsDictionary != null && AddedJobsDictionary.Count > 0)
-                exitDR = FlexibleMessageBox.Show(this, "You have unsaved changes."+ Environment.NewLine + "Do you really want to close down application?", "Close Application without saving changes", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2);
+                exitDR = FlexibleMessageBox.Show(this, "Há alterações não salvas."+ Environment.NewLine + "Deseja realmente fechar o aplicativo?", "Fechar o aplicativo sem salvar", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2);
             else
-                exitDR = FlexibleMessageBox.Show(this, "Do you really want to close down application?", "Close Application", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+                exitDR = FlexibleMessageBox.Show(this, "Deseja realmente fechar o aplicativo?", "Fechar aplicativo", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
 
             if (exitDR == DialogResult.Yes)
             {

@@ -54,6 +54,7 @@ namespace TS_SE_Tool
         internal FormProfileEditorSettingsImportExport(Form4Mode _mode)
         {
             InitializeComponent();
+            Utilities.UiTheme.Apply(this);
 
             this.Icon = Properties.Resources.MainIco;
             FormMode = _mode;
@@ -347,9 +348,9 @@ namespace TS_SE_Tool
         {
             //Set the file dialog to filter for graphics files.
             OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.Filter = "ZIP archives (*.zip)|*.zip";
+            openFileDialog.Filter = "Arquivos ZIP (*.zip)|*.zip";
 
-            openFileDialog.Title = "Browse for ZIP file";
+            openFileDialog.Title = "Procurar arquivo ZIP";
             openFileDialog.RestoreDirectory = true;
             openFileDialog.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 
@@ -369,9 +370,9 @@ namespace TS_SE_Tool
         {
             SaveFileDialog saveFileDialog = new SaveFileDialog();
 
-            saveFileDialog.Filter = "ZIP archives (*.zip)|*.zip";
+            saveFileDialog.Filter = "Arquivos ZIP (*.zip)|*.zip";
 
-            saveFileDialog.Title = "Save as ZIP file";
+            saveFileDialog.Title = "Salvar como arquivo ZIP";
 
             saveFileDialog.RestoreDirectory = true;
             saveFileDialog.OverwritePrompt = true;
@@ -450,7 +451,7 @@ namespace TS_SE_Tool
             tableLayoutPanelUseFile.ColumnStyles[1].SizeType = SizeType.Percent;
             tableLayoutPanelUseFile.ColumnStyles[1].Width = 20;
             //
-            buttonSelectFile.Text = "Reset";
+            buttonSelectFile.Text = "Redefinir";
             checkBoxChooseFileOption.Text = Path.GetFileName(zipFilePath);
             toolTipThis.SetToolTip(checkBoxChooseFileOption, zipFilePath);
             //
@@ -506,7 +507,7 @@ namespace TS_SE_Tool
                     }
                     
                     //Message
-                    MessageBox.Show("Files was imported.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Arquivos importados.", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch { }
 
@@ -569,7 +570,7 @@ namespace TS_SE_Tool
                         }
 
                     //Message
-                    MessageBox.Show("Files was exported.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Arquivos exportados.", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch
                 { }
@@ -616,7 +617,7 @@ namespace TS_SE_Tool
                 {
                     Utilities.ZipDataUtilities.makeZipArchive(zipFilePath, tmpFileList);
 
-                    DialogResult dr = MessageBox.Show("ZIP Archive Created.\r\nOpen destination folder?", "Success", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                    DialogResult dr = MessageBox.Show("Arquivo ZIP criado.\r\nAbrir a pasta de destino?", "Sucesso", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
 
                     if (dr == DialogResult.Yes)
                         System.Diagnostics.Process.Start(Directory.GetParent(zipFilePath).FullName);
@@ -644,7 +645,7 @@ namespace TS_SE_Tool
                         }
 
                     //Message
-                    MessageBox.Show("Files was exported.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Arquivos exportados.", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch { }
             }

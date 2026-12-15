@@ -67,7 +67,7 @@ namespace TS_SE_Tool
             this.groupBoxProfileUserColors.Size = new System.Drawing.Size(490, 117);
             this.groupBoxProfileUserColors.TabIndex = 0;
             this.groupBoxProfileUserColors.TabStop = false;
-            this.groupBoxProfileUserColors.Text = "User colors";
+            this.groupBoxProfileUserColors.Text = "Cores do usuário";
             // 
             // panelProfileUserColors
             // 
@@ -87,7 +87,7 @@ namespace TS_SE_Tool
             this.groupBoxImportedColors.Size = new System.Drawing.Size(490, 117);
             this.groupBoxImportedColors.TabIndex = 1;
             this.groupBoxImportedColors.TabStop = false;
-            this.groupBoxImportedColors.Text = "Imported colors";
+            this.groupBoxImportedColors.Text = "Cores importadas";
             // 
             // panelImportedColors
             // 
@@ -104,7 +104,7 @@ namespace TS_SE_Tool
             this.buttonImport.Name = "buttonImport";
             this.buttonImport.Size = new System.Drawing.Size(167, 44);
             this.buttonImport.TabIndex = 2;
-            this.buttonImport.Text = "Import";
+            this.buttonImport.Text = "Importar";
             this.buttonImport.UseVisualStyleBackColor = true;
             this.buttonImport.Click += new System.EventHandler(this.buttonImportColors_Click);
             // 
@@ -116,7 +116,7 @@ namespace TS_SE_Tool
             this.buttonExport.Name = "buttonExport";
             this.buttonExport.Size = new System.Drawing.Size(167, 44);
             this.buttonExport.TabIndex = 3;
-            this.buttonExport.Text = "Export";
+            this.buttonExport.Text = "Exportar";
             this.buttonExport.UseVisualStyleBackColor = true;
             this.buttonExport.Click += new System.EventHandler(this.buttonExportColors_Click);
             // 
@@ -127,7 +127,7 @@ namespace TS_SE_Tool
             this.buttonApply.Name = "buttonApply";
             this.buttonApply.Size = new System.Drawing.Size(144, 44);
             this.buttonApply.TabIndex = 4;
-            this.buttonApply.Text = "Apply";
+            this.buttonApply.Text = "Aplicar";
             this.buttonApply.UseVisualStyleBackColor = true;
             this.buttonApply.Click += new System.EventHandler(this.buttonApplyChanges_Click);
             // 
@@ -176,7 +176,7 @@ namespace TS_SE_Tool
             this.Name = "FormShareUserColors";
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Share User Colors";
+            this.Text = "Compartilhar cores do usuário";
             this.groupBoxProfileUserColors.ResumeLayout(false);
             this.groupBoxImportedColors.ResumeLayout(false);
             this.tableLayoutPanelMain.ResumeLayout(false);

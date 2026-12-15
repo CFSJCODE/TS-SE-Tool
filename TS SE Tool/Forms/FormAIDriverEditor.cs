@@ -39,6 +39,7 @@ namespace TS_SE_Tool
             driverData = _driver;
 
             InitializeComponent();
+            Utilities.UiTheme.Apply(this);
 
             PrepareForm();
         }

@@ -55,6 +55,7 @@ namespace TS_SE_Tool
         public FormProfileEditorRenameClone(string _mode)
         {
             InitializeComponent();
+            Utilities.UiTheme.Apply(this);
             this.Icon = Properties.Resources.MainIco;
 
             FormMode = _mode;
@@ -223,13 +224,13 @@ namespace TS_SE_Tool
 
                 if (commonElements.Count() > 1)
                 {
-                    errorProvider.SetError(textBoxNewName, "Profiles already exist: " + Environment.NewLine +
+                    errorProvider.SetError(textBoxNewName, "Perfis já existentes: " + Environment.NewLine +
                                                             string.Join(Environment.NewLine, commonElements));
                     apply = false;
                 }
                 else if (commonElements.Count() > 0)
                 {
-                    errorProvider.SetError(textBoxNewName, "Profile [ " + commonElements[0] + " ] already exist");
+                    errorProvider.SetError(textBoxNewName, "O perfil [ " + commonElements[0] + " ] já existe");
                     apply = false;
                 }
                 else
@@ -242,7 +243,7 @@ namespace TS_SE_Tool
 
                 if (existingProfiles.Contains(textBoxNewName.Text))
                 {
-                    errorProvider.SetError(textBoxNewName, "Profile [ " + textBoxNewName.Text + " ] already exist");
+                    errorProvider.SetError(textBoxNewName, "O perfil [ " + textBoxNewName.Text + " ] já existe");
                     apply = false;
                 }
                 else
@@ -381,43 +382,43 @@ namespace TS_SE_Tool
                                 switch (progress)
                                 {
                                     case 0:
-                                        MessageBox.Show("Create new folder name failed");
+                                        MessageBox.Show("Falha ao criar o nome da nova pasta");
                                         break;
                                     case 1:
-                                        MessageBox.Show("Directory was not created");
+                                        MessageBox.Show("A pasta não foi criada");
                                         break;
                                     case 2:
-                                        MessageBox.Show("Directory copy failed");
+                                        MessageBox.Show("Falha ao copiar a pasta");
                                         goto delete;
                                     case 3:
-                                        MessageBox.Show("Profile not decoded");
+                                        MessageBox.Show("O perfil não foi decodificado");
                                         goto delete;
                                     case 4:
-                                        MessageBox.Show("Profile has wrong version/format");
+                                        MessageBox.Show("O perfil tem versão/formato inválido");
                                         goto delete;
                                     case 5:
-                                        MessageBox.Show("Profile name is not applied");
+                                        MessageBox.Show("O nome do perfil não foi aplicado");
                                         goto delete;
                                     case 6:
-                                        MessageBox.Show("Profile write failed");
+                                        MessageBox.Show("Falha ao gravar o perfil");
                                         goto delete;
                                     case 7:
-                                        MessageBox.Show("Error during save preview fixing");
+                                        MessageBox.Show("Erro ao corrigir a prévia do save");
                                         break;
                                     case 8:
-                                        MessageBox.Show("Profile backup creation failed. Keeping both versions. Delete old profile manually.");
+                                        MessageBox.Show("Falha ao criar o backup do perfil. As duas versões foram mantidas. Exclua o perfil antigo manualmente.");
                                         break;
                                     case 9:
-                                        MessageBox.Show("Deleting old profile failed. Keeping both versions. Delete old profile manually.");
+                                        MessageBox.Show("Falha ao excluir o perfil antigo. As duas versões foram mantidas. Exclua o perfil antigo manualmente.");
                                         ZipFile.ExtractToDirectory(InitialPath + ".zip", InitialPath);
                                         File.Delete(InitialPath + ".zip");
                                         break;
                                         delete:
-                                        MessageBox.Show("Deleting new Profile.");
+                                        MessageBox.Show("Excluindo o novo perfil.");
                                         Directory.Delete(NewFolderPath);
                                         break;
                                     default:
-                                        MessageBox.Show("Unexpected error. Deleting new Profile.");
+                                        MessageBox.Show("Erro inesperado. Excluindo o novo perfil.");
                                         Directory.Delete(NewFolderPath);
                                         break;
                                 }
@@ -580,37 +581,37 @@ namespace TS_SE_Tool
                                 switch (progress)
                                 {
                                     case 0:
-                                        MessageBox.Show("Create new folder name failed");
+                                        MessageBox.Show("Falha ao criar o nome da nova pasta");
                                         break;
                                     case 1:
-                                        MessageBox.Show("Directory was not created");
+                                        MessageBox.Show("A pasta não foi criada");
                                         break;
                                     case 2:
-                                        MessageBox.Show("Directory copy failed");
+                                        MessageBox.Show("Falha ao copiar a pasta");
                                         goto delete;
                                     case 3:
-                                        MessageBox.Show("Profile not decoded");
+                                        MessageBox.Show("O perfil não foi decodificado");
                                         goto delete;
                                     case 4:
-                                        MessageBox.Show("Profile has wrong version/format");
+                                        MessageBox.Show("O perfil tem versão/formato inválido");
                                         goto delete;
                                     case 5:
-                                        MessageBox.Show("Profile properties was not applied");
+                                        MessageBox.Show("As propriedades do perfil não foram aplicadas");
                                         goto delete;
                                     case 6:
-                                        MessageBox.Show("Profile write failed");
+                                        MessageBox.Show("Falha ao gravar o perfil");
                                         goto delete;
                                     case 7:
-                                        MessageBox.Show("Directory for saves was not created");
+                                        MessageBox.Show("A pasta de saves não foi criada");
                                         goto delete;
                                     case 8:
-                                        MessageBox.Show("Directory with saves copy failed");
+                                        MessageBox.Show("Falha ao copiar a pasta de saves");
                                         goto delete;
                                     case 9:
-                                        MessageBox.Show("Album Directory copy failed");                                        
+                                        MessageBox.Show("Falha ao copiar a pasta do álbum");                                        
                                         break;
                                     default:
-                                        MessageBox.Show("Unexpected error. Deleting new Profile.");
+                                        MessageBox.Show("Erro inesperado. Excluindo o novo perfil.");
                                         delete:
                                         Directory.Delete(NewFolderPath);
                                         break;

@@ -114,7 +114,7 @@ namespace TS_SE_Tool
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(221, 38);
             this.buttonCancel.TabIndex = 1;
-            this.buttonCancel.Text = "Cancel";
+            this.buttonCancel.Text = "Cancelar";
             this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
@@ -125,7 +125,7 @@ namespace TS_SE_Tool
             this.buttonApply.Name = "buttonApply";
             this.buttonApply.Size = new System.Drawing.Size(220, 38);
             this.buttonApply.TabIndex = 0;
-            this.buttonApply.Text = "Proceed";
+            this.buttonApply.Text = "Continuar";
             this.buttonApply.UseVisualStyleBackColor = true;
             // 
             // tableLayoutPanelSourceDestination
@@ -170,7 +170,7 @@ namespace TS_SE_Tool
             this.groupBoxSettings.Size = new System.Drawing.Size(215, 114);
             this.groupBoxSettings.TabIndex = 1;
             this.groupBoxSettings.TabStop = false;
-            this.groupBoxSettings.Text = "Settings";
+            this.groupBoxSettings.Text = "Configurações";
             // 
             // checkBoxConfig
             // 
@@ -179,7 +179,7 @@ namespace TS_SE_Tool
             this.checkBoxConfig.Name = "checkBoxConfig";
             this.checkBoxConfig.Size = new System.Drawing.Size(73, 17);
             this.checkBoxConfig.TabIndex = 3;
-            this.checkBoxConfig.Text = "Gameplay";
+            this.checkBoxConfig.Text = "Jogabilidade";
             this.checkBoxConfig.UseVisualStyleBackColor = true;
             // 
             // checkBoxShifterLayouts
@@ -189,7 +189,7 @@ namespace TS_SE_Tool
             this.checkBoxShifterLayouts.Name = "checkBoxShifterLayouts";
             this.checkBoxShifterLayouts.Size = new System.Drawing.Size(92, 17);
             this.checkBoxShifterLayouts.TabIndex = 2;
-            this.checkBoxShifterLayouts.Text = "Shifter layouts";
+            this.checkBoxShifterLayouts.Text = "Layouts de câmbio";
             this.checkBoxShifterLayouts.UseVisualStyleBackColor = true;
             this.checkBoxShifterLayouts.CheckedChanged += new System.EventHandler(this.checkBoxShifterLayouts_CheckedChanged);
             // 
@@ -200,7 +200,7 @@ namespace TS_SE_Tool
             this.checkBoxConfigLocal.Name = "checkBoxConfigLocal";
             this.checkBoxConfigLocal.Size = new System.Drawing.Size(92, 17);
             this.checkBoxConfigLocal.TabIndex = 1;
-            this.checkBoxConfigLocal.Text = "Audio settings";
+            this.checkBoxConfigLocal.Text = "Configurações de áudio";
             this.checkBoxConfigLocal.UseVisualStyleBackColor = true;
             // 
             // checkBoxControls
@@ -210,7 +210,7 @@ namespace TS_SE_Tool
             this.checkBoxControls.Name = "checkBoxControls";
             this.checkBoxControls.Size = new System.Drawing.Size(64, 17);
             this.checkBoxControls.TabIndex = 0;
-            this.checkBoxControls.Text = "Controls";
+            this.checkBoxControls.Text = "Controles";
             this.checkBoxControls.UseVisualStyleBackColor = true;
             // 
             // listBoxSettingsExtra
@@ -251,7 +251,7 @@ namespace TS_SE_Tool
             this.groupBoxSelectFile.Size = new System.Drawing.Size(214, 64);
             this.groupBoxSelectFile.TabIndex = 4;
             this.groupBoxSelectFile.TabStop = false;
-            this.groupBoxSelectFile.Text = "From\\Into File";
+            this.groupBoxSelectFile.Text = "De\\Para arquivo";
             // 
             // tableLayoutPanelUseFile
             // 
@@ -276,7 +276,7 @@ namespace TS_SE_Tool
             this.buttonSelectFile.Name = "buttonSelectFile";
             this.buttonSelectFile.Size = new System.Drawing.Size(157, 43);
             this.buttonSelectFile.TabIndex = 0;
-            this.buttonSelectFile.Text = "Select file";
+            this.buttonSelectFile.Text = "Selecionar arquivo";
             this.buttonSelectFile.UseVisualStyleBackColor = true;
             // 
             // checkBoxChooseFileOption
@@ -288,7 +288,7 @@ namespace TS_SE_Tool
             this.checkBoxChooseFileOption.Name = "checkBoxChooseFileOption";
             this.checkBoxChooseFileOption.Size = new System.Drawing.Size(43, 43);
             this.checkBoxChooseFileOption.TabIndex = 3;
-            this.checkBoxChooseFileOption.Text = "Use file";
+            this.checkBoxChooseFileOption.Text = "Usar arquivo";
             this.checkBoxChooseFileOption.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.checkBoxChooseFileOption.UseVisualStyleBackColor = true;
             this.checkBoxChooseFileOption.Click += new System.EventHandler(this.checkBoxChooseFileOption_Click);
@@ -303,7 +303,7 @@ namespace TS_SE_Tool
             this.labelOr.Name = "labelOr";
             this.labelOr.Size = new System.Drawing.Size(214, 30);
             this.labelOr.TabIndex = 5;
-            this.labelOr.Text = "- OR -";
+            this.labelOr.Text = "- OU -";
             this.labelOr.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // groupBoxTargetProfile
@@ -315,7 +315,7 @@ namespace TS_SE_Tool
             this.groupBoxTargetProfile.Size = new System.Drawing.Size(214, 183);
             this.groupBoxTargetProfile.TabIndex = 3;
             this.groupBoxTargetProfile.TabStop = false;
-            this.groupBoxTargetProfile.Text = "Target profile";
+            this.groupBoxTargetProfile.Text = "Perfil de destino";
             // 
             // listBoxProfileList
             // 
@@ -336,7 +336,7 @@ namespace TS_SE_Tool
             this.MinimizeBox = false;
             this.Name = "FormProfileEditorSettingsImportExport";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Import \\ Export Settings";
+            this.Text = "Importar \\ Exportar configurações";
             this.Load += new System.EventHandler(this.FormProfileEditorSettingsImportExport_Load);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel2.ResumeLayout(false);

@@ -657,15 +657,15 @@ namespace TS_SE_Tool
             string _playerLvlName = getPlayerLvlName(_playerLevelNames, _playerlvl);
 
             _newText.Add("Trucking since: " + DateTimeOffset.FromUnixTimeSeconds(CreationTime).DateTime.ToLocalTime().ToString());
-            _newText.Add(_playerLvlName + " (Level " + _playerlvl.ToString() + ")");
-            _newText.Add("Distance driven: " + CachedDistance + " km");
-            _newText.Add("Roads explored: " + (ud4_RoadsExplored * 100).ToString("0.00") + "%");
-            _newText.Add("Deliveries finished: " + ud5_DeliveriesFinished);
-            _newText.Add("Owned Garages: small: " + ud7_OwnedGaradesSmall + ", large: " + ud8_OwnedGaradesLarge);
-            _newText.Add("Owned Trucks: " + ud6_OwnedTrucks);
-            _newText.Add("Owned Trailers: " + ud16_OwnedTrailers);
-            _newText.Add("Total game time spent: " + ud9_GameTimeSpent / 1440 + " day(s) " + Math.Floor(((decimal)(ud9_GameTimeSpent % 1440) / 1440) * 24) + " hour(s)");
-            _newText.Add("Playing time: " + ud10_RealTimeSpent / 60 + " h " + ud10_RealTimeSpent % 60 + " min");
+            _newText.Add(_playerLvlName + " (Nível " + _playerlvl.ToString() + ")");
+            _newText.Add("Distância percorrida: " + CachedDistance + " km");
+            _newText.Add("Estradas exploradas: " + (ud4_RoadsExplored * 100).ToString("0.00") + "%");
+            _newText.Add("Entregas concluídas: " + ud5_DeliveriesFinished);
+            _newText.Add("Garagens próprias: pequenas: " + ud7_OwnedGaradesSmall + ", grandes: " + ud8_OwnedGaradesLarge);
+            _newText.Add("Caminhões próprios: " + ud6_OwnedTrucks);
+            _newText.Add("Reboques próprios: " + ud16_OwnedTrailers);
+            _newText.Add("Tempo total no jogo: " + ud9_GameTimeSpent / 1440 + " dia(s) " + Math.Floor(((decimal)(ud9_GameTimeSpent % 1440) / 1440) * 24) + " hora(s)");
+            _newText.Add("Tempo jogado: " + ud10_RealTimeSpent / 60 + " h " + ud10_RealTimeSpent % 60 + " min");
 
             StringBuilder sbResult = new StringBuilder();
 

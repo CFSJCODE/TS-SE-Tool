@@ -89,25 +89,25 @@ namespace TS_SE_Tool
                     case PlatformID.Win32NT:
                         {
                             RunningOS = "Windows";
-                            Details = "TESTED";
+                            Details = "TESTADO";
 
                             if (Registry.LocalMachine.OpenSubKey("Software\\Wine") != null)
                             {
-                                RunningOS = "Windows with Wine";
-                                Details = "NOT TESTED";
+                                RunningOS = "Windows com Wine";
+                                Details = "NÃO TESTADO";
                             }
                             break;
                         }
                     case PlatformID.Unix:
                         {
                             RunningOS = "Unix";
-                            Details = "NOT TESTED";
+                            Details = "NÃO TESTADO";
                             break;
                         }
                     case PlatformID.MacOSX:
                         {
                             RunningOS = "MacOSX";
-                            Details = "NOT TESTED";
+                            Details = "NÃO TESTADO";
                             break;
                         }
                     default:

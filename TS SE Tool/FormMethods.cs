@@ -223,16 +223,16 @@ namespace TS_SE_Tool
                 PlayerLevelNames = new List<LevelNames>();
 
                 #region Player level names
-                LevelNames lvl_name0 = new LevelNames(0, "Newbie", "FFE0E0E0");
+                LevelNames lvl_name0 = new LevelNames(0, "Novato", "FFE0E0E0");
                 LevelNames lvl_name1 = new LevelNames(5, "Enthusiast", "FF45C294");
-                LevelNames lvl_name2 = new LevelNames(10, "Workhorse", "FF75BAEA");
-                LevelNames lvl_name3 = new LevelNames(15, "Entrepeneur", "FF3A88F4");
-                LevelNames lvl_name4 = new LevelNames(20, "Master", "FF5847F0");
-                LevelNames lvl_name5 = new LevelNames(25, "Instructor", "FFDA9356");
+                LevelNames lvl_name2 = new LevelNames(10, "Burro de carga", "FF75BAEA");
+                LevelNames lvl_name3 = new LevelNames(15, "Empreendedor", "FF3A88F4");
+                LevelNames lvl_name4 = new LevelNames(20, "Mestre", "FF5847F0");
+                LevelNames lvl_name5 = new LevelNames(25, "Instrutor", "FFDA9356");
                 LevelNames lvl_name6 = new LevelNames(30, "Elite", "FFF58493");
-                LevelNames lvl_name7 = new LevelNames(40, "King of the Road", "FFC99EF2");
-                LevelNames lvl_name8 = new LevelNames(50, "Legend", "FFC2F9FF");
-                LevelNames lvl_name9 = new LevelNames(100, "Divine Champion", "FFF1DEA5");
+                LevelNames lvl_name7 = new LevelNames(40, "Rei da estrada", "FFC99EF2");
+                LevelNames lvl_name8 = new LevelNames(50, "Lenda", "FFC2F9FF");
+                LevelNames lvl_name9 = new LevelNames(100, "Campeão divino", "FFF1DEA5");
 
                 PlayerLevelNames.Add(lvl_name0);
                 PlayerLevelNames.Add(lvl_name1);
@@ -978,7 +978,7 @@ namespace TS_SE_Tool
                             }
                             else // Sorting
                             {
-                                temp["GarageName"] = "Not In Garage";
+                                temp["GarageName"] = "Fora da garagem";
                                 temp["TruckState"] = 3;
                             }
                         }

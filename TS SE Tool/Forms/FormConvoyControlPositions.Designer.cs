@@ -106,7 +106,7 @@ namespace TS_SE_Tool
             this.buttonSave.Name = "buttonSave";
             this.buttonSave.Size = new System.Drawing.Size(194, 26);
             this.buttonSave.TabIndex = 2;
-            this.buttonSave.Text = "Save";
+            this.buttonSave.Text = "Salvar";
             this.buttonSave.UseVisualStyleBackColor = true;
             this.buttonSave.Click += new System.EventHandler(this.buttonSave_Click);
             // 
@@ -148,7 +148,7 @@ namespace TS_SE_Tool
             this.labelExistingSaves.Name = "labelExistingSaves";
             this.labelExistingSaves.Size = new System.Drawing.Size(74, 13);
             this.labelExistingSaves.TabIndex = 3;
-            this.labelExistingSaves.Text = "Existing saves";
+            this.labelExistingSaves.Text = "Saves existentes";
             // 
             // buttonExportImport
             // 
@@ -157,7 +157,7 @@ namespace TS_SE_Tool
             this.buttonExportImport.Name = "buttonExportImport";
             this.buttonExportImport.Size = new System.Drawing.Size(194, 26);
             this.buttonExportImport.TabIndex = 5;
-            this.buttonExportImport.Text = "Export";
+            this.buttonExportImport.Text = "Exportar";
             this.buttonExportImport.UseVisualStyleBackColor = true;
             this.buttonExportImport.Click += new System.EventHandler(this.buttonExportImport_Click);
             // 
@@ -207,7 +207,7 @@ namespace TS_SE_Tool
             this.radioButtonNamesNone.Name = "radioButtonNamesNone";
             this.radioButtonNamesNone.Size = new System.Drawing.Size(121, 17);
             this.radioButtonNamesNone.TabIndex = 6;
-            this.radioButtonNamesNone.Text = "Don\'t include names";
+            this.radioButtonNamesNone.Text = "Não incluir nomes";
             this.radioButtonNamesNone.UseVisualStyleBackColor = true;
             this.radioButtonNamesNone.Visible = false;
             this.radioButtonNamesNone.CheckedChanged += new System.EventHandler(this.NamesRadioButton_CheckedChanged);
@@ -219,7 +219,7 @@ namespace TS_SE_Tool
             this.radioButtonNamesCustom.Name = "radioButtonNamesCustom";
             this.radioButtonNamesCustom.Size = new System.Drawing.Size(94, 17);
             this.radioButtonNamesCustom.TabIndex = 5;
-            this.radioButtonNamesCustom.Text = "Custom names";
+            this.radioButtonNamesCustom.Text = "Nomes personalizados";
             this.radioButtonNamesCustom.UseVisualStyleBackColor = true;
             this.radioButtonNamesCustom.CheckedChanged += new System.EventHandler(this.NamesRadioButton_CheckedChanged);
             // 
@@ -230,7 +230,7 @@ namespace TS_SE_Tool
             this.radioButtonNamesOriginal.Name = "radioButtonNamesOriginal";
             this.radioButtonNamesOriginal.Size = new System.Drawing.Size(94, 17);
             this.radioButtonNamesOriginal.TabIndex = 4;
-            this.radioButtonNamesOriginal.Text = "Original names";
+            this.radioButtonNamesOriginal.Text = "Nomes originais";
             this.radioButtonNamesOriginal.UseVisualStyleBackColor = true;
             this.radioButtonNamesOriginal.CheckedChanged += new System.EventHandler(this.NamesRadioButton_CheckedChanged);
             // 
@@ -260,7 +260,7 @@ namespace TS_SE_Tool
             this.buttonSelectCustomThumbnail.Name = "buttonSelectCustomThumbnail";
             this.buttonSelectCustomThumbnail.Size = new System.Drawing.Size(188, 23);
             this.buttonSelectCustomThumbnail.TabIndex = 1;
-            this.buttonSelectCustomThumbnail.Text = "Select images";
+            this.buttonSelectCustomThumbnail.Text = "Selecionar imagens";
             this.buttonSelectCustomThumbnail.UseVisualStyleBackColor = true;
             this.buttonSelectCustomThumbnail.Click += new System.EventHandler(this.buttonSelectCustomThumbnail_Click);
             // 
@@ -271,7 +271,7 @@ namespace TS_SE_Tool
             this.checkBoxCustomThumbnail.Name = "checkBoxCustomThumbnail";
             this.checkBoxCustomThumbnail.Size = new System.Drawing.Size(139, 17);
             this.checkBoxCustomThumbnail.TabIndex = 0;
-            this.checkBoxCustomThumbnail.Text = "Add custom Thumbnails";
+            this.checkBoxCustomThumbnail.Text = "Adicionar miniaturas personalizadas";
             this.checkBoxCustomThumbnail.UseVisualStyleBackColor = true;
             this.checkBoxCustomThumbnail.CheckedChanged += new System.EventHandler(this.checkBoxCustomThumbnail_CheckedChanged);
             // 
@@ -302,7 +302,7 @@ namespace TS_SE_Tool
             this.radioButtonSelect.Size = new System.Drawing.Size(64, 24);
             this.radioButtonSelect.TabIndex = 3;
             this.radioButtonSelect.TabStop = true;
-            this.radioButtonSelect.Text = "Select";
+            this.radioButtonSelect.Text = "Selecionar";
             this.radioButtonSelect.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.radioButtonSelect.UseVisualStyleBackColor = true;
             this.radioButtonSelect.CheckedChanged += new System.EventHandler(this.radioButtonListBoxState_CheckedChanged);
@@ -315,7 +315,7 @@ namespace TS_SE_Tool
             this.labelExportImport.Name = "labelExportImport";
             this.labelExportImport.Size = new System.Drawing.Size(51, 13);
             this.labelExportImport.TabIndex = 4;
-            this.labelExportImport.Text = "Exporting";
+            this.labelExportImport.Text = "Exportando";
             // 
             // radioButtonMove
             // 
@@ -327,7 +327,7 @@ namespace TS_SE_Tool
             this.radioButtonMove.Size = new System.Drawing.Size(64, 24);
             this.radioButtonMove.TabIndex = 2;
             this.radioButtonMove.TabStop = true;
-            this.radioButtonMove.Text = "Move";
+            this.radioButtonMove.Text = "Mover";
             this.radioButtonMove.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.radioButtonMove.UseVisualStyleBackColor = true;
             this.radioButtonMove.CheckedChanged += new System.EventHandler(this.radioButtonListBoxState_CheckedChanged);
@@ -349,7 +349,7 @@ namespace TS_SE_Tool
             this.toolStripStatusMessages.AutoSize = false;
             this.toolStripStatusMessages.Name = "toolStripStatusMessages";
             this.toolStripStatusMessages.Size = new System.Drawing.Size(370, 17);
-            this.toolStripStatusMessages.Text = "Initializing...";
+            this.toolStripStatusMessages.Text = "Inicializando...";
             this.toolStripStatusMessages.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // toolStripProgressBar
@@ -366,7 +366,7 @@ namespace TS_SE_Tool
             this.labelThumbnailDescription.Name = "labelThumbnailDescription";
             this.labelThumbnailDescription.Size = new System.Drawing.Size(185, 52);
             this.labelThumbnailDescription.TabIndex = 2;
-            this.labelThumbnailDescription.Text = "Image size needs to be at least 256x128 and with aspect ratio of 2:1. Otherwise i" +
+            this.labelThumbnailDescription.Text = "A imagem precisa ter pelo menos 256x128 e proporção 2:1. Caso contrário, s" +
     "t will grab part of the image from Top Left corner.";
             this.labelThumbnailDescription.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 

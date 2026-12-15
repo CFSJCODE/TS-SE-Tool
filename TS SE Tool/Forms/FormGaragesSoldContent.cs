@@ -38,6 +38,7 @@ namespace TS_SE_Tool
         public FormGaragesSoldContent()
         {
             InitializeComponent();
+            Utilities.UiTheme.Apply(this);
             
             PrepareForm();
         }
@@ -125,7 +126,7 @@ namespace TS_SE_Tool
             treeViewSavedDrivers.EndUpdate();
 
             //Label
-            labelSavedDrivers.Text = "Drivers [ " + TotalDrv + " | " + (SpareDrvSpaces + TotalDrv).ToString() + " ]";
+            labelSavedDrivers.Text = "Motoristas [ " + TotalDrv + " | " + (SpareDrvSpaces + TotalDrv).ToString() + " ]";
 
             if (TotalDrv == (SpareDrvSpaces + TotalDrv))
                 labelSavedDrivers.ForeColor = Color.Red;
@@ -192,7 +193,7 @@ namespace TS_SE_Tool
             treeViewSavedTrucks.EndUpdate();
 
             //Label
-            labelSavedTrucks.Text = "Trucks [ " + TotalVhc + " | " + (SpareVhcSpaces + TotalVhc).ToString() + " ]";
+            labelSavedTrucks.Text = "Caminhões [ " + TotalVhc + " | " + (SpareVhcSpaces + TotalVhc).ToString() + " ]";
             if (TotalVhc == (SpareVhcSpaces + TotalVhc))
                 labelSavedTrucks.ForeColor = Color.Red;
             else
@@ -216,7 +217,7 @@ namespace TS_SE_Tool
             treeViewSortingDrivers.EndUpdate();
 
             //Label
-            labelSortingDrivers.Text = "Drivers " + thisExtraDrivers.Count(x => x != null).ToString();
+            labelSortingDrivers.Text = "Motoristas " + thisExtraDrivers.Count(x => x != null).ToString();
             if (SpareDrvSpaces < thisExtraDrivers.Count)
                 labelSortingDrivers.ForeColor = Color.Red;
             else
@@ -243,7 +244,7 @@ namespace TS_SE_Tool
             treeViewSortingTrucks.EndUpdate();
 
             //Label
-            labelSortingTrucks.Text = "Trucks " + thisExtraVehicles.Count(x => x != null).ToString();
+            labelSortingTrucks.Text = "Caminhões " + thisExtraVehicles.Count(x => x != null).ToString();
             if (SpareVhcSpaces < thisExtraVehicles.Count)
                 labelSortingTrucks.ForeColor = Color.Red;
             else

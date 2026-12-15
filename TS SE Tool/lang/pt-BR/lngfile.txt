@@ -1,0 +1,291 @@
+﻿[pt-BR]
+buttonAccept;Aceitar
+buttonAddCustomPath;Adicionar
+buttonAddUserColor;+ espaço
+buttonApply;Aplicar
+buttonCancel;Cancelar
+buttonCargoMarketRandomizeCargoCity;Sortear lista de cargas
+buttonCargoMarketRandomizeCargoCompany;Sortear lista de cargas
+buttonCargoMarketResetCargoCity;Redefinir lista de carga
+buttonCargoMarketResetCargoCompany;Redefinir lista de carga
+buttonChooseFolder;Escolher pasta
+buttonClearColor;Limpar
+buttonCloneProfile;Clonar perfil
+buttonConvoyToolsGPSCurrentPositionCopy;Copiar posição atual
+buttonConvoyToolsGPSCurrentPositionPaste;Colar posição atual
+buttonConvoyToolsGPSStoredGPSPathCopy;Copiar caminho do GPS
+buttonConvoyToolsGPSStoredGPSPathPaste;Colar caminho do GPS
+buttonConvoyToolsGPSTruckPositionMultySaveCopy;Copiar posição do caminhão de vários saves
+buttonConvoyToolsGPSTruckPositionMultySavePaste;Criar vários saves com posições diferentes do caminhão
+buttonCopy;Copiar
+buttonDBClear;Limpar
+buttonDBExport;Exportar
+buttonDBImport;Importar
+buttonEdit;Editar
+buttonEditCPlist;Editar lista
+buttonExport;Exportar
+buttonExportSettings;Exportar
+buttonFreightMarketAddJob;Adicionar frete à lista
+buttonFreightMarketClearJobList;Limpar lista
+buttonFreightMarketRandomizeCargo;Sortear
+buttonImport;Importar
+buttonImportSettings;Importar
+buttonMainAddCustomFolder;Adicionar pasta personalizada
+buttonMainCloseSave;Descarregar
+buttonMainDecryptSave;Descriptografar
+buttonMainGameSwitchATS;ATS
+buttonMainGameSwitchETS;ETS2
+buttonMainLoadSave;Carregar
+buttonMainLoadSaveSteamCloud;Desativar Steam Cloud
+buttonMainWriteSave;Salvar
+buttonOK;OK
+buttonPaste;Colar
+buttonPlayerLevelMaximum;MÁX >>
+buttonPlayerLevelMinimum;<< MÍN
+buttonProfilesAndSavesOpenSaveFolder;Abrir pasta
+buttonRenameProfile;Renomear perfil
+buttonReplaceColors;↑↑↑ Substituir ↑↑↑
+buttonRestoreProfileBackup;Restaurar backup do perfil
+buttonSave;Salvar
+buttonSelectFile;Selecionar arquivo...
+buttonShareTruckTruckDetailsCopy;Copiar detalhes do caminhão
+buttonShareTruckTruckDetailsPaste;Colar detalhes do caminhão
+buttonShareTruckTruckPaintCopy;Copiar configurações de pintura
+buttonShareTruckTruckPaintPaste;Colar configurações de pintura
+buttonShareTruckWholeTruckCopy;Copiar todas as configurações do caminhão
+buttonShareTruckWholeTruckPaste;Colar todas as configurações do caminhão
+buttonUserColorsShareColors;Compartilhar cores
+buttonUserCompanyCitiesUnVisit;Desmarcar visita
+buttonUserCompanyCitiesVisit;Visitar
+buttonUserCompanyDriversFire;Demitir
+buttonUserCompanyDriversHire;Contratar
+buttonUserCompanyGaragesBuy;Comprar
+buttonUserCompanyGaragesBuyDowngrade;Rebaixar
+buttonUserCompanyGaragesBuyUpgrade;Comprar e melhorar
+buttonUserCompanyGaragesSell;Vender
+buttonUserCompanyGaragesUpgrade;Melhorar
+buttonUserTrailerSelectCurrent;Selecionar reboque atual
+buttonUserTrailerSwitchCurrent;Definir como reboque atual
+buttonUserTruckSelectCurrent;Atual
+buttonUserTruckSwitchCurrent;Mudar o caminhão atual para este caminhão
+checkBoxCreateBackup;Criar backup em arquivo .zip
+checkBoxFreightMarketFilterDestination;Filtro
+checkBoxFreightMarketFilterSource;Filtro
+checkBoxFreightMarketRandomDest;ALEAT.
+checkBoxFullCloning;Clonagem completa dos saves
+checkBoxMutiCloning;Vários clones
+checkBoxProfilesAndSavesProfileBackups;Backups
+contextMenuStripCompanyDriversEdit;Editar
+contextMenuStripCompanyDriversFire;Demitir
+contextMenuStripCompanyDriversHire;Contratar
+contextMenuStripFreightMarketJobListDelete;Excluir
+contextMenuStripFreightMarketJobListEdit;Editar
+dialogCaptionNoBackwardCompatibility;Sem compatibilidade com versões antigas
+dialogCaptionUnsupportedVersion;Versão de save não testada
+dialogTextNoBackwardCompatibility;A versão {0} do save é ANTIGA demais.\r\nEsta versão do programa não consegue trabalhar com ela.\r\n(Você pode descriptografar o save e editá-lo manualmente quando quiser)
+dialogTextUnsupportedVersion;A versão {0} do save NÃO FOI TESTADA.\r\nVocê pode continuar, mas o save pode ser DANIFICADO AO SALVAR.\r\nNesse caso, use SAVES MANUAIS em vez de salvamentos automáticos!\r\n\r\nDeseja tentar CARREGAR ESTE save?
+error_could_not_complete_jobs_loop;Não foi possível concluir o ciclo de fretes
+error_could_not_decode_file;Não foi possível decodificar o arquivo
+error_could_not_find_file;Não foi possível encontrar o arquivo
+error_could_not_write_to_file;Não foi possível gravar no arquivo
+error_during_importing_db;Erro durante a importação do Banco de Dados
+error_exception;Exceção do programa
+error_file_not_decoded;Arquivo não decodificado
+error_file_was_modified;O arquivo foi modificado pelo jogo
+error_job_parameters_not_filled;Nem todos os parâmetros do frete foram preenchidos
+error_save_version_not_detected;A versão do arquivo de save não foi detectada
+error_sql_exception;Exceção do Banco de Dados
+FormAboutBox;Sobre {0}
+FormAddCustomFolder;Editar pastas personalizadas
+FormAIDriverEditor;Editor de motorista
+FormColorPicker;Seletor de cores
+FormLicensePlateEdit;Editor de placa
+FormProfileEditor;Gerenciador de perfis
+FormProfileEditorRenameCloneCloning;Clonando
+FormProfileEditorRenameCloneRenaming;Renomeando
+FormProfileEditorSettingsImportExportExporting;Exportando de {0}
+FormProfileEditorSettingsImportExportImporting;Importando para {0}
+FormProgramSettings;Configurações do programa
+FormSettings;Configurações
+FormShareUserColors;Compartilhar cores do usuário
+FormVehicleEditor;Editor de veículo
+groupBoxDataBase;Banco de Dados
+groupBoxDriverSkill;Habilidades
+groupBoxFolderType;Tipo de pasta
+groupBoxGameType;Jogo
+groupBoxImportedColors;Cores importadas
+groupBoxMainProfilesAndSaves;Perfis e saves
+groupBoxOptions;Opções
+groupBoxProfilePlayerLevel;Nível do jogador
+groupBoxProfileSkill;Habilidades
+groupBoxProfileUserColors;Cores do usuário
+groupBoxProfileUserColorsShort;Cores do usuário
+groupBoxSelectFileExporting;Compactar em arquivo .zip
+groupBoxSelectFileImporting;A partir de arquivo .zip
+groupBoxTargetProfileExporting;Colocar em...
+groupBoxTargetProfileImporting;Obter de...
+groupBoxUserTrailerShareTrailerSettings;Compartilhar configurações do reboque
+groupBoxUserTrailerTrailer;Reboque
+groupBoxUserTrailerTrailerDetails;Detalhes
+groupBoxUserTruckShareTruckSettings;Compartilhar configurações do caminhão
+groupBoxUserTruckTruck;Caminhão
+groupBoxUserTruckTruckDetails;Detalhes
+labelCargoMarketCity;Cidade
+labelCargoMarketCompany;Empresa
+labelCargoMarketSource;Origem
+labelCheckUpdatesOnStartup;Verificar atualizações ao iniciar
+labelCity;cidade
+labelCountry;País
+labelCurrency;Moeda
+labelDayShort;D
+labelDistance;Distância
+labelDownloadDescription;Baixe a versão mais recente em
+labelDriverName;Nome do motorista:
+labelFreightMarketCargo;Carga
+labelFreightMarketCity;Cidade
+labelFreightMarketCompany;Empresa
+labelFreightMarketCompanyF;Empresa
+labelFreightMarketCountryF;País
+labelFreightMarketDestination;Destino
+labelFreightMarketDistance;Comprimento total do caminho:
+labelFreightMarketFilterMain;Filtro
+labelFreightMarketSource;Origem
+labelFreightMarketTrailer;Reboque
+labelFreightMarketUrgency;Urgência
+labelHourShort;h
+labelHowtoDescription;Como usar
+labelJobPickupTime;Tempo de relevância da carga
+labelLicensePlate;Placa
+labelLoopEvery;Repetir a cada
+labelnew;novo
+labelNewNameCloning;Nome(s) do(s) perfil(is) clonado(s):
+labelNewNameRenaming;Novo nome do perfil:
+labelold;antigo
+labelOr;- OU -
+labelor;ou
+labelProfileName;Nome do perfil:
+labelProfileSkill0;ADR
+labelProfileSkill1;Longa distância
+labelProfileSkill2;Carga de alto valor
+labelProfileSkill3;Carga frágil
+labelProfileSkill4;Entrega pontual
+labelProfileSkill5;Ecocondução
+labelSettings;Configurações
+labelShowSplashOnStartup;Mostrar tela de abertura ao iniciar
+labelSupportedGameVersions;Versões suportadas do jogo
+labelTrailerPartNameBody;Carroceria
+labelTrailerPartNameCargo;Carga
+labelTrailerPartNameChassis;Chassi
+labelTrailerPartNameWheels;Rodas
+labelTruckDetailsFuel;Combustível
+labelTruckPartNameCabin;Cabine
+labelTruckPartNameChassis;Chassi
+labelTruckPartNameEngine;Motor
+labelTruckPartNameTransmission;Transmissão
+labelTruckPartNameWheels;Rodas
+labelUserCompanyCompanyName;Nome da empresa
+labelUserCompanyDrivers;Motoristas
+labelUserCompanyGarages;Garagens
+labelUserCompanyHQcity;Cidade sede
+labelUserCompanyMoneyAccount;Saldo da conta
+labelUserCompanyVisitedCities;Cidades visitadas
+labelUserTrailerLicensePlate;Placa
+labelUserTruckLicensePlate;Placa
+labelVersion;Versão {0} (alfa)
+labelWeight;Peso
+message_database_created;Estrutura do banco de dados criada.
+message_database_missing_creating_db;O arquivo do banco de dados está ausente. Criando banco de dados...
+message_database_missing_creating_db_structure;O arquivo do banco de dados está ausente. Criando estrutura do banco de dados...
+message_decoding_save_file;Decodificando save...
+message_exporting_database;Exportando Banco de Dados...
+message_file_saved;Arquivo salvo.
+message_importing_database;Importando Banco de Dados...
+message_loading_save_file;Carregando save...
+message_no_matching_cities;Nenhuma cidade corresponde às configurações de filtro.
+message_operation_finished;Tarefa concluída.
+message_preparing_data;Preparando dados...
+message_saving_file;Salvando arquivo...
+radioButtonProfileFolderType;Pasta do perfil
+radioButtonRootFolderType;Pasta raiz
+radioButtonSaveFolderType;Pasta de save
+radioButtonUnknownFolderType;Desconhecido
+stringCargoContainer;(Contêiner)
+stringDriverShort;M
+stringFormAboutBoxtextBoxDescription;Programa criado por\r\nLIPtoH <{0}>\r\n{1}\r\n\r\nFork mantido e traduzido para pt-BR por CFSJCODE.\r\n\r\nFerramentas e projetos usados para criar esta ferramenta:\r\n\r\n
+stringKilograms;Quilogramas
+stringKilometers;Quilômetros
+stringKilometersShort;km
+stringLarge;Grande
+stringMiles;Milhas
+stringMilesShort;mi
+stringNot owned;Não possui
+stringPounds;Libras
+stringSmall;Pequena
+stringTiny;Mínima
+stringTrailerShort;R
+stringVehicleShort;V
+stringQuickJobTruckShort;Q
+stringUsersTruckShort;U
+stringInUse;Em uso
+stringItemMissing;-- NENHUM --
+stringBodyType;{0}
+stringAxlesCount;Eixos - {0}
+stringChainType;{0}
+tabPageCargoMarket;Mercado de cargas
+tabPageCompany;Empresa
+tabPageConvoyTools;Ferramentas de comboio
+tabPageDrivers;Motoristas
+tabPageFreightMarket;Mercado de fretes
+tabPageGarages;Garagens
+tabPageProfile;Perfil
+tabPageTrailer;Reboque
+tabPageTruck;Caminhão
+tabPageVisitedCities;Cidades visitadas
+toolStripMenuItemAbout;Sobre
+toolStripMenuItemCheckUpdates;Verificar atualizações
+toolStripMenuItemCreateTrFile;Criar tradução
+toolStripMenuItemDownload;Baixar
+toolStripMenuItemExit;Sair
+toolStripMenuItemHelp;Ajuda
+toolStripMenuItemLanguage;Idioma
+toolStripMenuItemLocalPDF;Arquivo PDF local
+toolStripMenuItemProgram;Programa
+toolStripMenuItemProgramSettings;Configurações do programa
+toolStripMenuItemSettings;Configurações
+toolStripMenuItemTutorial;Como usar
+toolStripMenuItemYouTubeVideo;Vídeo no YouTube
+tooltipbuttonADR0;Explosivos
+tooltipbuttonADR1;Gases
+tooltipbuttonADR2;Líquidos inflamáveis
+tooltipbuttonADR3;Sólidos inflamáveis
+tooltipbuttonADR4;Substâncias tóxicas e infecciosas
+tooltipbuttonADR5;Substâncias corrosivas
+tooltipbuttonPlayerLevelMaximum;Nível 150
+tooltipbuttonPlayerLevelMinimum;Nível 0
+tooltipbuttonProfilesAndSavesEditProfile;Gerenciador de perfis
+tooltipbuttonProfilesAndSavesRefreshAll;Atualizar
+tooltipbuttonProfilesAndSavesRestoreBackup;Restaurar backup
+tooltipbuttonSkill;Nível {0}
+tooltipbuttonTrailerElRepair;Reparar esta peça
+tooltipbuttonTrailerLicensePlateEdit;Editar placa
+tooltipbuttonTrailerRepair;Reparar reboque inteiro
+tooltipbuttonTruckElRepair;Reparar esta peça
+tooltipbuttonTruckLicensePlateEdit;Editar placa
+tooltipbuttonTruckReFuel;Abastecer caminhão
+tooltipbuttonTruckRepair;Reparar caminhão inteiro
+tooltipbuttonUserCompanyGaragesManage;Gerenciar
+tooltipcomboBoxPrevProfiles;[L] - Saves locais\r\n[S] - Steam (somente carregar)\r\n[C] - Personalizado
+tooltiplabelJobPickupTime;Quanto tempo até a carga sumir do mercado\r\n(somado a cada carga)
+tooltipprofileSkillsPanel0;ADR
+tooltipprofileSkillsPanel1;Longa distância
+tooltipprofileSkillsPanel2;Carga de alto valor
+tooltipprofileSkillsPanel3;Carga frágil
+tooltipprofileSkillsPanel4;Entrega pontual
+tooltipprofileSkillsPanel5;Ecocondução
+panelShareColorsHelpDragDrop;Use [Arrastar e soltar] para mover as cores importadas [Uma a uma] ou em [Grupo] para a paleta.
+buttonUserCompanyGaragesSelectAll;Selecionar tudo
+buttonUserCompanyGaragesUnSelectAll;Desmarcar tudo
+buttonUserCompanyDriversSelectAll;Selecionar tudo
+buttonUserCompanyDriversUnSelectAll;Desmarcar tudo
+buttonUserCompanyCitiesSelectAll;Selecionar tudo
+buttonUserCompanyCitiesUnSelectAll;Desmarcar tudo

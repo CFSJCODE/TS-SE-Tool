@@ -40,6 +40,7 @@ namespace TS_SE_Tool
         public FormProfileEditor()
         {
             InitializeComponent();
+            Utilities.UiTheme.Apply(this);
             this.Icon = Properties.Resources.MainIco;
 
             PrepareForm();
@@ -111,7 +112,7 @@ namespace TS_SE_Tool
 
                         labelProfileNameValue.Text = dForm.ReturnNewName;
 
-                        MessageBox.Show("New Profile name - " + dForm.ReturnNewName);
+                        MessageBox.Show("Novo nome do perfil - " + dForm.ReturnNewName);
 
                         buttonOK.DialogResult = DialogResult.OK;
                     }
@@ -134,14 +135,14 @@ namespace TS_SE_Tool
                 {
                     if (dForm.ReturnCloningSuccessful)
                     {
-                        MessageBox.Show("New Profiles created ( " + dForm.ReturnClonedNames.Count.ToString() + " ):" +
+                        MessageBox.Show("Novos perfis criados ( " + dForm.ReturnClonedNames.Count.ToString() + " ):" +
                             Environment.NewLine + Environment.NewLine + string.Join(Environment.NewLine, dForm.ReturnClonedNames));
 
                         buttonOK.DialogResult = DialogResult.OK;
                     }
                     else
                     {
-                        MessageBox.Show("No profiles created due to duplicating names.");
+                        MessageBox.Show("Nenhum perfil foi criado porque os nomes estão duplicados.");
                     }   
                 }
             }
@@ -155,9 +156,9 @@ namespace TS_SE_Tool
 
             if (File.Exists(ProfilePathBackup))
             {
-                DialogResult dr = MessageBox.Show("Restoring from backup file will overwrite existing file." + Environment.NewLine +
-                                                  "Select: Yes - Overwrite | No - Swap files | Cancel - Abort restoring.",
-                                                  "Restoring Profile from Backup", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+                DialogResult dr = MessageBox.Show("Restaurar a partir do backup vai sobrescrever o arquivo atual." + Environment.NewLine +
+                                                  "Escolha: Sim - Sobrescrever | Não - Trocar arquivos | Cancelar - Abortar a restauração.",
+                                                  "Restaurando perfil a partir do backup", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
 
                 if (dr == DialogResult.Cancel)
                     return;
@@ -201,7 +202,7 @@ namespace TS_SE_Tool
                 {
                     //string val = form.ReturnNewName;
 
-                    this.labelProfileNameValue.Text = "Export";
+                    this.labelProfileNameValue.Text = "Exportar";
                 }
             }
         }
@@ -219,7 +220,7 @@ namespace TS_SE_Tool
                 {
                     //string val = form.ReturnNewName;
 
-                    this.labelProfileNameValue.Text = "Import";
+                    this.labelProfileNameValue.Text = "Importar";
                 }
             }
         }
