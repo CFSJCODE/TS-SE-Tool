@@ -620,6 +620,27 @@ namespace TS_SE_Tool
                 return;
             }
 
+            //An interrupted write (versions before 0.3.12) could leave game.sii with 0 bytes.
+            //That is not a format problem, so say what happened and how to recover.
+            if (new FileInfo(SiiSavePath).Length == 0)
+            {
+                e.Cancel = true;
+
+                IO_Utilities.LogWriter("O arquivo está vazio (0 bytes): " + SiiSavePath);
+                UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_file_not_decoded");
+
+                FileInfo backupFile = new FileInfo(Globals.SelectedSavePath + @"\game_backup.sii");
+
+                string recoveryText = backupFile.Exists && backupFile.Length > 0
+                    ? "Existe um backup de " + backupFile.LastWriteTime.ToString("g") + ". Para recuperar, clique no botão de restaurar backup, ao lado da lista de saves."
+                    : "Não há um backup utilizável na pasta deste save. Escolha outro save.";
+
+                DialogResult DR = UpdateStatusBarMessage.ShowMessageBox(this, "O arquivo game.sii deste save está vazio (0 bytes)." + Environment.NewLine +
+                    recoveryText, "Save vazio", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                return;
+            }
+
             //=== Profile Info
             resulCheck = preProcessFile(SiiProfilePath, "Profile file");
 

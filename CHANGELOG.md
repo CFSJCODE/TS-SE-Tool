@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## Próxima versão
+
+- Um `game.sii` vazio (0 bytes), deixado por uma gravação interrompida em versões antigas,
+  agora é identificado como tal e a mensagem indica o backup disponível, em vez de sugerir
+  um formato de save novo.
+
 ## 0.3.13.0 — Português (Brasil) e visual moderno
 
 ### Idioma
