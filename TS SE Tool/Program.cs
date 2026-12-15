@@ -72,7 +72,7 @@ namespace TS_SE_Tool
             {
                 Exception ex = t.Exception;
 
-                string errorMsg = "Ocorreu um erro no aplicativo. Entre em contato com o desenvolvedor em " + Utilities.Web_Utilities.External.linkMailDeveloper + " . Os detalhes estão no arquivo \" Errorlog \".";
+                string errorMsg = "Ocorreu um erro no aplicativo. Relate o problema em " + Utilities.Web_Utilities.External.linkGithubIssues + " . Os detalhes estão no arquivo \" Errorlog \".";
 
                 IO_Utilities.ErrorLogWriter(ex.Message + "\n\nStack Trace:\n" + ex.StackTrace);
 
@@ -105,7 +105,7 @@ namespace TS_SE_Tool
             {
                 Exception ex = (Exception)e.ExceptionObject;
 
-                string errorMsg = "Ocorreu um erro no aplicativo. Entre em contato com o desenvolvedor em " + Utilities.Web_Utilities.External.linkMailDeveloper + " . Os detalhes estão no arquivo \" Errorlog \".";
+                string errorMsg = "Ocorreu um erro no aplicativo. Relate o problema em " + Utilities.Web_Utilities.External.linkGithubIssues + " . Os detalhes estão no arquivo \" Errorlog \".";
 
                 MessageBox.Show(errorMsg, "Erro fora da interface", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 

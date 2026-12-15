@@ -1,5 +1,16 @@
 # Histórico de mudanças
 
+## Próxima versão
+
+- Um `game.sii` vazio (0 bytes), deixado por uma gravação interrompida em versões antigas,
+  agora é identificado como tal e a mensagem indica o backup disponível, em vez de sugerir
+  um formato de save novo.
+- Os blocos `player_vehicles`, `car_job_log` e `car_job_generator` do 1.62 são
+  reconhecidos. Eles continuam gravados sem alteração, mas não geram mais aviso de bloco
+  desconhecido.
+- As mensagens de erro do aplicativo apontam para as issues deste fork, em vez do e-mail
+  do autor original.
+
 ## 0.3.13.0 — Português (Brasil) e visual moderno
 
 ### Idioma

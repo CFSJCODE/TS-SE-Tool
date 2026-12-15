@@ -54,6 +54,7 @@ namespace TS_SE_Tool.Utilities
         internal string linkSCSforum = "https://forum.scssoft.com/viewtopic.php?f=34&t=266092";
         internal string linkTMPforum = "https://forum.truckersmp.com/index.php?/topic/79561-ts-saveeditor-tool";
         internal string linkGithub = "https://github.com/CFSJCODE/TS-SE-Tool";
+        internal string linkGithubIssues = "https://github.com/CFSJCODE/TS-SE-Tool/issues";
         internal string linkGithubOriginal = "https://github.com/LIPtoH/TS-SE-Tool";
 
         internal string linkGithubReleases = "https://github.com/CFSJCODE/TS-SE-Tool/releases";
