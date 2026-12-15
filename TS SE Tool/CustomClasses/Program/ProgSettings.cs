@@ -36,7 +36,7 @@ namespace TS_SE_Tool
 
         public string   ProgPrevVersion { get; set; } = "";
 
-        public string   Language        { get; set; } = "Default";
+        public string   Language        { get; set; } = "pt-BR";
 
         public bool     ProposeRandom   { get; set; } = false;
 
@@ -80,8 +80,21 @@ namespace TS_SE_Tool
                             {
                                 Language = data;
 
+                                // Este fork usa Português (Brasil) como idioma padrão.
+                                // Configurações antigas com "Default" passam a abrir em pt-BR;
+                                // o inglês continua disponível no menu Idioma.
                                 if (Language == "Default")
-                                    Thread.CurrentThread.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+                                    Language = "pt-BR";
+
+                                try
+                                {
+                                    Thread.CurrentThread.CurrentUICulture = CultureInfo.GetCultureInfo(Language);
+                                }
+                                catch (CultureNotFoundException)
+                                {
+                                    Language = "pt-BR";
+                                    Thread.CurrentThread.CurrentUICulture = CultureInfo.GetCultureInfo(Language);
+                                }
 
                                 break;
                             }

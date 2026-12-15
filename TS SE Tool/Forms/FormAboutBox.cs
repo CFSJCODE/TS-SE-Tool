@@ -32,6 +32,7 @@ namespace TS_SE_Tool
         public FormAboutBox()
         {
             InitializeComponent();
+            Utilities.UiTheme.Apply(this);
 
             SetFormVisual();
             PopulateFormControls();
@@ -90,8 +91,8 @@ namespace TS_SE_Tool
         {
             string url = Utilities.Web_Utilities.External.linkHelpDeveloper;
 
-            DialogResult result = MessageBox.Show("This will open " + url + " web-page." + Environment.NewLine + "Do you want to continue?",
-                                                  "Support developer", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2);
+            DialogResult result = MessageBox.Show("Isto vai abrir a página " + url + "." + Environment.NewLine + "Deseja continuar?",
+                                                  "Apoiar o desenvolvedor", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button2);
             if (result == DialogResult.Yes)
                 System.Diagnostics.Process.Start(url);
         }

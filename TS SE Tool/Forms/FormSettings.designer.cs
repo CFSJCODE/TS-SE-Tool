@@ -98,7 +98,7 @@ namespace TS_SE_Tool
             this.buttonSave.Name = "buttonSave";
             this.buttonSave.Size = new System.Drawing.Size(176, 34);
             this.buttonSave.TabIndex = 0;
-            this.buttonSave.Text = "Save";
+            this.buttonSave.Text = "Salvar";
             this.buttonSave.UseVisualStyleBackColor = true;
             this.buttonSave.Click += new System.EventHandler(this.buttonSettingSave_Click);
             // 
@@ -109,7 +109,7 @@ namespace TS_SE_Tool
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(176, 34);
             this.buttonCancel.TabIndex = 1;
-            this.buttonCancel.Text = "Cancel";
+            this.buttonCancel.Text = "Cancelar";
             this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonSettingCancel_Click);
             // 
@@ -173,7 +173,7 @@ namespace TS_SE_Tool
             this.labelDistance.Name = "labelDistance";
             this.labelDistance.Size = new System.Drawing.Size(49, 13);
             this.labelDistance.TabIndex = 11;
-            this.labelDistance.Text = "Distance";
+            this.labelDistance.Text = "Distância";
             // 
             // labelJobPickupTime
             // 
@@ -184,7 +184,7 @@ namespace TS_SE_Tool
             this.labelJobPickupTime.Name = "labelJobPickupTime";
             this.labelJobPickupTime.Size = new System.Drawing.Size(170, 13);
             this.labelJobPickupTime.TabIndex = 0;
-            this.labelJobPickupTime.Text = "Cargo relevance time";
+            this.labelJobPickupTime.Text = "Tempo de validade da carga";
             // 
             // comboBoxSettingDistanceMesSelect
             // 
@@ -228,7 +228,7 @@ namespace TS_SE_Tool
             this.labelLoopEvery.Name = "labelLoopEvery";
             this.labelLoopEvery.Size = new System.Drawing.Size(61, 13);
             this.labelLoopEvery.TabIndex = 0;
-            this.labelLoopEvery.Text = "Loop Every";
+            this.labelLoopEvery.Text = "Repetir a cada";
             // 
             // labelCurrency
             // 
@@ -238,7 +238,7 @@ namespace TS_SE_Tool
             this.labelCurrency.Name = "labelCurrency";
             this.labelCurrency.Size = new System.Drawing.Size(49, 13);
             this.labelCurrency.TabIndex = 8;
-            this.labelCurrency.Text = "Currency";
+            this.labelCurrency.Text = "Moeda";
             // 
             // numericUpDownSettingLoopCitys
             // 
@@ -255,7 +255,7 @@ namespace TS_SE_Tool
             this.labelCity.Name = "labelCity";
             this.labelCity.Size = new System.Drawing.Size(23, 13);
             this.labelCity.TabIndex = 7;
-            this.labelCity.Text = "city";
+            this.labelCity.Text = "cidade";
             // 
             // labelDayShort
             // 
@@ -301,7 +301,7 @@ namespace TS_SE_Tool
             this.labelWeight.Name = "labelWeight";
             this.labelWeight.Size = new System.Drawing.Size(41, 13);
             this.labelWeight.TabIndex = 15;
-            this.labelWeight.Text = "Weight";
+            this.labelWeight.Text = "Peso";
             // 
             // comboBoxWeightMesSelect
             // 
@@ -324,7 +324,7 @@ namespace TS_SE_Tool
             this.Name = "FormSettings";
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Settings";
+            this.Text = "Configurações";
             this.tableLayoutPanel1.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();

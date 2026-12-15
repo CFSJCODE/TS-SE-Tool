@@ -32,6 +32,7 @@ namespace TS_SE_Tool
         public FormProgramSettings()
         {
             InitializeComponent();
+            Utilities.UiTheme.Apply(this);
 
             this.Icon = Utilities.Graphics_TSSET.IconFromImage(MainForm.ProgUIImgsDict["ProgramSettings"]);
 

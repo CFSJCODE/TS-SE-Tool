@@ -105,7 +105,7 @@ namespace TS_SE_Tool
             this.groupBox1.Size = new System.Drawing.Size(396, 405);
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Saved items";
+            this.groupBox1.Text = "Itens mantidos";
             // 
             // tableLayoutPanel2
             // 
@@ -184,7 +184,7 @@ namespace TS_SE_Tool
             this.labelSavedDrivers.Name = "labelSavedDrivers";
             this.labelSavedDrivers.Size = new System.Drawing.Size(189, 34);
             this.labelSavedDrivers.TabIndex = 2;
-            this.labelSavedDrivers.Text = "Drivers";
+            this.labelSavedDrivers.Text = "Motoristas";
             this.labelSavedDrivers.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // labelSavedTrucks
@@ -195,7 +195,7 @@ namespace TS_SE_Tool
             this.labelSavedTrucks.Name = "labelSavedTrucks";
             this.labelSavedTrucks.Size = new System.Drawing.Size(189, 34);
             this.labelSavedTrucks.TabIndex = 3;
-            this.labelSavedTrucks.Text = "Trucks";
+            this.labelSavedTrucks.Text = "Caminhões";
             this.labelSavedTrucks.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tableLayoutPanel4
@@ -234,7 +234,7 @@ namespace TS_SE_Tool
             this.groupBox2.Size = new System.Drawing.Size(396, 405);
             this.groupBox2.TabIndex = 1;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Items to sort";
+            this.groupBox2.Text = "Itens para organizar";
             // 
             // tableLayoutPanel3
             // 
@@ -340,7 +340,7 @@ namespace TS_SE_Tool
             this.labelSortingDrivers.Name = "labelSortingDrivers";
             this.labelSortingDrivers.Size = new System.Drawing.Size(189, 34);
             this.labelSortingDrivers.TabIndex = 2;
-            this.labelSortingDrivers.Text = "Drivers";
+            this.labelSortingDrivers.Text = "Motoristas";
             this.labelSortingDrivers.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // labelSortingTrucks
@@ -351,7 +351,7 @@ namespace TS_SE_Tool
             this.labelSortingTrucks.Name = "labelSortingTrucks";
             this.labelSortingTrucks.Size = new System.Drawing.Size(189, 34);
             this.labelSortingTrucks.TabIndex = 3;
-            this.labelSortingTrucks.Text = "Trucks";
+            this.labelSortingTrucks.Text = "Caminhões";
             this.labelSortingTrucks.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tableLayoutPanel8
@@ -378,7 +378,7 @@ namespace TS_SE_Tool
             this.buttonSave.Name = "buttonSave";
             this.buttonSave.Size = new System.Drawing.Size(195, 24);
             this.buttonSave.TabIndex = 0;
-            this.buttonSave.Text = "Save";
+            this.buttonSave.Text = "Salvar";
             this.buttonSave.UseVisualStyleBackColor = true;
             this.buttonSave.Click += new System.EventHandler(this.buttonSave_Click);
             // 
@@ -389,7 +389,7 @@ namespace TS_SE_Tool
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(195, 24);
             this.buttonCancel.TabIndex = 1;
-            this.buttonCancel.Text = "Cancel";
+            this.buttonCancel.Text = "Cancelar";
             this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
@@ -404,7 +404,7 @@ namespace TS_SE_Tool
             this.MinimumSize = new System.Drawing.Size(820, 480);
             this.Name = "FormGaragesSoldContent";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Saving content after Garages Sell";
+            this.Text = "Mantendo conteúdo após vender garagens";
             this.tableLayoutPanel1.ResumeLayout(false);
             this.groupBox1.ResumeLayout(false);
             this.tableLayoutPanel2.ResumeLayout(false);

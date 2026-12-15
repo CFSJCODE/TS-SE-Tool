@@ -98,35 +98,35 @@ namespace TS_SE_Tool
             // 
             this.tableLayoutPanel.SetColumnSpan(this.labelProductName, 2);
             this.labelProductName.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.labelProductName.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelProductName.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelProductName.Location = new System.Drawing.Point(6, 0);
             this.labelProductName.Margin = new System.Windows.Forms.Padding(6, 0, 3, 0);
             this.labelProductName.MaximumSize = new System.Drawing.Size(0, 17);
             this.labelProductName.Name = "labelProductName";
             this.labelProductName.Size = new System.Drawing.Size(256, 17);
             this.labelProductName.TabIndex = 19;
-            this.labelProductName.Text = "Product Name";
+            this.labelProductName.Text = "Nome do produto";
             this.labelProductName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // labelVersion
             // 
             this.tableLayoutPanel.SetColumnSpan(this.labelVersion, 2);
             this.labelVersion.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.labelVersion.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelVersion.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelVersion.Location = new System.Drawing.Point(6, 37);
             this.labelVersion.Margin = new System.Windows.Forms.Padding(6, 0, 3, 0);
             this.labelVersion.MaximumSize = new System.Drawing.Size(0, 17);
             this.labelVersion.Name = "labelVersion";
             this.labelVersion.Size = new System.Drawing.Size(256, 17);
             this.labelVersion.TabIndex = 0;
-            this.labelVersion.Text = "Version";
+            this.labelVersion.Text = "Versão";
             this.labelVersion.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // labelCopyright
             // 
             this.tableLayoutPanel.SetColumnSpan(this.labelCopyright, 2);
             this.labelCopyright.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.labelCopyright.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelCopyright.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelCopyright.Location = new System.Drawing.Point(6, 74);
             this.labelCopyright.Margin = new System.Windows.Forms.Padding(6, 0, 3, 0);
             this.labelCopyright.MaximumSize = new System.Drawing.Size(0, 17);
@@ -140,14 +140,14 @@ namespace TS_SE_Tool
             // 
             this.tableLayoutPanel.SetColumnSpan(this.labelSupportedGameVersions, 2);
             this.labelSupportedGameVersions.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.labelSupportedGameVersions.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelSupportedGameVersions.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelSupportedGameVersions.Location = new System.Drawing.Point(6, 111);
             this.labelSupportedGameVersions.Margin = new System.Windows.Forms.Padding(6, 0, 3, 0);
             this.labelSupportedGameVersions.MaximumSize = new System.Drawing.Size(0, 17);
             this.labelSupportedGameVersions.Name = "labelSupportedGameVersions";
             this.labelSupportedGameVersions.Size = new System.Drawing.Size(256, 17);
             this.labelSupportedGameVersions.TabIndex = 22;
-            this.labelSupportedGameVersions.Text = "Supported game versions";
+            this.labelSupportedGameVersions.Text = "Versões do jogo suportadas";
             this.labelSupportedGameVersions.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // textBoxDescription
@@ -163,7 +163,7 @@ namespace TS_SE_Tool
             this.textBoxDescription.Size = new System.Drawing.Size(256, 156);
             this.textBoxDescription.TabIndex = 23;
             this.textBoxDescription.TabStop = false;
-            this.textBoxDescription.Text = "Description";
+            this.textBoxDescription.Text = "Descrição";
             // 
             // label2
             // 
@@ -225,7 +225,7 @@ namespace TS_SE_Tool
             this.buttonSupportDeveloper.Name = "buttonSupportDeveloper";
             this.buttonSupportDeveloper.Size = new System.Drawing.Size(259, 52);
             this.buttonSupportDeveloper.TabIndex = 29;
-            this.buttonSupportDeveloper.Text = "Help developer\r\npaypal.me/LIPtoHCode";
+            this.buttonSupportDeveloper.Text = "Apoie o desenvolvedor\r\npaypal.me/LIPtoHCode";
             this.buttonSupportDeveloper.UseVisualStyleBackColor = true;
             this.buttonSupportDeveloper.Click += new System.EventHandler(this.buttonSupportDeveloper_Click);
             // 

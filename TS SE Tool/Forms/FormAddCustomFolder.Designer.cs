@@ -79,7 +79,7 @@ namespace TS_SE_Tool
             this.labelCustomPathDir.Name = "labelCustomPathDir";
             this.labelCustomPathDir.Size = new System.Drawing.Size(72, 13);
             this.labelCustomPathDir.TabIndex = 0;
-            this.labelCustomPathDir.Text = "Choose folder";
+            this.labelCustomPathDir.Text = "Escolher pasta";
             // 
             // buttonChooseFolder
             // 
@@ -88,7 +88,7 @@ namespace TS_SE_Tool
             this.buttonChooseFolder.Name = "buttonChooseFolder";
             this.buttonChooseFolder.Size = new System.Drawing.Size(180, 24);
             this.buttonChooseFolder.TabIndex = 1;
-            this.buttonChooseFolder.Text = "Choose folder";
+            this.buttonChooseFolder.Text = "Escolher pasta";
             this.buttonChooseFolder.UseVisualStyleBackColor = true;
             this.buttonChooseFolder.Click += new System.EventHandler(this.buttonChooseFolder_Click);
             // 
@@ -106,7 +106,7 @@ namespace TS_SE_Tool
             this.groupBoxFolderType.Size = new System.Drawing.Size(366, 119);
             this.groupBoxFolderType.TabIndex = 2;
             this.groupBoxFolderType.TabStop = false;
-            this.groupBoxFolderType.Text = "Folder type";
+            this.groupBoxFolderType.Text = "Tipo de pasta";
             // 
             // radioButtonUnknownFolderType
             // 
@@ -117,7 +117,7 @@ namespace TS_SE_Tool
             this.radioButtonUnknownFolderType.Size = new System.Drawing.Size(71, 17);
             this.radioButtonUnknownFolderType.TabIndex = 3;
             this.radioButtonUnknownFolderType.TabStop = true;
-            this.radioButtonUnknownFolderType.Text = "Unknown";
+            this.radioButtonUnknownFolderType.Text = "Desconhecido";
             this.radioButtonUnknownFolderType.UseVisualStyleBackColor = true;
             this.radioButtonUnknownFolderType.CheckedChanged += new System.EventHandler(this.radioButtonFolderType_CheckedChanged);
             // 
@@ -128,7 +128,7 @@ namespace TS_SE_Tool
             this.radioButtonSaveFolderType.Name = "radioButtonSaveFolderType";
             this.radioButtonSaveFolderType.Size = new System.Drawing.Size(80, 17);
             this.radioButtonSaveFolderType.TabIndex = 2;
-            this.radioButtonSaveFolderType.Text = "save Folder";
+            this.radioButtonSaveFolderType.Text = "Pasta de save";
             this.radioButtonSaveFolderType.UseVisualStyleBackColor = true;
             this.radioButtonSaveFolderType.CheckedChanged += new System.EventHandler(this.radioButtonFolderType_CheckedChanged);
             // 
@@ -139,7 +139,7 @@ namespace TS_SE_Tool
             this.radioButtonProfileFolderType.Name = "radioButtonProfileFolderType";
             this.radioButtonProfileFolderType.Size = new System.Drawing.Size(85, 17);
             this.radioButtonProfileFolderType.TabIndex = 1;
-            this.radioButtonProfileFolderType.Text = "profile Folder";
+            this.radioButtonProfileFolderType.Text = "Pasta de perfil";
             this.radioButtonProfileFolderType.UseVisualStyleBackColor = true;
             this.radioButtonProfileFolderType.CheckedChanged += new System.EventHandler(this.radioButtonFolderType_CheckedChanged);
             // 
@@ -150,7 +150,7 @@ namespace TS_SE_Tool
             this.radioButtonRootFolderType.Name = "radioButtonRootFolderType";
             this.radioButtonRootFolderType.Size = new System.Drawing.Size(75, 17);
             this.radioButtonRootFolderType.TabIndex = 0;
-            this.radioButtonRootFolderType.Text = "root Folder";
+            this.radioButtonRootFolderType.Text = "Pasta raiz";
             this.radioButtonRootFolderType.UseVisualStyleBackColor = true;
             this.radioButtonRootFolderType.CheckedChanged += new System.EventHandler(this.radioButtonFolderType_CheckedChanged);
             // 
@@ -189,7 +189,7 @@ namespace TS_SE_Tool
             this.buttonAddCustomPath.Name = "buttonAddCustomPath";
             this.buttonAddCustomPath.Size = new System.Drawing.Size(180, 24);
             this.buttonAddCustomPath.TabIndex = 3;
-            this.buttonAddCustomPath.Text = "ADD";
+            this.buttonAddCustomPath.Text = "ADICIONAR";
             this.buttonAddCustomPath.UseVisualStyleBackColor = true;
             this.buttonAddCustomPath.Click += new System.EventHandler(this.buttonAddCustomPath_Click);
             // 
@@ -203,7 +203,7 @@ namespace TS_SE_Tool
             this.groupBoxGameType.Size = new System.Drawing.Size(366, 60);
             this.groupBoxGameType.TabIndex = 4;
             this.groupBoxGameType.TabStop = false;
-            this.groupBoxGameType.Text = "Game type";
+            this.groupBoxGameType.Text = "Jogo";
             // 
             // tableLayoutPanel2
             // 
@@ -225,7 +225,7 @@ namespace TS_SE_Tool
             this.radioButtonGameTypeETS2.Appearance = System.Windows.Forms.Appearance.Button;
             this.radioButtonGameTypeETS2.AutoSize = true;
             this.radioButtonGameTypeETS2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.radioButtonGameTypeETS2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.radioButtonGameTypeETS2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.radioButtonGameTypeETS2.Location = new System.Drawing.Point(3, 3);
             this.radioButtonGameTypeETS2.Name = "radioButtonGameTypeETS2";
             this.radioButtonGameTypeETS2.Size = new System.Drawing.Size(174, 35);
@@ -241,7 +241,7 @@ namespace TS_SE_Tool
             this.radioButtonGameTypeATS.Appearance = System.Windows.Forms.Appearance.Button;
             this.radioButtonGameTypeATS.AutoSize = true;
             this.radioButtonGameTypeATS.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.radioButtonGameTypeATS.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.radioButtonGameTypeATS.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.radioButtonGameTypeATS.Location = new System.Drawing.Point(183, 3);
             this.radioButtonGameTypeATS.Name = "radioButtonGameTypeATS";
             this.radioButtonGameTypeATS.Size = new System.Drawing.Size(174, 35);
@@ -258,7 +258,7 @@ namespace TS_SE_Tool
             this.buttonEditCPlist.Name = "buttonEditCPlist";
             this.buttonEditCPlist.Size = new System.Drawing.Size(180, 24);
             this.buttonEditCPlist.TabIndex = 5;
-            this.buttonEditCPlist.Text = "Edit list";
+            this.buttonEditCPlist.Text = "Editar lista";
             this.buttonEditCPlist.UseVisualStyleBackColor = true;
             this.buttonEditCPlist.Click += new System.EventHandler(this.buttonEditCPlist_Click);
             // 
@@ -273,7 +273,7 @@ namespace TS_SE_Tool
             this.Del});
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
@@ -293,7 +293,7 @@ namespace TS_SE_Tool
             // Path
             // 
             this.Path.DataPropertyName = "Path";
-            this.Path.HeaderText = "Path";
+            this.Path.HeaderText = "Caminho";
             this.Path.MinimumWidth = 200;
             this.Path.Name = "Path";
             this.Path.ReadOnly = true;
@@ -301,11 +301,11 @@ namespace TS_SE_Tool
             // 
             // Del
             // 
-            this.Del.HeaderText = "Delete";
+            this.Del.HeaderText = "Excluir";
             this.Del.MinimumWidth = 50;
             this.Del.Name = "Del";
             this.Del.ReadOnly = true;
-            this.Del.Text = "Delete";
+            this.Del.Text = "Excluir";
             this.Del.UseColumnTextForButtonValue = true;
             this.Del.Width = 50;
             // 
@@ -317,7 +317,7 @@ namespace TS_SE_Tool
             this.buttonSave.Name = "buttonSave";
             this.buttonSave.Size = new System.Drawing.Size(180, 24);
             this.buttonSave.TabIndex = 7;
-            this.buttonSave.Text = "SAVE";
+            this.buttonSave.Text = "SALVAR";
             this.buttonSave.UseVisualStyleBackColor = true;
             this.buttonSave.Click += new System.EventHandler(this.buttonSave_Click);
             // 
@@ -331,7 +331,7 @@ namespace TS_SE_Tool
             this.MinimizeBox = false;
             this.Name = "FormAddCustomFolder";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Edit Custom folders";
+            this.Text = "Editar pastas personalizadas";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FormAddCustomFolder_FormClosing);
             this.groupBoxFolderType.ResumeLayout(false);
             this.groupBoxFolderType.PerformLayout();

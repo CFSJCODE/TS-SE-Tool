@@ -58,6 +58,7 @@ namespace TS_SE_Tool
         public FormShareUserColors()
         {
             InitializeComponent();
+            Utilities.UiTheme.Apply(this);
 
             this.Icon = Properties.Resources.MainIco;
 
@@ -724,7 +725,7 @@ namespace TS_SE_Tool
             string exportData = BitConverter.ToString(Utilities.ZipDataUtilities.zipText(tempData)).Replace("-", "");
             Clipboard.SetText(exportData);
 
-            FlexibleMessageBox.Show(this, "Color data has been copied", "Export", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+            FlexibleMessageBox.Show(this, "Os dados de cor foram copiados", "Exportar", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
         }
 
         private void buttonImportColors_Click(object sender, EventArgs e)
@@ -787,16 +788,16 @@ namespace TS_SE_Tool
                         AddNewSlotUserColors();
                     }
 
-                    FlexibleMessageBox.Show(this, "Color data has been inserted", "Import", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    FlexibleMessageBox.Show(this, "Os dados de cor foram inseridos", "Importar", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 }
                 else
-                    FlexibleMessageBox.Show(this, "Expected Color data but" + Environment.NewLine + Lines[0] + Environment.NewLine + "was found.",
-                    "Error. Wrong data.", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                    FlexibleMessageBox.Show(this, "Eram esperados dados de cor, mas" + Environment.NewLine + Lines[0] + Environment.NewLine + "foi encontrado.",
+                    "Erro. Dados inválidos.", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
             }
             catch (Exception ex)
             {
-                FlexibleMessageBox.Show(this, "Something gone wrong." + Environment.NewLine + Environment.NewLine + ex.Message,
-                "Error", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                FlexibleMessageBox.Show(this, "Algo deu errado." + Environment.NewLine + Environment.NewLine + ex.Message,
+                "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
             }
         }
 

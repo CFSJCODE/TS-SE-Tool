@@ -21,6 +21,7 @@ namespace TS_SE_Tool
         internal FormVehicleEditor(Save.Items.Vehicle _data, Dictionary<string, dynamic> _accessories)
         {
             InitializeComponent();
+            Utilities.UiTheme.Apply(this);
 
             VehicleData = _data;
             Accessories = _accessories;
@@ -126,7 +127,7 @@ namespace TS_SE_Tool
 
                 string accName = item.GetType().Name;
 
-                string dialogText = "Delete " + Utilities.TextUtilities.CapitalizeWord(accName.Replace('_', ' '));
+                string dialogText = "Excluir " + Utilities.TextUtilities.CapitalizeWord(accName.Replace('_', ' '));
 
                 if (accName == "Vehicle_Accessory")
                 {
@@ -135,7 +136,7 @@ namespace TS_SE_Tool
 
                 dialogText += " ?";
 
-                DialogResult dr = MessageBox.Show(dialogText, "Deleting item", MessageBoxButtons.YesNo);
+                DialogResult dr = MessageBox.Show(dialogText, "Excluindo item", MessageBoxButtons.YesNo);
 
                 if (dr == DialogResult.Yes)
                 {
@@ -226,7 +227,7 @@ namespace TS_SE_Tool
             if (Clipboard.ContainsText(TextDataFormat.Text))
                 result = Clipboard.GetText(TextDataFormat.Text);
             else
-                MessageBox.Show("No valid items");
+                MessageBox.Show("Nenhum item válido");
 
             if (result != null)
             {
@@ -234,7 +235,7 @@ namespace TS_SE_Tool
 
                 if (lines[0] != exportFormatString || lines.Count() < 4)
                 {
-                    MessageBox.Show("Non valid item");
+                    MessageBox.Show("Item inválido");
                     return;
                 }
 

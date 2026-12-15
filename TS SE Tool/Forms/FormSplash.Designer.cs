@@ -132,7 +132,7 @@ namespace TS_SE_Tool
             // 
             this.labelTSSE.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.labelTSSE.AutoSize = true;
-            this.labelTSSE.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelTSSE.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelTSSE.Location = new System.Drawing.Point(3, 15);
             this.labelTSSE.Name = "labelTSSE";
             this.labelTSSE.Size = new System.Drawing.Size(254, 20);
@@ -159,7 +159,7 @@ namespace TS_SE_Tool
             this.labelDownloadDescription.Name = "labelDownloadDescription";
             this.labelDownloadDescription.Size = new System.Drawing.Size(254, 13);
             this.labelDownloadDescription.TabIndex = 2;
-            this.labelDownloadDescription.Text = "You can download latest version from";
+            this.labelDownloadDescription.Text = "Baixe a versão mais recente em";
             this.labelDownloadDescription.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tableLayoutPanel4
@@ -187,7 +187,7 @@ namespace TS_SE_Tool
             this.labelor.Name = "labelor";
             this.labelor.Size = new System.Drawing.Size(44, 24);
             this.labelor.TabIndex = 5;
-            this.labelor.Text = "or";
+            this.labelor.Text = "ou";
             this.labelor.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // linkSecond
@@ -211,7 +211,7 @@ namespace TS_SE_Tool
             this.linkFirst.Size = new System.Drawing.Size(60, 24);
             this.linkFirst.TabIndex = 3;
             this.linkFirst.TabStop = true;
-            this.linkFirst.Text = "SCS Forum";
+            this.linkFirst.Text = "Fórum da SCS";
             this.linkFirst.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.linkFirst.Click += new System.EventHandler(this.linkFirst_Click);
             // 
@@ -223,7 +223,7 @@ namespace TS_SE_Tool
             this.labelHowtoDescription.Name = "labelHowtoDescription";
             this.labelHowtoDescription.Size = new System.Drawing.Size(254, 13);
             this.labelHowtoDescription.TabIndex = 6;
-            this.labelHowtoDescription.Text = "How to use it";
+            this.labelHowtoDescription.Text = "Como usar";
             this.labelHowtoDescription.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tableLayoutPanel3
@@ -253,7 +253,7 @@ namespace TS_SE_Tool
             this.linkLabelHelpLocalPDF.Size = new System.Drawing.Size(57, 13);
             this.linkLabelHelpLocalPDF.TabIndex = 0;
             this.linkLabelHelpLocalPDF.TabStop = true;
-            this.linkLabelHelpLocalPDF.Text = "Local PDF";
+            this.linkLabelHelpLocalPDF.Text = "PDF local";
             this.linkLabelHelpLocalPDF.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabelHelpLocalPDF_LinkClicked);
             // 
             // linkLabelHelpYouTube
@@ -275,7 +275,7 @@ namespace TS_SE_Tool
             this.labelor2.Name = "labelor2";
             this.labelor2.Size = new System.Drawing.Size(44, 24);
             this.labelor2.TabIndex = 2;
-            this.labelor2.Text = "or";
+            this.labelor2.Text = "ou";
             this.labelor2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // linkLabelNewVersion
@@ -324,7 +324,7 @@ namespace TS_SE_Tool
             this.labelSupportDeveloper.Name = "labelSupportDeveloper";
             this.labelSupportDeveloper.Size = new System.Drawing.Size(254, 13);
             this.labelSupportDeveloper.TabIndex = 12;
-            this.labelSupportDeveloper.Text = "Help Developer";
+            this.labelSupportDeveloper.Text = "Apoiar o desenvolvedor";
             this.labelSupportDeveloper.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // FormSplash

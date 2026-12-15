@@ -47,6 +47,7 @@ namespace OpenPainter.ColorPicker
         public FormColorPicker(Color starting_color)
 		{
 			InitializeComponent();
+			TS_SE_Tool.Utilities.UiTheme.Apply(this);
 
             this.Icon = TS_SE_Tool.Properties.Resources.MainIco;
 
@@ -264,7 +265,7 @@ namespace OpenPainter.ColorPicker
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(258, 24);
             this.buttonCancel.TabIndex = 5;
-            this.buttonCancel.Text = "Cancel";
+            this.buttonCancel.Text = "Cancelar";
             this.buttonCancel.Click += new System.EventHandler(this.m_cmd_Cancel_Click);
             // 
             // m_txt_Hue
@@ -561,7 +562,7 @@ namespace OpenPainter.ColorPicker
             this.labelnew.Name = "labelnew";
             this.labelnew.Size = new System.Drawing.Size(116, 13);
             this.labelnew.TabIndex = 46;
-            this.labelnew.Text = "new";
+            this.labelnew.Text = "novo";
             this.labelnew.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // labelold
@@ -573,7 +574,7 @@ namespace OpenPainter.ColorPicker
             this.labelold.Name = "labelold";
             this.labelold.Size = new System.Drawing.Size(116, 13);
             this.labelold.TabIndex = 46;
-            this.labelold.Text = "old";
+            this.labelold.Text = "antigo";
             this.labelold.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // m_ctrl_BigBox
@@ -612,7 +613,7 @@ namespace OpenPainter.ColorPicker
             this.buttonClearColor.Name = "buttonClearColor";
             this.buttonClearColor.Size = new System.Drawing.Size(79, 34);
             this.buttonClearColor.TabIndex = 47;
-            this.buttonClearColor.Text = "Clear";
+            this.buttonClearColor.Text = "Limpar";
             this.buttonClearColor.Click += new System.EventHandler(this.buttonClearColor_Click);
             // 
             // tableLayoutPanel1
@@ -682,7 +683,7 @@ namespace OpenPainter.ColorPicker
             this.buttonApply.Name = "buttonApply";
             this.buttonApply.Size = new System.Drawing.Size(79, 23);
             this.buttonApply.TabIndex = 49;
-            this.buttonApply.Text = "Apply";
+            this.buttonApply.Text = "Aplicar";
             this.buttonApply.UseVisualStyleBackColor = true;
             // 
             // tableLayoutPanel2
@@ -718,7 +719,7 @@ namespace OpenPainter.ColorPicker
             this.Name = "FormColorPicker";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Color Picker";
+            this.Text = "Seletor de cores";
             this.Load += new System.EventHandler(this.frmColorPicker_Load);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
@@ -832,7 +833,7 @@ namespace OpenPainter.ColorPicker
 
 			if (has_illegal_chars)
 			{
-				MessageBox.Show("Hex must be a hex value between 0x000000 and 0xFFFFFF");
+				MessageBox.Show("O valor hexadecimal deve estar entre 0x000000 e 0xFFFFFF");
 				WriteHexData(_rgb);
 				return;
 			}
@@ -962,7 +963,7 @@ namespace OpenPainter.ColorPicker
 
 			if (has_illegal_chars)
 			{
-				MessageBox.Show("Hue must be a number value between 0 and 360");
+				MessageBox.Show("O matiz deve ser um número entre 0 e 360");
 				UpdateTextBoxes();
 				return;
 			}
@@ -971,13 +972,13 @@ namespace OpenPainter.ColorPicker
 
 			if (hue < 0)
 			{
-				MessageBox.Show("An integer between 0 and 360 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 360.\nO valor mais próximo foi inserido.");
 				m_txt_Hue.Text = "0";
 				_hsl.H = 0.0;
 			}
 			else if (hue > 360)
 			{
-				MessageBox.Show("An integer between 0 and 360 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 360.\nO valor mais próximo foi inserido.");
 				m_txt_Hue.Text = "360";
 				_hsl.H = 1.0;
 			}
@@ -1014,7 +1015,7 @@ namespace OpenPainter.ColorPicker
 
 			if (has_illegal_chars)
 			{
-				MessageBox.Show("Saturation must be a number value between 0 and 100");
+				MessageBox.Show("A saturação deve ser um número entre 0 e 100");
 				UpdateTextBoxes();
 				return;
 			}
@@ -1023,13 +1024,13 @@ namespace OpenPainter.ColorPicker
 
 			if (sat < 0)
 			{
-				MessageBox.Show("An integer between 0 and 100 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 100.\nO valor mais próximo foi inserido.");
 				m_txt_Sat.Text = "0";
 				_hsl.S = 0.0;
 			}
 			else if (sat > 100)
 			{
-				MessageBox.Show("An integer between 0 and 100 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 100.\nO valor mais próximo foi inserido.");
 				m_txt_Sat.Text = "100";
 				_hsl.S = 1.0;
 			}
@@ -1066,7 +1067,7 @@ namespace OpenPainter.ColorPicker
 
 			if (has_illegal_chars)
 			{
-				MessageBox.Show("Brightness must be a number value between 0 and 100.");
+				MessageBox.Show("O brilho deve ser um número entre 0 e 100.");
 				UpdateTextBoxes();
 				return;
 			}
@@ -1075,13 +1076,13 @@ namespace OpenPainter.ColorPicker
 
 			if (lum < 0)
 			{
-				MessageBox.Show("An integer between 0 and 100 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 100.\nO valor mais próximo foi inserido.");
 				m_txt_Black.Text = "0";
 				_hsl.B = 0.0;
 			}
 			else if (lum > 100)
 			{
-				MessageBox.Show("An integer between 0 and 100 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 100.\nO valor mais próximo foi inserido.");
 				m_txt_Black.Text = "100";
 				_hsl.B = 1.0;
 			}
@@ -1118,7 +1119,7 @@ namespace OpenPainter.ColorPicker
 
 			if (has_illegal_chars)
 			{
-				MessageBox.Show("Red must be a number value between 0 and 255");
+				MessageBox.Show("O vermelho deve ser um número entre 0 e 255");
 				UpdateTextBoxes();
 				return;
 			}
@@ -1127,13 +1128,13 @@ namespace OpenPainter.ColorPicker
 
 			if (red < 0)
 			{
-				MessageBox.Show("An integer between 0 and 255 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 255.\nO valor mais próximo foi inserido.");
 				m_txt_Sat.Text = "0";
 				_rgb = Color.FromArgb(0, _rgb.G, _rgb.B);
 			}
 			else if (red > 255)
 			{
-				MessageBox.Show("An integer between 0 and 255 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 255.\nO valor mais próximo foi inserido.");
 				m_txt_Sat.Text = "255";
 				_rgb = Color.FromArgb(255, _rgb.G, _rgb.B);
 			}
@@ -1170,7 +1171,7 @@ namespace OpenPainter.ColorPicker
 
 			if (has_illegal_chars)
 			{
-				MessageBox.Show("Green must be a number value between 0 and 255");
+				MessageBox.Show("O verde deve ser um número entre 0 e 255");
 				UpdateTextBoxes();
 				return;
 			}
@@ -1179,13 +1180,13 @@ namespace OpenPainter.ColorPicker
 
 			if (green < 0)
 			{
-				MessageBox.Show("An integer between 0 and 255 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 255.\nO valor mais próximo foi inserido.");
 				m_txt_Green.Text = "0";
 				_rgb = Color.FromArgb(_rgb.R, 0, _rgb.B);
 			}
 			else if (green > 255)
 			{
-				MessageBox.Show("An integer between 0 and 255 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 255.\nO valor mais próximo foi inserido.");
 				m_txt_Green.Text = "255";
 				_rgb = Color.FromArgb(_rgb.R, 255, _rgb.B);
 			}
@@ -1222,7 +1223,7 @@ namespace OpenPainter.ColorPicker
 
 			if (has_illegal_chars)
 			{
-				MessageBox.Show("Blue must be a number value between 0 and 255");
+				MessageBox.Show("O azul deve ser um número entre 0 e 255");
 				UpdateTextBoxes();
 				return;
 			}
@@ -1231,13 +1232,13 @@ namespace OpenPainter.ColorPicker
 
 			if (blue < 0)
 			{
-				MessageBox.Show("An integer between 0 and 255 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 255.\nO valor mais próximo foi inserido.");
 				m_txt_Blue.Text = "0";
 				_rgb = Color.FromArgb(_rgb.R, _rgb.G, 0);
 			}
 			else if (blue > 255)
 			{
-				MessageBox.Show("An integer between 0 and 255 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 255.\nO valor mais próximo foi inserido.");
 				m_txt_Blue.Text = "255";
 				_rgb = Color.FromArgb(_rgb.R, _rgb.G, 255);
 			}
@@ -1274,7 +1275,7 @@ namespace OpenPainter.ColorPicker
 
 			if (has_illegal_chars)
 			{
-				MessageBox.Show("Cyan must be a number value between 0 and 100");
+				MessageBox.Show("O ciano deve ser um número entre 0 e 100");
 				UpdateTextBoxes();
 				return;
 			}
@@ -1283,12 +1284,12 @@ namespace OpenPainter.ColorPicker
 
 			if (cyan < 0)
 			{
-				MessageBox.Show("An integer between 0 and 100 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 100.\nO valor mais próximo foi inserido.");
 				_cmyk.C = 0.0;
 			}
 			else if (cyan > 100)
 			{
-				MessageBox.Show("An integer between 0 and 100 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 100.\nO valor mais próximo foi inserido.");
 				_cmyk.C = 1.0;
 			}
 			else
@@ -1324,7 +1325,7 @@ namespace OpenPainter.ColorPicker
 
 			if (has_illegal_chars)
 			{
-				MessageBox.Show("Magenta must be a number value between 0 and 100");
+				MessageBox.Show("O magenta deve ser um número entre 0 e 100");
 				UpdateTextBoxes();
 				return;
 			}
@@ -1333,13 +1334,13 @@ namespace OpenPainter.ColorPicker
 
 			if (magenta < 0)
 			{
-				MessageBox.Show("An integer between 0 and 100 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 100.\nO valor mais próximo foi inserido.");
 				m_txt_Magenta.Text = "0";
 				_cmyk.M = 0.0;
 			}
 			else if (magenta > 100)
 			{
-				MessageBox.Show("An integer between 0 and 100 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 100.\nO valor mais próximo foi inserido.");
 				m_txt_Magenta.Text = "100";
 				_cmyk.M = 1.0;
 			}
@@ -1376,7 +1377,7 @@ namespace OpenPainter.ColorPicker
 
 			if (has_illegal_chars)
 			{
-				MessageBox.Show("Yellow must be a number value between 0 and 100");
+				MessageBox.Show("O amarelo deve ser um número entre 0 e 100");
 				UpdateTextBoxes();
 				return;
 			}
@@ -1385,13 +1386,13 @@ namespace OpenPainter.ColorPicker
 
 			if (yellow < 0)
 			{
-				MessageBox.Show("An integer between 0 and 100 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 100.\nO valor mais próximo foi inserido.");
 				m_txt_Yellow.Text = "0";
 				_cmyk.Y = 0.0;
 			}
 			else if (yellow > 100)
 			{
-				MessageBox.Show("An integer between 0 and 100 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 100.\nO valor mais próximo foi inserido.");
 				m_txt_Yellow.Text = "100";
 				_cmyk.Y = 1.0;
 			}
@@ -1428,7 +1429,7 @@ namespace OpenPainter.ColorPicker
 
 			if (has_illegal_chars)
 			{
-				MessageBox.Show("Key must be a number value between 0 and 100");
+				MessageBox.Show("O preto (K) deve ser um número entre 0 e 100");
 				UpdateTextBoxes();
 				return;
 			}
@@ -1437,13 +1438,13 @@ namespace OpenPainter.ColorPicker
 
 			if (key < 0)
 			{
-				MessageBox.Show("An integer between 0 and 100 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 100.\nO valor mais próximo foi inserido.");
 				m_txt_K.Text = "0";
 				_cmyk.K = 0.0;
 			}
 			else if (key > 100)
 			{
-				MessageBox.Show("An integer between 0 and 100 is required.\nClosest value inserted.");
+				MessageBox.Show("É necessário um número inteiro entre 0 e 100.\nO valor mais próximo foi inserido.");
 				m_txt_K.Text = "100";
 				_cmyk.K = 1.0;
 			}

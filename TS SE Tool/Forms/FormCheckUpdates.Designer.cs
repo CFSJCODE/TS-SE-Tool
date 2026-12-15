@@ -92,7 +92,7 @@ namespace TS_SE_Tool
             this.labelStatus.Name = "labelStatus";
             this.labelStatus.Size = new System.Drawing.Size(294, 13);
             this.labelStatus.TabIndex = 1;
-            this.labelStatus.Text = "Loading...";
+            this.labelStatus.Text = "Carregando...";
             this.labelStatus.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // buttonDownload
@@ -103,7 +103,7 @@ namespace TS_SE_Tool
             this.buttonDownload.Name = "buttonDownload";
             this.buttonDownload.Size = new System.Drawing.Size(294, 34);
             this.buttonDownload.TabIndex = 3;
-            this.buttonDownload.Text = "Download";
+            this.buttonDownload.Text = "Baixar";
             this.buttonDownload.UseVisualStyleBackColor = true;
             this.buttonDownload.Visible = false;
             // 

@@ -95,13 +95,13 @@ namespace TS_SE_Tool
             // labelProfileName
             // 
             this.labelProfileName.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.labelProfileName.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelProfileName.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelProfileName.Location = new System.Drawing.Point(3, 0);
             this.labelProfileName.Name = "labelProfileName";
             this.labelProfileName.Padding = new System.Windows.Forms.Padding(1, 0, 0, 0);
             this.labelProfileName.Size = new System.Drawing.Size(78, 34);
             this.labelProfileName.TabIndex = 3;
-            this.labelProfileName.Text = "Profile Name";
+            this.labelProfileName.Text = "Nome do perfil";
             this.labelProfileName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // labelProfileNameValue
@@ -113,7 +113,7 @@ namespace TS_SE_Tool
             this.labelProfileNameValue.Name = "labelProfileNameValue";
             this.labelProfileNameValue.Size = new System.Drawing.Size(35, 34);
             this.labelProfileNameValue.TabIndex = 4;
-            this.labelProfileNameValue.Text = "Name";
+            this.labelProfileNameValue.Text = "Nome";
             this.labelProfileNameValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // tableLayoutPanel3
@@ -149,7 +149,7 @@ namespace TS_SE_Tool
             this.buttonRenameProfile.Name = "buttonRenameProfile";
             this.buttonRenameProfile.Size = new System.Drawing.Size(302, 24);
             this.buttonRenameProfile.TabIndex = 1;
-            this.buttonRenameProfile.Text = "Rename Profile";
+            this.buttonRenameProfile.Text = "Renomear perfil";
             this.buttonRenameProfile.UseVisualStyleBackColor = true;
             this.buttonRenameProfile.Click += new System.EventHandler(this.buttonRenameProfile_Click);
             // 
@@ -160,7 +160,7 @@ namespace TS_SE_Tool
             this.buttonCloneProfile.Name = "buttonCloneProfile";
             this.buttonCloneProfile.Size = new System.Drawing.Size(302, 24);
             this.buttonCloneProfile.TabIndex = 2;
-            this.buttonCloneProfile.Text = "Clone Profile";
+            this.buttonCloneProfile.Text = "Clonar perfil";
             this.buttonCloneProfile.UseVisualStyleBackColor = true;
             this.buttonCloneProfile.Click += new System.EventHandler(this.buttonCloneProfile_Click);
             // 
@@ -171,7 +171,7 @@ namespace TS_SE_Tool
             this.buttonExportSettings.Name = "buttonExportSettings";
             this.buttonExportSettings.Size = new System.Drawing.Size(302, 24);
             this.buttonExportSettings.TabIndex = 3;
-            this.buttonExportSettings.Text = "Export";
+            this.buttonExportSettings.Text = "Exportar";
             this.buttonExportSettings.UseVisualStyleBackColor = true;
             this.buttonExportSettings.Click += new System.EventHandler(this.buttonExportSettings_Click);
             // 
@@ -182,7 +182,7 @@ namespace TS_SE_Tool
             this.buttonImportSettings.Name = "buttonImportSettings";
             this.buttonImportSettings.Size = new System.Drawing.Size(302, 24);
             this.buttonImportSettings.TabIndex = 4;
-            this.buttonImportSettings.Text = "Import";
+            this.buttonImportSettings.Text = "Importar";
             this.buttonImportSettings.UseVisualStyleBackColor = true;
             this.buttonImportSettings.Click += new System.EventHandler(this.buttonImportSettings_Click);
             // 
@@ -194,7 +194,7 @@ namespace TS_SE_Tool
             this.labelSettings.Name = "labelSettings";
             this.labelSettings.Size = new System.Drawing.Size(302, 30);
             this.labelSettings.TabIndex = 5;
-            this.labelSettings.Text = "Settings";
+            this.labelSettings.Text = "Configurações";
             this.labelSettings.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // buttonRestoreProfileBackup
@@ -204,7 +204,7 @@ namespace TS_SE_Tool
             this.buttonRestoreProfileBackup.Name = "buttonRestoreProfileBackup";
             this.buttonRestoreProfileBackup.Size = new System.Drawing.Size(302, 24);
             this.buttonRestoreProfileBackup.TabIndex = 8;
-            this.buttonRestoreProfileBackup.Text = "Restore profile Backup";
+            this.buttonRestoreProfileBackup.Text = "Restaurar backup do perfil";
             this.buttonRestoreProfileBackup.UseVisualStyleBackColor = true;
             this.buttonRestoreProfileBackup.Click += new System.EventHandler(this.buttonRestoreProfileBackup_Click);
             // 
@@ -215,7 +215,7 @@ namespace TS_SE_Tool
             this.buttonOK.Name = "buttonOK";
             this.buttonOK.Size = new System.Drawing.Size(304, 34);
             this.buttonOK.TabIndex = 10;
-            this.buttonOK.Text = "Save";
+            this.buttonOK.Text = "Salvar";
             this.buttonOK.UseVisualStyleBackColor = true;
             // 
             // FormProfileEditor
@@ -231,7 +231,7 @@ namespace TS_SE_Tool
             this.MinimumSize = new System.Drawing.Size(326, 400);
             this.Name = "FormProfileEditor";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Profile Manager";
+            this.Text = "Gerenciador de perfis";
             this.Load += new System.EventHandler(this.FormProfileEditor_Load);
             this.Shown += new System.EventHandler(this.FormProfileEditor_Shown);
             this.tableLayoutPanel1.ResumeLayout(false);

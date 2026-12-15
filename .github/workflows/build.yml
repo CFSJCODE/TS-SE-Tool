@@ -1,4 +1,4 @@
-name: Build
+name: Compilação
 
 on:
   push:
@@ -12,21 +12,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up MSBuild
+      - name: Configurar MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Set up NuGet
+      - name: Configurar NuGet
         uses: NuGet/setup-nuget@v2
 
-      - name: Restore NuGet packages
+      - name: Restaurar pacotes NuGet
         run: nuget restore "TS SE Tool.sln"
 
-      - name: Build (Release)
+      - name: Compilar (Release)
         run: msbuild "TS SE Tool.sln" /p:Configuration=Release /m /verbosity:minimal
 
-      # Binaries only. A distributable release also needs the "img" and "lang"
-      # runtime folders that ship inside the TS.SE.Tool.<version>.zip releases.
-      - name: Upload build output
+      # Binários e a pasta "lang" (copiada pela compilação). Uma release para distribuição
+      # também precisa da pasta "img", que vai dentro do TS.SE.Tool.<versão>.zip.
+      - name: Enviar resultado da compilação
         uses: actions/upload-artifact@v4
         with:
           name: TS-SE-Tool-Release-${{ github.sha }}

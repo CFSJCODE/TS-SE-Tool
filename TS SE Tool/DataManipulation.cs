@@ -141,8 +141,8 @@ namespace TS_SE_Tool
                 if (MainSaveFileInfoData.Version > SupportedSavefileVersionETS2[1])
                 {
                     string dialogCaption = "", dialogText = "";
-                    string[] returnValues = HelpTranslateDialogOrDefault("UnsupportedVersion", "Unsupported save version",
-                        "Save version {0} is newer than the versions this build was tested with.\nUnknown data is kept unchanged.\nDo you want to continue?");
+                    string[] returnValues = HelpTranslateDialogOrDefault("UnsupportedVersion", "Versão de save não suportada",
+                        "A versão {0} do save é mais nova que as testadas nesta versão do programa.\nDados desconhecidos serão mantidos sem alteração.\nDeseja continuar?");
 
                     dialogText = Regex.Unescape(String.Format(returnValues[1], MainSaveFileInfoData.Version));
 
@@ -158,8 +158,8 @@ namespace TS_SE_Tool
                 if (MainSaveFileInfoData.Version < SupportedSavefileVersionETS2[0])
                 {
                     string dialogCaption = "", dialogText = "";
-                    string[] returnValues = HelpTranslateDialogOrDefault("NoBackwardCompatibility", "Unsupported save version",
-                        "Save version {0} is older than the oldest version this build supports.");
+                    string[] returnValues = HelpTranslateDialogOrDefault("NoBackwardCompatibility", "Versão de save não suportada",
+                        "A versão {0} do save é mais antiga que a mínima suportada por esta versão do programa.");
 
                     dialogText = Regex.Unescape(String.Format(returnValues[1], MainSaveFileInfoData.Version));
 
@@ -174,7 +174,7 @@ namespace TS_SE_Tool
             }
             else if (MainSaveFileInfoData.Version == 0)
             {
-                DialogResult result = UpdateStatusBarMessage.ShowMessageBox(this, "Savefile version was not recognised." + Environment.NewLine + "Do you want to continue?", "Version not recognised", MessageBoxButtons.YesNo);
+                DialogResult result = UpdateStatusBarMessage.ShowMessageBox(this, "A versão do save não foi reconhecida." + Environment.NewLine + "Deseja continuar?", "Versão não reconhecida", MessageBoxButtons.YesNo);
 
                 if (result == DialogResult.No)
                 {
@@ -207,7 +207,7 @@ namespace TS_SE_Tool
 
                     if (dbdep.Count > 0)
                     {
-                        dbdepstr += "\r\nDependencies only in Database (" + dbdep.Count.ToString() + ") will be Deleted:\r\n";
+                        dbdepstr += "\r\nDependências só no banco de dados (" + dbdep.Count.ToString() + ") serão removidas:\r\n";
                         int i = 0;
                         foreach (string temp in dbdep)
                         {
@@ -218,7 +218,7 @@ namespace TS_SE_Tool
 
                     if (sfdep.Count > 0)
                     {
-                        sfdepstr += "\r\nDependencies only in Save file (" + sfdep.Count.ToString() + ") will be Added:\r\n";
+                        sfdepstr += "\r\nDependências só no save (" + sfdep.Count.ToString() + ") serão adicionadas:\r\n";
                         int i = 0;
                         foreach (string temp in sfdep)
                         {
@@ -228,10 +228,10 @@ namespace TS_SE_Tool
                     }
 
                     DialogResult r = UpdateStatusBarMessage.ShowMessageBox(this,
-                        "Save file and Database has different Dependencies due to installed\\deleted mods\\dlc's." + Environment.NewLine +
-                        "This may result in wrong path and cargo data." + Environment.NewLine + Environment.NewLine +
-                        "Do you want to Proceed and Update Dependencies?" + Environment.NewLine +
-                        dbdepstr + Environment.NewLine + sfdepstr, "Dependencies conflict",
+                        "O save e o banco de dados têm dependências diferentes por causa de mods\\DLCs instalados ou removidos." + Environment.NewLine +
+                        "Isso pode gerar dados de rota e carga incorretos." + Environment.NewLine + Environment.NewLine +
+                        "Deseja continuar e atualizar as dependências?" + Environment.NewLine +
+                        dbdepstr + Environment.NewLine + sfdepstr, "Conflito de dependências",
                         MessageBoxButtons.YesNo);
 
                     if (r == DialogResult.Yes)
@@ -276,7 +276,7 @@ namespace TS_SE_Tool
 
             if (!File.Exists(tempSiiInfoPath))
             {
-                IO_Utilities.LogWriter("File does not exist in " + tempSiiInfoPath);
+                IO_Utilities.LogWriter("O arquivo não existe em " + tempSiiInfoPath);
                 UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_could_not_find_file");
             }
             else
@@ -299,13 +299,13 @@ namespace TS_SE_Tool
 
                     if (decodeAttempt == 5)
                     {
-                        IO_Utilities.LogWriter("Could not decrypt after 5 attempts");
+                        IO_Utilities.LogWriter("Não foi possível descriptografar após 5 tentativas");
                         UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_could_not_decode_file");
                     }
                 }
                 catch
                 {
-                    IO_Utilities.LogWriter("Could not read: " + tempSiiInfoPath);
+                    IO_Utilities.LogWriter("Não foi possível ler: " + tempSiiInfoPath);
                 }
 
                 if ((tempFile == null) || (tempFile[0] != "SiiNunit"))
@@ -1259,12 +1259,12 @@ namespace TS_SE_Tool
             catch (SqlCeException sqlexception)
             {
                 UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_sql_exception");
-                MessageBox.Show(sqlexception.Message + "\r\n" + _sql_string, "SQL Exception. Update DB", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(sqlexception.Message + "\r\n" + _sql_string, "Exceção SQL. Atualizar BD", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (Exception ex)
             {
                 UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_exception");
-                MessageBox.Show(ex.Message, "Exception.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.Message, "Exceção.", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -1293,12 +1293,12 @@ namespace TS_SE_Tool
                     catch (SqlCeException sqlexception)
                     {
                         UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_sql_exception");
-                        MessageBox.Show(sqlexception.Message, "SQL Exception. Create DB", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(sqlexception.Message, "Exceção SQL. Criar BD", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                     catch (Exception ex)
                     {
                         UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_exception");
-                        MessageBox.Show(ex.Message, "Exception.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(ex.Message, "Exceção.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }
@@ -1336,14 +1336,14 @@ namespace TS_SE_Tool
             catch (SqlCeException sqlexception)
             {
                 UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_sql_exception");
-                MessageBox.Show(sqlexception.Message, "SQL Exception. Load all Distances", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(sqlexception.Message, "Exceção SQL. Carregar distâncias", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                 IO_Utilities.LogWriter("Getting Data went wrong");
             }
             catch (Exception ex)
             {
                 UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_exception");
-                MessageBox.Show(ex.Message, "Exception.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.Message, "Exceção.", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                 IO_Utilities.LogWriter("Getting Data went wrong");
             }
@@ -1971,7 +1971,7 @@ namespace TS_SE_Tool
                             }
                             catch (SqlCeException sqlexception)
                             {
-                                MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "SQL Exception.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "Exceção SQL.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             }
 
                             if (_rowsupdated == 0)
@@ -2300,12 +2300,12 @@ namespace TS_SE_Tool
                     catch (SqlCeException sqlexception)
                     {
                         UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_sql_exception");
-                        MessageBox.Show(sqlexception.Message, "SQL Exception. Ext Data", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(sqlexception.Message, "Exceção SQL. Dados externos", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                     catch (Exception ex)
                     {
                         UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_exception");
-                        MessageBox.Show(ex.Message, "Exception.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(ex.Message, "Exceção.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }
@@ -2356,7 +2356,7 @@ namespace TS_SE_Tool
                             }
                             catch (SqlCeException sqlexception)
                             {
-                                MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "SQL Exception.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "Exceção SQL.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             }
                         }
 
@@ -2390,7 +2390,7 @@ namespace TS_SE_Tool
                             }
                             catch (SqlCeException sqlexception)
                             {
-                                MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "SQL Exception.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "Exceção SQL.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             }
 
                             foreach (string body_types in tempcargo.BodyTypes)
@@ -2422,7 +2422,7 @@ namespace TS_SE_Tool
                                 }
                                 catch (SqlCeException sqlexception)
                                 {
-                                    MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "SQL Exception.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                    MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "Exceção SQL.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                                 }
                             }
 
@@ -2478,7 +2478,7 @@ namespace TS_SE_Tool
                             }
                             catch (SqlCeException sqlexception)
                             {
-                                MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "SQL Exception.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "Exceção SQL.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             }
                         }
 
@@ -2496,7 +2496,7 @@ namespace TS_SE_Tool
                             }
                             catch (SqlCeException sqlexception)
                             {
-                                MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "SQL Exception.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "Exceção SQL.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             }
 
                             updatecommandText = "SELECT ID_company FROM [CompaniesTable] WHERE CompanyName = '" + tempCompany.CompanyName + "' ";
@@ -2541,14 +2541,14 @@ namespace TS_SE_Tool
                                         }
                                         catch (SqlCeException sqlexception)
                                         {
-                                            MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "SQL Exception.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                            MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "Exceção SQL.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                                         }
                                     }
 
                                 }
                                 catch (SqlCeException sqlexception)
                                 {
-                                    MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "SQL Exception.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                    MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "Exceção SQL.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                                 }
 
 
@@ -2583,14 +2583,14 @@ namespace TS_SE_Tool
                                         }
                                         catch (SqlCeException sqlexception)
                                         {
-                                            MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "SQL Exception.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                            MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "Exceção SQL.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                                         }
                                     }
 
                                 }
                                 catch (SqlCeException sqlexception)
                                 {
-                                    MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "SQL Exception.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                    MessageBox.Show(sqlexception.Message + " | " + sqlexception.ErrorCode, "Exceção SQL.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                                 }
 
 

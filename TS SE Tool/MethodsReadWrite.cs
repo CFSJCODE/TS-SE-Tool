@@ -615,7 +615,7 @@ namespace TS_SE_Tool
             {
                 e.Cancel = true;
 
-                DialogResult DR = UpdateStatusBarMessage.ShowMessageBox(this, "Save file does not exist.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                DialogResult DR = UpdateStatusBarMessage.ShowMessageBox(this, "O save não existe.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                 return;
             }
@@ -636,8 +636,8 @@ namespace TS_SE_Tool
             {
                 e.Cancel = true;
 
-                DialogResult DR = UpdateStatusBarMessage.ShowMessageBox(this, "Error occured during preprocessing Profile file." + Environment.NewLine +
-                    "Probably New \\ Updated format.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                DialogResult DR = UpdateStatusBarMessage.ShowMessageBox(this, "Erro ao pré-processar o arquivo de perfil." + Environment.NewLine +
+                    "Provavelmente é um formato novo ou atualizado.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                 return;
             }
@@ -657,8 +657,8 @@ namespace TS_SE_Tool
             {
                 e.Cancel = true;
 
-                DialogResult DR = UpdateStatusBarMessage.ShowMessageBox(this, "Error occured during preprocessing Info file." + Environment.NewLine +
-                    "Probably New \\ Updated format.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                DialogResult DR = UpdateStatusBarMessage.ShowMessageBox(this, "Erro ao pré-processar o arquivo de informações." + Environment.NewLine +
+                    "Provavelmente é um formato novo ou atualizado.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                 return;
             }
@@ -686,8 +686,8 @@ namespace TS_SE_Tool
                 {
                     e.Cancel = true;
 
-                    DialogResult DR = UpdateStatusBarMessage.ShowMessageBox(this, "Error occured during preparing Save file." + Environment.NewLine +
-                        "Probably New \\ Updated Save format.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    DialogResult DR = UpdateStatusBarMessage.ShowMessageBox(this, "Erro ao preparar o save." + Environment.NewLine +
+                        "Provavelmente é um formato de save novo ou atualizado.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                     return;
                 }
@@ -696,8 +696,8 @@ namespace TS_SE_Tool
             {
                 e.Cancel = true;
 
-                DialogResult DR = UpdateStatusBarMessage.ShowMessageBox(this, "Error occured during preprocessing Save file." + Environment.NewLine +
-                    "Probably New \\ Updated Save format.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                DialogResult DR = UpdateStatusBarMessage.ShowMessageBox(this, "Erro ao pré-processar o save." + Environment.NewLine +
+                    "Provavelmente é um formato de save novo ou atualizado.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                 return;
             }
@@ -710,7 +710,7 @@ namespace TS_SE_Tool
 
                 if (!File.Exists(_filePath))
                 {
-                    IO_Utilities.LogWriter("File does not exist in " + _filePath);
+                    IO_Utilities.LogWriter("O arquivo não existe em " + _filePath);
                     UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_could_not_find_file");
 
                     return (false, null);
@@ -747,13 +747,13 @@ namespace TS_SE_Tool
 
                     if (decodeAttempt == 5)
                     {
-                        IO_Utilities.LogWriter("Could not decrypt after 5 attempts");
+                        IO_Utilities.LogWriter("Não foi possível descriptografar após 5 tentativas");
                         UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_could_not_decode_file");
                     }
                 }
                 catch
                 {
-                    IO_Utilities.LogWriter("Could not read: " + _filePath);
+                    IO_Utilities.LogWriter("Não foi possível ler: " + _filePath);
                 }
 
                 return fileArray;
@@ -781,7 +781,7 @@ namespace TS_SE_Tool
             //Profile Info
             if (!File.Exists(SiiProfilePath))
             {
-                IO_Utilities.LogWriter("File does not exist in " + SiiProfilePath);
+                IO_Utilities.LogWriter("O arquivo não existe em " + SiiProfilePath);
                 UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_could_not_find_file");
             }
             else
@@ -804,13 +804,13 @@ namespace TS_SE_Tool
 
                     if (decodeAttempt == 5)
                     {
-                        IO_Utilities.LogWriter("Could not decrypt after 5 attempts");
+                        IO_Utilities.LogWriter("Não foi possível descriptografar após 5 tentativas");
                         //UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_could_not_decode_file");
                     }
                 }
                 catch
                 {
-                    IO_Utilities.LogWriter("Could not read: " + SiiProfilePath);
+                    IO_Utilities.LogWriter("Não foi possível ler: " + SiiProfilePath);
                 }
 
                 if ((tempProfileFileInMemory == null) || (tempProfileFileInMemory[0] != "SiiNunit"))
@@ -859,17 +859,17 @@ namespace TS_SE_Tool
             {
                 string details = e.Error != null ? DescribeException(e.Error) : "Save data was not created.";
 
-                IO_Utilities.ErrorLogWriter("Error during Loading save file" + Environment.NewLine + details);
+                IO_Utilities.ErrorLogWriter("Erro ao carregar o save" + Environment.NewLine + details);
 
                 SetDefaultValues(false);
                 ToggleMainControlsAccess(true);
                 ToggleControlsAccess(false);
                 toolStripProgressBarMain.Value = 0;
 
-                MessageBox.Show("Something went wrong while loading the save file." + Environment.NewLine + Environment.NewLine +
+                MessageBox.Show("Algo deu errado ao carregar o save." + Environment.NewLine + Environment.NewLine +
                     details + Environment.NewLine + Environment.NewLine +
-                    "Full details were appended to errorlog.log",
-                    "Error during Loading save file", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Os detalhes completos foram gravados em errorlog.log",
+                    "Erro ao carregar o save", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                 return;
             }
@@ -882,8 +882,8 @@ namespace TS_SE_Tool
                 IO_Utilities.LogWriter("Save | " + SiiNunitData.UnidentifiedBlocks.Count +
                     " block(s) of unknown type were kept unchanged. Details in errorlog.log");
 
-                UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Info, "Save loaded. " +
-                    SiiNunitData.UnidentifiedBlocks.Count + " unknown block(s) will be kept unchanged.");
+                UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Info, "Save carregado. " +
+                    SiiNunitData.UnidentifiedBlocks.Count + " bloco(s) desconhecido(s) serão mantidos sem alteração.");
             }
 
             SiiNunitData.NamelessControlList.Sort();
@@ -917,11 +917,11 @@ namespace TS_SE_Tool
                 IO_Utilities.ErrorLogWriter("Error during Writing save file" + Environment.NewLine + details);
 
                 string[] failedDialog = HelpTranslateDialogOrDefault("SaveWriteFailed",
-                    "Error during Writing save file",
-                    "Something went wrong during Writing Save file." + Environment.NewLine +
-                    "The save file itself was NOT modified." + Environment.NewLine + Environment.NewLine +
+                    "Erro ao gravar o save",
+                    "Algo deu errado ao gravar o save." + Environment.NewLine +
+                    "O save em si NÃO foi alterado." + Environment.NewLine + Environment.NewLine +
                     "{0}" + Environment.NewLine +
-                    "Full details were appended to errorlog.log");
+                    "Os detalhes completos foram gravados em errorlog.log");
 
                 MessageBox.Show(string.Format(failedDialog[1], details), failedDialog[0],
                                 MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -937,9 +937,9 @@ namespace TS_SE_Tool
                 toolStripProgressBarMain.Value = 0;
 
                 string[] skippedDialog = HelpTranslateDialogOrDefault("SaveNotWritten",
-                    "Save file NOT written",
-                    "The save file on disk changed after it was loaded, so nothing was written." + Environment.NewLine +
-                    "Reload the save and redo your changes.");
+                    "Save NÃO gravado",
+                    "O save no disco mudou depois de ser carregado, então nada foi gravado." + Environment.NewLine +
+                    "Recarregue o save e refaça suas alterações.");
 
                 MessageBox.Show(skippedDialog[1], skippedDialog[0],
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -959,7 +959,7 @@ namespace TS_SE_Tool
             GC.WaitForPendingFinalizers();
 
             IO_Utilities.LogWriter("Save game successfully writen in " + Globals.SelectedSavePath);
-            MessageBox.Show("File saved", "Saving", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Arquivo salvo", "Salvando", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
 
@@ -1104,8 +1104,8 @@ namespace TS_SE_Tool
                 if (File.Exists(tempPath))
                     try { File.Delete(tempPath); } catch { }
 
-                throw new UnauthorizedAccessException("Windows refused to write " + _path + "." + Environment.NewLine +
-                    "Close the game, pause OneDrive / Steam Cloud sync for the profile folder, or run the tool with permissions for that folder.", ex);
+                throw new UnauthorizedAccessException("O Windows recusou a gravação de " + _path + "." + Environment.NewLine +
+                    "Feche o jogo, pause a sincronização do OneDrive / Steam Cloud da pasta do perfil ou execute a ferramenta com permissão nessa pasta.", ex);
             }
         }
 
@@ -1310,7 +1310,7 @@ namespace TS_SE_Tool
             ToolStripItem TSitemBlank = new ToolStripMenuItem();
 
             TSitemBlank.Name = "toolStripMenuItemTranslationCreateBlankFolder";
-            TSitemBlank.Text = "Make Blank translation for system language (" + CultureInfo.InstalledUICulture.NativeName + ")";
+            TSitemBlank.Text = "Criar tradução em branco para o idioma do sistema (" + CultureInfo.InstalledUICulture.NativeName + ")";
             TSitemBlank.Click += new EventHandler(makeToolStripMenuItem_Click);
 
             toolStripMenuItemLanguage.DropDownItems.Insert(0, TSitemBlank);

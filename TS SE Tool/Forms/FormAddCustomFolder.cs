@@ -40,6 +40,7 @@ namespace TS_SE_Tool
         public FormAddCustomFolder()
         {
             InitializeComponent();
+            Utilities.UiTheme.Apply(this);
             this.Icon = Properties.Resources.MainIco;
 
             MainForm.HelpTranslateControl(this);
@@ -136,7 +137,7 @@ namespace TS_SE_Tool
             {
                 if (CustomPathsArr[GameType].Contains(SelectedfolderPath))
                 {
-                    MessageBox.Show("Path " + SelectedfolderPath + " already added to the " + GameType + " list", "Path exist in the list", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    MessageBox.Show("A pasta " + SelectedfolderPath + " já está na lista do " + GameType, "A pasta já está na lista", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 }
                 else
                 {
@@ -144,7 +145,7 @@ namespace TS_SE_Tool
                     CustomPathChanged = true;
                     if (ListOpen)
                         UpdatedataGridView();
-                    MessageBox.Show("Path " + SelectedfolderPath + " added to the " + GameType + " list", "Custom path", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("A pasta " + SelectedfolderPath + " foi adicionada à lista do " + GameType, "Pasta personalizada", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
             else
@@ -155,10 +156,10 @@ namespace TS_SE_Tool
                 CustomPathChanged = true;
                 if (ListOpen)
                         UpdatedataGridView();
-                MessageBox.Show("Path " + SelectedfolderPath + " added to the " + GameType + " list", "Custom path", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("A pasta " + SelectedfolderPath + " foi adicionada à lista do " + GameType, "Pasta personalizada", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
-            labelCustomPathDir.Text = "Choose folder...";
+            labelCustomPathDir.Text = "Escolher pasta...";
 
             groupBoxFolderType.Enabled = false;
             radioButtonUnknownFolderType.Checked = true;
@@ -217,7 +218,7 @@ namespace TS_SE_Tool
                     if (translatedString != null)
                         buttonEditCPlist.Text = translatedString + " ▶";
                     else
-                        buttonEditCPlist.Text = "Edit list" + " ▶";
+                        buttonEditCPlist.Text = "Editar lista" + " ▶";
 
                 }
                 catch
@@ -245,7 +246,7 @@ namespace TS_SE_Tool
                     if (translatedString != null)
                         buttonEditCPlist.Text = translatedString + " ◀";
                     else
-                        buttonEditCPlist.Text = "Edit list" + " ◀";
+                        buttonEditCPlist.Text = "Editar lista" + " ◀";
 
                 }
                 catch
@@ -299,7 +300,7 @@ namespace TS_SE_Tool
 
             if (CustomPathChanged)
             {
-                exitDR = MessageBox.Show("You have unsaved changes.\r\nDo you really want to close dialogue without saving?", "Dialogue close", MessageBoxButtons.YesNo);
+                exitDR = MessageBox.Show("Há alterações não salvas.\r\nDeseja realmente fechar a janela sem salvar?", "Fechar janela", MessageBoxButtons.YesNo);
 
                 if (exitDR == DialogResult.Yes)
                 {

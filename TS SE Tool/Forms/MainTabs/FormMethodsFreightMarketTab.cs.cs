@@ -983,7 +983,7 @@ namespace TS_SE_Tool
             y = e.Bounds.Top + (e.Bounds.Height - 4 - fntsize) / 2;
             layout_rect = new RectangleF(x, y, width, height);
             //format.Alignment = StringAlignment.Far;
-            Font textfnt = new Font("Microsoft Sans Serif", fntsize);
+            Font textfnt = new Font("Segoe UI", fntsize);
             e.Graphics.DrawString(txt, textfnt, br, layout_rect);
 
             // Draw the focus rectangle if the mouse hovers over an item.
@@ -1075,7 +1075,7 @@ namespace TS_SE_Tool
             layout_rect = new RectangleF(x, y, width, height);
             //format.Alignment = StringAlignment.Far;
 
-            Font textfnt = new Font("Microsoft Sans Serif", fntsize);
+            Font textfnt = new Font("Segoe UI", fntsize);
 
             e.Graphics.DrawString(txt, textfnt, br, layout_rect);
 
@@ -1250,7 +1250,7 @@ namespace TS_SE_Tool
             // Find the area in which to put the text.
 
             float fntsize = 8.25f;
-            string fontName = "Microsoft Sans Serif";
+            string fontName = "Segoe UI";
             Font textfnt = new Font(fontName, fntsize);
 
             // Measure string.
@@ -1358,7 +1358,7 @@ namespace TS_SE_Tool
 
             // Find the area in which to put the text.
             float fntsize = 8.25f;
-            string fontName = "Microsoft Sans Serif";
+            string fontName = "Segoe UI";
             Font textfnt = new Font(fontName, fntsize);
 
             // Measure string.
@@ -1406,7 +1406,7 @@ namespace TS_SE_Tool
             buttonFreightMarketCancelJobEdit.Enabled = false;
             buttonFreightMarketAddJob.Width = 394;
 
-            buttonFreightMarketAddJob.Text = "Add Job to list";
+            buttonFreightMarketAddJob.Text = "Adicionar frete à lista";
             buttonFreightMarketAddJob.Click -= buttonEditJob_Click;
             buttonFreightMarketAddJob.Click += buttonAddJob_Click;
         }
@@ -1418,7 +1418,7 @@ namespace TS_SE_Tool
             buttonFreightMarketCancelJobEdit.Enabled = false;
             buttonFreightMarketAddJob.Width = 394;
 
-            buttonFreightMarketAddJob.Text = "Add Job to list";
+            buttonFreightMarketAddJob.Text = "Adicionar frete à lista";
             buttonFreightMarketAddJob.Click -= buttonEditJob_Click;
             buttonFreightMarketAddJob.Click += buttonAddJob_Click;
 
@@ -1686,7 +1686,7 @@ namespace TS_SE_Tool
             comboBoxFreightMarketTrailerDef.SelectedValue = FreightMarketJob.TrailerDefinition;
             comboBoxFreightMarketTrailerVariant.SelectedValue = FreightMarketJob.TrailerVariant;
 
-            buttonFreightMarketAddJob.Text = "Edit Job";
+            buttonFreightMarketAddJob.Text = "Editar frete";
             buttonFreightMarketAddJob.Click -= buttonAddJob_Click;
             buttonFreightMarketAddJob.Click += buttonEditJob_Click;
 

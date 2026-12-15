@@ -80,12 +80,12 @@ namespace TS_SE_Tool
             // 
             this.tableLayoutPanel1.SetColumnSpan(this.buttonSave, 2);
             this.buttonSave.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.buttonSave.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.buttonSave.Location = new System.Drawing.Point(3, 182);
             this.buttonSave.Name = "buttonSave";
             this.buttonSave.Size = new System.Drawing.Size(258, 34);
             this.buttonSave.TabIndex = 2;
-            this.buttonSave.Text = "Save";
+            this.buttonSave.Text = "Salvar";
             this.buttonSave.UseVisualStyleBackColor = true;
             this.buttonSave.Click += new System.EventHandler(this.buttonSave_Click);
             // 
@@ -97,7 +97,7 @@ namespace TS_SE_Tool
             this.labelShowSplashOnStartup.Name = "labelShowSplashOnStartup";
             this.labelShowSplashOnStartup.Size = new System.Drawing.Size(152, 13);
             this.labelShowSplashOnStartup.TabIndex = 3;
-            this.labelShowSplashOnStartup.Text = "Show splash screen on startup";
+            this.labelShowSplashOnStartup.Text = "Mostrar tela de abertura ao iniciar";
             // 
             // labelCheckUpdatesOnStartup
             // 
@@ -107,7 +107,7 @@ namespace TS_SE_Tool
             this.labelCheckUpdatesOnStartup.Name = "labelCheckUpdatesOnStartup";
             this.labelCheckUpdatesOnStartup.Size = new System.Drawing.Size(129, 13);
             this.labelCheckUpdatesOnStartup.TabIndex = 0;
-            this.labelCheckUpdatesOnStartup.Text = "Check updates on startup";
+            this.labelCheckUpdatesOnStartup.Text = "Verificar atualizações ao iniciar";
             // 
             // checkBoxShowSplashOnStartup
             // 
@@ -143,7 +143,7 @@ namespace TS_SE_Tool
             this.MinimizeBox = false;
             this.Name = "FormProgramSettings";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Program Settings";
+            this.Text = "Configurações do programa";
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
             this.ResumeLayout(false);

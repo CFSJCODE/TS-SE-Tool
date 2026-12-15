@@ -89,7 +89,7 @@ namespace TS_SE_Tool
             this.buttonAccept.Name = "buttonAccept";
             this.buttonAccept.Size = new System.Drawing.Size(208, 24);
             this.buttonAccept.TabIndex = 0;
-            this.buttonAccept.Text = "Accept";
+            this.buttonAccept.Text = "Aceitar";
             this.buttonAccept.UseVisualStyleBackColor = true;
             this.buttonAccept.Click += new System.EventHandler(this.buttonAccept_Click);
             // 
@@ -100,7 +100,7 @@ namespace TS_SE_Tool
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(208, 24);
             this.buttonCancel.TabIndex = 1;
-            this.buttonCancel.Text = "Cancel";
+            this.buttonCancel.Text = "Cancelar";
             this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
@@ -147,7 +147,7 @@ namespace TS_SE_Tool
             this.labelNewName.Name = "labelNewName";
             this.labelNewName.Size = new System.Drawing.Size(132, 29);
             this.labelNewName.TabIndex = 0;
-            this.labelNewName.Text = "New Name";
+            this.labelNewName.Text = "Novo nome";
             this.labelNewName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // textBoxNewName
@@ -175,7 +175,7 @@ namespace TS_SE_Tool
             this.groupBoxOptions.Size = new System.Drawing.Size(132, 97);
             this.groupBoxOptions.TabIndex = 2;
             this.groupBoxOptions.TabStop = false;
-            this.groupBoxOptions.Text = "Options/Settings";
+            this.groupBoxOptions.Text = "Opções/Configurações";
             // 
             // checkBoxFullCloning
             // 
@@ -184,7 +184,7 @@ namespace TS_SE_Tool
             this.checkBoxFullCloning.Name = "checkBoxFullCloning";
             this.checkBoxFullCloning.Size = new System.Drawing.Size(79, 17);
             this.checkBoxFullCloning.TabIndex = 2;
-            this.checkBoxFullCloning.Text = "Full cloning";
+            this.checkBoxFullCloning.Text = "Clonagem completa";
             this.checkBoxFullCloning.UseVisualStyleBackColor = true;
             // 
             // checkBoxMutiCloning
@@ -194,7 +194,7 @@ namespace TS_SE_Tool
             this.checkBoxMutiCloning.Name = "checkBoxMutiCloning";
             this.checkBoxMutiCloning.Size = new System.Drawing.Size(98, 17);
             this.checkBoxMutiCloning.TabIndex = 1;
-            this.checkBoxMutiCloning.Text = "Multiple profiles";
+            this.checkBoxMutiCloning.Text = "Vários perfis";
             this.checkBoxMutiCloning.UseVisualStyleBackColor = true;
             this.checkBoxMutiCloning.CheckedChanged += new System.EventHandler(this.checkBoxMutiCloning_CheckedChanged);
             // 
@@ -207,7 +207,7 @@ namespace TS_SE_Tool
             this.checkBoxCreateBackup.Name = "checkBoxCreateBackup";
             this.checkBoxCreateBackup.Size = new System.Drawing.Size(127, 17);
             this.checkBoxCreateBackup.TabIndex = 0;
-            this.checkBoxCreateBackup.Text = "Make backup .zip file";
+            this.checkBoxCreateBackup.Text = "Criar backup em arquivo .zip";
             this.checkBoxCreateBackup.UseVisualStyleBackColor = true;
             // 
             // labelCharCountLimit
@@ -239,7 +239,7 @@ namespace TS_SE_Tool
             this.Name = "FormProfileEditorRenameClone";
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Rename Clone Profiles";
+            this.Text = "Renomear / clonar perfis";
             this.Load += new System.EventHandler(this.FormProfileEditorRenameClone_Load);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel2.ResumeLayout(false);

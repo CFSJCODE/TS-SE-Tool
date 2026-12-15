@@ -132,7 +132,7 @@ namespace TS_SE_Tool
             if (File.Exists(pdf_path))
                 Process.Start(pdf_path);
             else
-                MessageBox.Show("Missing manual. Try to repair via update", "HowTo.pdf not found");
+                MessageBox.Show("Manual não encontrado. Tente reparar pela atualização", "HowTo.pdf não encontrado");
         }
 
         private void youTubeVideoToolStripMenuItem_Click(object sender, EventArgs e)
@@ -292,7 +292,7 @@ namespace TS_SE_Tool
         {
             if (tempSavefileInMemory != null)
             {
-                DialogResult result = MessageBox.Show("Savefile not saved." + Environment.NewLine + "Do you want to discard changes and switch game type?", "Switching game", 
+                DialogResult result = MessageBox.Show("O save não foi salvo." + Environment.NewLine + "Deseja descartar as alterações e trocar o jogo?", "Trocando de jogo", 
                     MessageBoxButtons.YesNo);
 
                 if (result == DialogResult.No)
@@ -344,9 +344,9 @@ namespace TS_SE_Tool
             //If backups exist
             if (File.Exists(SiiSavePathBackup))
             {
-                DialogResult dr = MessageBox.Show("Restoring from backup file will overwrite existing save file." + Environment.NewLine +
-                                                  "Select: Yes - Overwrite | No - Swap files | Cancel - Abort restoring.", 
-                                                  "Restoring Save file from Backup", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+                DialogResult dr = MessageBox.Show("Restaurar a partir do backup vai sobrescrever o save atual." + Environment.NewLine +
+                                                  "Escolha: Sim - Sobrescrever | Não - Trocar arquivos | Cancelar - Abortar a restauração.", 
+                                                  "Restaurando save a partir do backup", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
                 //If Cancel - exit Method
                 if (dr == DialogResult.Cancel)
                     return;
@@ -448,11 +448,11 @@ namespace TS_SE_Tool
             if (rootRow != null && rootRow["ProfileType"].ToString() == "steam")
             {
                 DialogResult steamDR = MessageBox.Show(
-                    "This profile is stored in Steam Cloud." + Environment.NewLine + Environment.NewLine +
-                    "Steam can replace an edited save with its cloud copy. Before saving changes, close the game and " +
-                    "turn off Steam Cloud for this profile in the game's profile settings (or move the profile to local)." + Environment.NewLine + Environment.NewLine +
-                    "Load this save anyway?",
-                    "Steam Cloud profile", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                    "Este perfil está salvo na Steam Cloud." + Environment.NewLine + Environment.NewLine +
+                    "A Steam pode substituir um save editado pela cópia da nuvem. Antes de salvar as alterações, feche o jogo e " +
+                    "desative a Steam Cloud deste perfil nas configurações de perfil do jogo (ou mova o perfil para local)." + Environment.NewLine + Environment.NewLine +
+                    "Carregar este save mesmo assim?",
+                    "Perfil na Steam Cloud", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
                 if (steamDR != DialogResult.Yes)
                     return;
@@ -505,7 +505,7 @@ namespace TS_SE_Tool
         {
             if (extraDrivers.Count() > 0 || extraVehicles.Count() > 0)
             {
-                DialogResult res = MessageBox.Show("Do you want to save Drivers and Trucks from sold garages?", "Attention! Loosing content", MessageBoxButtons.YesNo);
+                DialogResult res = MessageBox.Show("Deseja manter os motoristas e caminhões das garagens vendidas?", "Atenção! Conteúdo será perdido", MessageBoxButtons.YesNo);
                 if (res == DialogResult.Yes)
                 {
                     FormGaragesSoldContent testDialog = new FormGaragesSoldContent();
@@ -598,7 +598,7 @@ namespace TS_SE_Tool
             }
 
             int localCount = result.Count;
-            _docError = localCount == 0 ? "Folder in \"My documents\" for - " + GameType + " game does not exist." : "";
+            _docError = localCount == 0 ? "A pasta do jogo " + GameType + " em \"Meus documentos\" não existe." : "";
 
             //Steam Cloud: every account of every Steam install
             List<string> steamRoots = new List<string>();
@@ -656,9 +656,9 @@ namespace TS_SE_Tool
             }
 
             if (steamRoots.Count == 0)
-                _steamError = "Can not detect Steam install folder.";
+                _steamError = "Não foi possível detectar a pasta de instalação da Steam.";
             else if (result.Count == localCount)
-                _steamError = "Game folder for - " + GameType + " game in Steam folder does not exist.";
+                _steamError = "A pasta do jogo " + GameType + " na Steam não existe.";
             else
                 _steamError = "";
 
@@ -744,12 +744,12 @@ namespace TS_SE_Tool
                         {
                             if (Directory.Exists(CustPath + @"\profiles"))
                             {
-                                combDT.Rows.Add(CustPath + @"\profiles", "[C] Custom path " + cpIndex.ToString(), "custom");
+                                combDT.Rows.Add(CustPath + @"\profiles", "[C] Pasta personalizada " + cpIndex.ToString(), "custom");
                                 tempList.Add(CustPath + @"\profiles");
                             }
                             else
                             {
-                                combDT.Rows.Add(CustPath, "[C] Custom path " + cpIndex.ToString(), "custom");
+                                combDT.Rows.Add(CustPath, "[C] Pasta personalizada " + cpIndex.ToString(), "custom");
                                 tempList.Add(CustPath);
                             }
                         }
@@ -788,8 +788,8 @@ namespace TS_SE_Tool
                     IO_Utilities.LogWriter("Standart Save folders does not exist for this game - " + GameType + "." + Environment.NewLine +
                                     MyDocError + Environment.NewLine + SteamError);
 
-                    UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "message_No " + GameType +
-                        " profiles found. Start the game once, then Refresh, or add a Custom path.");
+                    UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "message_Nenhum perfil de " + GameType +
+                        " encontrado. Abra o jogo uma vez e clique em Atualizar, ou adicione uma pasta personalizada.");
                 }
             }
             catch
@@ -903,7 +903,7 @@ namespace TS_SE_Tool
 
                         buttonProfilesAndSavesEditProfile.Enabled = false;
 
-                        UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_No valid Saves was found");
+                        UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_Nenhum save válido foi encontrado");
                     }
 
                     comboBoxProfiles.ValueMember = "ProfilePath";
@@ -919,7 +919,7 @@ namespace TS_SE_Tool
                     buttonProfilesAndSavesOpenSaveFolder.Enabled = false;
                     buttonMainDecryptSave.Enabled = false;
 
-                    MessageBox.Show("Please select another folder", "No valid profiles found");
+                    MessageBox.Show("Selecione outra pasta", "Nenhum perfil válido encontrado");
                 }
             }
             catch
@@ -1110,7 +1110,7 @@ namespace TS_SE_Tool
                         buttonMainDecryptSave.Enabled = false;
                         buttonMainLoadSave.Enabled = false;
 
-                        UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_No valid Saves was found");
+                        UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_Nenhum save válido foi encontrado");
                     }
 
                     comboBoxSaves.ValueMember = "savePath";
@@ -1133,7 +1133,7 @@ namespace TS_SE_Tool
                     buttonMainDecryptSave.Enabled = false;
                     buttonMainLoadSave.Enabled = false;
 
-                    UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_No Save file folders found");
+                    UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_Nenhuma pasta de saves encontrada");
                 }
             }
             catch

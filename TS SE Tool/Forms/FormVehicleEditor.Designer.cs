@@ -115,7 +115,7 @@
             this.buttonPaste.Name = "buttonPaste";
             this.buttonPaste.Size = new System.Drawing.Size(89, 23);
             this.buttonPaste.TabIndex = 3;
-            this.buttonPaste.Text = "Paste";
+            this.buttonPaste.Text = "Colar";
             this.buttonPaste.UseVisualStyleBackColor = true;
             this.buttonPaste.Click += new System.EventHandler(this.buttonPaste_Click);
             // 
@@ -125,7 +125,7 @@
             this.buttonCopy.Name = "buttonCopy";
             this.buttonCopy.Size = new System.Drawing.Size(89, 23);
             this.buttonCopy.TabIndex = 2;
-            this.buttonCopy.Text = "Copy";
+            this.buttonCopy.Text = "Copiar";
             this.buttonCopy.UseVisualStyleBackColor = true;
             this.buttonCopy.Click += new System.EventHandler(this.buttonCopy_Click);
             // 
@@ -135,7 +135,7 @@
             this.buttonEdit.Name = "buttonEdit";
             this.buttonEdit.Size = new System.Drawing.Size(121, 23);
             this.buttonEdit.TabIndex = 1;
-            this.buttonEdit.Text = "Edit";
+            this.buttonEdit.Text = "Editar";
             this.buttonEdit.UseVisualStyleBackColor = true;
             this.buttonEdit.Click += new System.EventHandler(this.buttonEditAccessory_Click);
             // 
@@ -187,14 +187,14 @@
             // 
             // AccName
             // 
-            this.AccName.HeaderText = "Accessory";
+            this.AccName.HeaderText = "Acessório";
             this.AccName.Name = "AccName";
             this.AccName.ReadOnly = true;
             this.AccName.Width = 145;
             // 
             // Delete
             // 
-            this.Delete.HeaderText = "Delete";
+            this.Delete.HeaderText = "Excluir";
             this.Delete.Name = "Delete";
             this.Delete.ReadOnly = true;
             this.Delete.Width = 30;
@@ -223,7 +223,7 @@
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(286, 27);
             this.buttonCancel.TabIndex = 0;
-            this.buttonCancel.Text = "Cancel";
+            this.buttonCancel.Text = "Cancelar";
             this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
@@ -234,7 +234,7 @@
             this.buttonApply.Name = "buttonApply";
             this.buttonApply.Size = new System.Drawing.Size(286, 27);
             this.buttonApply.TabIndex = 1;
-            this.buttonApply.Text = "Apply";
+            this.buttonApply.Text = "Aplicar";
             this.buttonApply.UseVisualStyleBackColor = true;
             this.buttonApply.Click += new System.EventHandler(this.buttonApply_Click);
             // 

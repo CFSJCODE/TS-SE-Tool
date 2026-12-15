@@ -329,20 +329,20 @@
             this.toolStripMenuItemExit});
             this.toolStripMenuItemProgram.Name = "toolStripMenuItemProgram";
             this.toolStripMenuItemProgram.Size = new System.Drawing.Size(65, 20);
-            this.toolStripMenuItemProgram.Text = "Program";
+            this.toolStripMenuItemProgram.Text = "Programa";
             // 
             // toolStripMenuItemProgramSettings
             // 
             this.toolStripMenuItemProgramSettings.Name = "toolStripMenuItemProgramSettings";
             this.toolStripMenuItemProgramSettings.Size = new System.Drawing.Size(164, 22);
-            this.toolStripMenuItemProgramSettings.Text = "Program settings";
+            this.toolStripMenuItemProgramSettings.Text = "Configurações do programa";
             this.toolStripMenuItemProgramSettings.Click += new System.EventHandler(this.programSettingsToolStripMenuItem_Click);
             // 
             // toolStripMenuItemSettings
             // 
             this.toolStripMenuItemSettings.Name = "toolStripMenuItemSettings";
             this.toolStripMenuItemSettings.Size = new System.Drawing.Size(164, 22);
-            this.toolStripMenuItemSettings.Text = "Settings";
+            this.toolStripMenuItemSettings.Text = "Configurações";
             this.toolStripMenuItemSettings.Click += new System.EventHandler(this.settingsToolStripMenuItem_Click);
             // 
             // toolStripSeparator1
@@ -354,14 +354,14 @@
             // 
             this.toolStripMenuItemExit.Name = "toolStripMenuItemExit";
             this.toolStripMenuItemExit.Size = new System.Drawing.Size(164, 22);
-            this.toolStripMenuItemExit.Text = "Exit";
+            this.toolStripMenuItemExit.Text = "Sair";
             this.toolStripMenuItemExit.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
             // toolStripMenuItemLanguage
             // 
             this.toolStripMenuItemLanguage.Name = "toolStripMenuItemLanguage";
             this.toolStripMenuItemLanguage.Size = new System.Drawing.Size(71, 20);
-            this.toolStripMenuItemLanguage.Text = "Language";
+            this.toolStripMenuItemLanguage.Text = "Idioma";
             // 
             // toolStripMenuItemHelp
             // 
@@ -373,13 +373,13 @@
             this.toolStripMenuItemDownload});
             this.toolStripMenuItemHelp.Name = "toolStripMenuItemHelp";
             this.toolStripMenuItemHelp.Size = new System.Drawing.Size(44, 20);
-            this.toolStripMenuItemHelp.Text = "Help";
+            this.toolStripMenuItemHelp.Text = "Ajuda";
             // 
             // toolStripMenuItemAbout
             // 
             this.toolStripMenuItemAbout.Name = "toolStripMenuItemAbout";
             this.toolStripMenuItemAbout.Size = new System.Drawing.Size(128, 22);
-            this.toolStripMenuItemAbout.Text = "About";
+            this.toolStripMenuItemAbout.Text = "Sobre";
             this.toolStripMenuItemAbout.Click += new System.EventHandler(this.aboutToolStripMenuItem_Click);
             // 
             // toolStripSeparator3
@@ -394,20 +394,20 @@
             this.toolStripMenuItemYouTubeVideo});
             this.toolStripMenuItemTutorial.Name = "toolStripMenuItemTutorial";
             this.toolStripMenuItemTutorial.Size = new System.Drawing.Size(128, 22);
-            this.toolStripMenuItemTutorial.Text = "How To";
+            this.toolStripMenuItemTutorial.Text = "Como usar";
             // 
             // toolStripMenuItemLocalPDF
             // 
             this.toolStripMenuItemLocalPDF.Name = "toolStripMenuItemLocalPDF";
             this.toolStripMenuItemLocalPDF.Size = new System.Drawing.Size(152, 22);
-            this.toolStripMenuItemLocalPDF.Text = "Local PDF";
+            this.toolStripMenuItemLocalPDF.Text = "PDF local";
             this.toolStripMenuItemLocalPDF.Click += new System.EventHandler(this.localPDFToolStripMenuItem_Click);
             // 
             // toolStripMenuItemYouTubeVideo
             // 
             this.toolStripMenuItemYouTubeVideo.Name = "toolStripMenuItemYouTubeVideo";
             this.toolStripMenuItemYouTubeVideo.Size = new System.Drawing.Size(152, 22);
-            this.toolStripMenuItemYouTubeVideo.Text = "YouTube video";
+            this.toolStripMenuItemYouTubeVideo.Text = "Vídeo no YouTube";
             this.toolStripMenuItemYouTubeVideo.Click += new System.EventHandler(this.youTubeVideoToolStripMenuItem_Click);
             // 
             // toolStripSeparator4
@@ -425,13 +425,13 @@
             this.checkGitHubRelesesToolStripMenuItem});
             this.toolStripMenuItemDownload.Name = "toolStripMenuItemDownload";
             this.toolStripMenuItemDownload.Size = new System.Drawing.Size(128, 22);
-            this.toolStripMenuItemDownload.Text = "Download";
+            this.toolStripMenuItemDownload.Text = "Baixar";
             // 
             // toolStripMenuItemCheckUpdates
             // 
             this.toolStripMenuItemCheckUpdates.Name = "toolStripMenuItemCheckUpdates";
             this.toolStripMenuItemCheckUpdates.Size = new System.Drawing.Size(195, 22);
-            this.toolStripMenuItemCheckUpdates.Text = "Check updates";
+            this.toolStripMenuItemCheckUpdates.Text = "Verificar atualizações";
             this.toolStripMenuItemCheckUpdates.Click += new System.EventHandler(this.latestStableToolStripMenuItem_Click);
             // 
             // toolStripSeparator5
@@ -443,21 +443,21 @@
             // 
             this.checkSCSForumToolStripMenuItem.Name = "checkSCSForumToolStripMenuItem";
             this.checkSCSForumToolStripMenuItem.Size = new System.Drawing.Size(195, 22);
-            this.checkSCSForumToolStripMenuItem.Text = "Check SCS Forum";
+            this.checkSCSForumToolStripMenuItem.Text = "Ver fórum da SCS";
             this.checkSCSForumToolStripMenuItem.Click += new System.EventHandler(this.checkSCSForumToolStripMenuItem_Click);
             // 
             // checkTMPForumToolStripMenuItem
             // 
             this.checkTMPForumToolStripMenuItem.Name = "checkTMPForumToolStripMenuItem";
             this.checkTMPForumToolStripMenuItem.Size = new System.Drawing.Size(195, 22);
-            this.checkTMPForumToolStripMenuItem.Text = "Check TMP Forum";
+            this.checkTMPForumToolStripMenuItem.Text = "Ver fórum do TMP";
             this.checkTMPForumToolStripMenuItem.Click += new System.EventHandler(this.checkTMPForumToolStripMenuItem_Click);
             // 
             // checkGitHubRelesesToolStripMenuItem
             // 
             this.checkGitHubRelesesToolStripMenuItem.Name = "checkGitHubRelesesToolStripMenuItem";
             this.checkGitHubRelesesToolStripMenuItem.Size = new System.Drawing.Size(195, 22);
-            this.checkGitHubRelesesToolStripMenuItem.Text = "Check GitHub Releases";
+            this.checkGitHubRelesesToolStripMenuItem.Text = "Ver releases no GitHub";
             this.checkGitHubRelesesToolStripMenuItem.Click += new System.EventHandler(this.checkGitHubRelesesToolStripMenuItem_Click);
             // 
             // comboBoxProfiles
@@ -503,7 +503,7 @@
             this.buttonMainDecryptSave.Name = "buttonMainDecryptSave";
             this.buttonMainDecryptSave.Size = new System.Drawing.Size(110, 23);
             this.buttonMainDecryptSave.TabIndex = 6;
-            this.buttonMainDecryptSave.Text = "Decrypt";
+            this.buttonMainDecryptSave.Text = "Descriptografar";
             this.buttonMainDecryptSave.UseVisualStyleBackColor = true;
             this.buttonMainDecryptSave.Click += new System.EventHandler(this.buttonDecryptSave_Click);
             // 
@@ -517,7 +517,7 @@
             this.tabControlMain.Controls.Add(this.tabPageCargoMarket);
             this.tabControlMain.Controls.Add(this.tabPageConvoyTools);
             this.tabControlMain.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabControlMain.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.tabControlMain.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.tabControlMain.ItemSize = new System.Drawing.Size(82, 24);
             this.tabControlMain.Location = new System.Drawing.Point(3, 3);
             this.tabControlMain.Name = "tabControlMain";
@@ -535,7 +535,7 @@
             this.tabPageProfile.Padding = new System.Windows.Forms.Padding(3);
             this.tabPageProfile.Size = new System.Drawing.Size(570, 537);
             this.tabPageProfile.TabIndex = 0;
-            this.tabPageProfile.Text = "Profile";
+            this.tabPageProfile.Text = "Perfil";
             this.tabPageProfile.UseVisualStyleBackColor = true;
             // 
             // groupBoxProfilePlayerLevel
@@ -549,7 +549,7 @@
             this.groupBoxProfilePlayerLevel.Size = new System.Drawing.Size(420, 83);
             this.groupBoxProfilePlayerLevel.TabIndex = 0;
             this.groupBoxProfilePlayerLevel.TabStop = false;
-            this.groupBoxProfilePlayerLevel.Text = "Player level";
+            this.groupBoxProfilePlayerLevel.Text = "Nível do jogador";
             // 
             // panelPlayerLevel
             // 
@@ -587,7 +587,7 @@
             this.buttonPlayerLevelMaximum.Name = "buttonPlayerLevelMaximum";
             this.buttonPlayerLevelMaximum.Size = new System.Drawing.Size(78, 23);
             this.buttonPlayerLevelMaximum.TabIndex = 14;
-            this.buttonPlayerLevelMaximum.Text = "MAX >>";
+            this.buttonPlayerLevelMaximum.Text = "MÁX >>";
             this.buttonPlayerLevelMaximum.UseVisualStyleBackColor = true;
             this.buttonPlayerLevelMaximum.Click += new System.EventHandler(this.buttonPlayerLvlMax_Click);
             // 
@@ -631,12 +631,12 @@
             // 
             // labelPlayerLevelName
             // 
-            this.labelPlayerLevelName.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelPlayerLevelName.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelPlayerLevelName.Location = new System.Drawing.Point(144, 9);
             this.labelPlayerLevelName.Name = "labelPlayerLevelName";
             this.labelPlayerLevelName.Size = new System.Drawing.Size(150, 19);
             this.labelPlayerLevelName.TabIndex = 16;
-            this.labelPlayerLevelName.Text = "Newbie";
+            this.labelPlayerLevelName.Text = "Novato";
             this.labelPlayerLevelName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // buttonPlayerLevelMinus10
@@ -663,7 +663,7 @@
             // 
             this.labelPlayerLevelNumber.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.labelPlayerLevelNumber.AutoSize = true;
-            this.labelPlayerLevelNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelPlayerLevelNumber.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelPlayerLevelNumber.Location = new System.Drawing.Point(90, 6);
             this.labelPlayerLevelNumber.Name = "labelPlayerLevelNumber";
             this.labelPlayerLevelNumber.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -678,7 +678,7 @@
             this.buttonPlayerLevelMinimum.Name = "buttonPlayerLevelMinimum";
             this.buttonPlayerLevelMinimum.Size = new System.Drawing.Size(78, 23);
             this.buttonPlayerLevelMinimum.TabIndex = 35;
-            this.buttonPlayerLevelMinimum.Text = "<< MIN";
+            this.buttonPlayerLevelMinimum.Text = "<< MÍN";
             this.buttonPlayerLevelMinimum.UseVisualStyleBackColor = true;
             this.buttonPlayerLevelMinimum.Click += new System.EventHandler(this.buttonPlayerLvlMin_Click);
             // 
@@ -689,7 +689,7 @@
             this.groupBoxProfileSkill.Size = new System.Drawing.Size(420, 435);
             this.groupBoxProfileSkill.TabIndex = 34;
             this.groupBoxProfileSkill.TabStop = false;
-            this.groupBoxProfileSkill.Text = "Skills";
+            this.groupBoxProfileSkill.Text = "Habilidades";
             // 
             // groupBoxProfileUserColorsShort
             // 
@@ -700,7 +700,7 @@
             this.groupBoxProfileUserColorsShort.Size = new System.Drawing.Size(124, 520);
             this.groupBoxProfileUserColorsShort.TabIndex = 7;
             this.groupBoxProfileUserColorsShort.TabStop = false;
-            this.groupBoxProfileUserColorsShort.Text = "User colors";
+            this.groupBoxProfileUserColorsShort.Text = "Cores do usuário";
             // 
             // tableLayoutPanelUserColors
             // 
@@ -726,7 +726,7 @@
             this.buttonUserColorsShareColors.Name = "buttonUserColorsShareColors";
             this.buttonUserColorsShareColors.Size = new System.Drawing.Size(118, 44);
             this.buttonUserColorsShareColors.TabIndex = 0;
-            this.buttonUserColorsShareColors.Text = "Share colors";
+            this.buttonUserColorsShareColors.Text = "Compartilhar cores";
             this.buttonUserColorsShareColors.UseVisualStyleBackColor = true;
             this.buttonUserColorsShareColors.Click += new System.EventHandler(this.buttonProfileShareColors_Click);
             // 
@@ -741,12 +741,12 @@
             // buttonAddUserColor
             // 
             this.buttonAddUserColor.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonAddUserColor.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonAddUserColor.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.buttonAddUserColor.Location = new System.Drawing.Point(3, 410);
             this.buttonAddUserColor.Name = "buttonAddUserColor";
             this.buttonAddUserColor.Size = new System.Drawing.Size(118, 44);
             this.buttonAddUserColor.TabIndex = 2;
-            this.buttonAddUserColor.Text = "+ slot";
+            this.buttonAddUserColor.Text = "+ espaço";
             this.buttonAddUserColor.UseVisualStyleBackColor = true;
             this.buttonAddUserColor.Click += new System.EventHandler(this.buttonAddUserColor_Click);
             // 
@@ -758,7 +758,7 @@
             this.tabPageCompany.Padding = new System.Windows.Forms.Padding(3);
             this.tabPageCompany.Size = new System.Drawing.Size(570, 537);
             this.tabPageCompany.TabIndex = 5;
-            this.tabPageCompany.Text = "Company";
+            this.tabPageCompany.Text = "Empresa";
             this.tabPageCompany.UseVisualStyleBackColor = true;
             // 
             // tableLayoutPanelCompanyMain
@@ -827,7 +827,7 @@
             this.labelUserCompanyCompanyName.Name = "labelUserCompanyCompanyName";
             this.labelUserCompanyCompanyName.Size = new System.Drawing.Size(80, 33);
             this.labelUserCompanyCompanyName.TabIndex = 15;
-            this.labelUserCompanyCompanyName.Text = "Company name";
+            this.labelUserCompanyCompanyName.Text = "Nome da empresa";
             this.labelUserCompanyCompanyName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // labelUserCompanyMoneyAccount
@@ -839,7 +839,7 @@
             this.labelUserCompanyMoneyAccount.Name = "labelUserCompanyMoneyAccount";
             this.labelUserCompanyMoneyAccount.Size = new System.Drawing.Size(81, 33);
             this.labelUserCompanyMoneyAccount.TabIndex = 22;
-            this.labelUserCompanyMoneyAccount.Text = "Account money";
+            this.labelUserCompanyMoneyAccount.Text = "Saldo da conta";
             this.labelUserCompanyMoneyAccount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // labelUserCompanyHQcity
@@ -851,7 +851,7 @@
             this.labelUserCompanyHQcity.Name = "labelUserCompanyHQcity";
             this.labelUserCompanyHQcity.Size = new System.Drawing.Size(42, 34);
             this.labelUserCompanyHQcity.TabIndex = 4;
-            this.labelUserCompanyHQcity.Text = "HQ city";
+            this.labelUserCompanyHQcity.Text = "Cidade sede";
             this.labelUserCompanyHQcity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // textBoxUserCompanyCompanyName
@@ -880,7 +880,7 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelCompanyNameSize.AutoSize = true;
-            this.labelCompanyNameSize.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelCompanyNameSize.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelCompanyNameSize.Location = new System.Drawing.Point(509, 0);
             this.labelCompanyNameSize.Name = "labelCompanyNameSize";
             this.labelCompanyNameSize.Size = new System.Drawing.Size(52, 33);
@@ -920,7 +920,7 @@
             this.tabPageGarages.Padding = new System.Windows.Forms.Padding(3);
             this.tabPageGarages.Size = new System.Drawing.Size(550, 399);
             this.tabPageGarages.TabIndex = 0;
-            this.tabPageGarages.Text = "Garages";
+            this.tabPageGarages.Text = "Garagens";
             this.tabPageGarages.UseVisualStyleBackColor = true;
             // 
             // tableLayoutPanelCompanyBottomDataGarages
@@ -945,7 +945,7 @@
             // 
             this.listBoxGarages.Dock = System.Windows.Forms.DockStyle.Fill;
             this.listBoxGarages.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
-            this.listBoxGarages.Font = new System.Drawing.Font("Microsoft Sans Serif", 2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.listBoxGarages.Font = new System.Drawing.Font("Segoe UI", 2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.listBoxGarages.FormattingEnabled = true;
             this.listBoxGarages.ItemHeight = 4;
             this.listBoxGarages.Location = new System.Drawing.Point(3, 43);
@@ -989,7 +989,7 @@
             this.tableLayoutPanel6.SetRowSpan(this.buttonUserCompanyGaragesBuy, 2);
             this.buttonUserCompanyGaragesBuy.Size = new System.Drawing.Size(178, 66);
             this.buttonUserCompanyGaragesBuy.TabIndex = 23;
-            this.buttonUserCompanyGaragesBuy.Text = "Buy";
+            this.buttonUserCompanyGaragesBuy.Text = "Comprar";
             this.buttonUserCompanyGaragesBuy.UseVisualStyleBackColor = true;
             this.buttonUserCompanyGaragesBuy.Click += new System.EventHandler(this.buttonGaragesBuy_Click);
             // 
@@ -1000,7 +1000,7 @@
             this.buttonUserCompanyGaragesBuyDowngrade.Name = "buttonUserCompanyGaragesBuyDowngrade";
             this.buttonUserCompanyGaragesBuyDowngrade.Size = new System.Drawing.Size(84, 30);
             this.buttonUserCompanyGaragesBuyDowngrade.TabIndex = 25;
-            this.buttonUserCompanyGaragesBuyDowngrade.Text = "Downgrade";
+            this.buttonUserCompanyGaragesBuyDowngrade.Text = "Rebaixar";
             this.buttonUserCompanyGaragesBuyDowngrade.UseVisualStyleBackColor = true;
             this.buttonUserCompanyGaragesBuyDowngrade.Click += new System.EventHandler(this.buttonGaragesDowngrade_Click);
             // 
@@ -1012,7 +1012,7 @@
             this.tableLayoutPanel6.SetRowSpan(this.buttonUserCompanyGaragesSell, 2);
             this.buttonUserCompanyGaragesSell.Size = new System.Drawing.Size(84, 66);
             this.buttonUserCompanyGaragesSell.TabIndex = 28;
-            this.buttonUserCompanyGaragesSell.Text = "Sell";
+            this.buttonUserCompanyGaragesSell.Text = "Vender";
             this.buttonUserCompanyGaragesSell.UseVisualStyleBackColor = true;
             this.buttonUserCompanyGaragesSell.Click += new System.EventHandler(this.buttonGaragesSell_Click);
             // 
@@ -1023,7 +1023,7 @@
             this.buttonUserCompanyGaragesUpgrade.Name = "buttonUserCompanyGaragesUpgrade";
             this.buttonUserCompanyGaragesUpgrade.Size = new System.Drawing.Size(84, 30);
             this.buttonUserCompanyGaragesUpgrade.TabIndex = 24;
-            this.buttonUserCompanyGaragesUpgrade.Text = "Upgrade";
+            this.buttonUserCompanyGaragesUpgrade.Text = "Melhorar";
             this.buttonUserCompanyGaragesUpgrade.UseVisualStyleBackColor = true;
             this.buttonUserCompanyGaragesUpgrade.Click += new System.EventHandler(this.buttonGaragesUpgrade_Click);
             // 
@@ -1035,7 +1035,7 @@
             this.tableLayoutPanel6.SetRowSpan(this.buttonUserCompanyGaragesManage, 2);
             this.buttonUserCompanyGaragesManage.Size = new System.Drawing.Size(84, 66);
             this.buttonUserCompanyGaragesManage.TabIndex = 19;
-            this.buttonUserCompanyGaragesManage.Text = "Manage";
+            this.buttonUserCompanyGaragesManage.Text = "Gerenciar";
             this.buttonUserCompanyGaragesManage.UseVisualStyleBackColor = true;
             this.buttonUserCompanyGaragesManage.Click += new System.EventHandler(this.buttonUserCompanyGaragesManage_Click);
             // 
@@ -1046,7 +1046,7 @@
             this.buttonUserCompanyGaragesSelectAll.Name = "buttonUserCompanyGaragesSelectAll";
             this.buttonUserCompanyGaragesSelectAll.Size = new System.Drawing.Size(84, 30);
             this.buttonUserCompanyGaragesSelectAll.TabIndex = 29;
-            this.buttonUserCompanyGaragesSelectAll.Text = "Select All";
+            this.buttonUserCompanyGaragesSelectAll.Text = "Selecionar tudo";
             this.buttonUserCompanyGaragesSelectAll.UseVisualStyleBackColor = true;
             this.buttonUserCompanyGaragesSelectAll.Click += new System.EventHandler(this.buttonUserCompanyGaragesSelectAll_Click);
             // 
@@ -1057,7 +1057,7 @@
             this.buttonUserCompanyGaragesUnSelectAll.Name = "buttonUserCompanyGaragesUnSelectAll";
             this.buttonUserCompanyGaragesUnSelectAll.Size = new System.Drawing.Size(84, 30);
             this.buttonUserCompanyGaragesUnSelectAll.TabIndex = 30;
-            this.buttonUserCompanyGaragesUnSelectAll.Text = "Unselect All";
+            this.buttonUserCompanyGaragesUnSelectAll.Text = "Desmarcar tudo";
             this.buttonUserCompanyGaragesUnSelectAll.UseVisualStyleBackColor = true;
             this.buttonUserCompanyGaragesUnSelectAll.Click += new System.EventHandler(this.buttonUserCompanyGaragesUnSelectAll_Click);
             // 
@@ -1118,7 +1118,7 @@
             this.labelUserCompanyGarages.Name = "labelUserCompanyGarages";
             this.labelUserCompanyGarages.Size = new System.Drawing.Size(47, 13);
             this.labelUserCompanyGarages.TabIndex = 18;
-            this.labelUserCompanyGarages.Text = "Garages";
+            this.labelUserCompanyGarages.Text = "Garagens";
             this.labelUserCompanyGarages.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // tabPageDrivers
@@ -1129,7 +1129,7 @@
             this.tabPageDrivers.Padding = new System.Windows.Forms.Padding(3);
             this.tabPageDrivers.Size = new System.Drawing.Size(550, 399);
             this.tabPageDrivers.TabIndex = 2;
-            this.tabPageDrivers.Text = "Drivers";
+            this.tabPageDrivers.Text = "Motoristas";
             this.tabPageDrivers.UseVisualStyleBackColor = true;
             // 
             // tableLayoutPanelCompanyBottomDataDrivers
@@ -1172,26 +1172,26 @@
             // buttonUserCompanyDriversHire
             // 
             this.buttonUserCompanyDriversHire.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonUserCompanyDriversHire.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonUserCompanyDriversHire.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.buttonUserCompanyDriversHire.Location = new System.Drawing.Point(3, 3);
             this.buttonUserCompanyDriversHire.Name = "buttonUserCompanyDriversHire";
             this.tableLayoutPanelCompanyBottomDataDriversControls.SetRowSpan(this.buttonUserCompanyDriversHire, 2);
             this.buttonUserCompanyDriversHire.Size = new System.Drawing.Size(221, 66);
             this.buttonUserCompanyDriversHire.TabIndex = 26;
-            this.buttonUserCompanyDriversHire.Text = "Hire";
+            this.buttonUserCompanyDriversHire.Text = "Contratar";
             this.buttonUserCompanyDriversHire.UseVisualStyleBackColor = true;
             this.buttonUserCompanyDriversHire.Click += new System.EventHandler(this.buttonUserCompanyDriversHire_Click);
             // 
             // buttonUserCompanyDriversFire
             // 
             this.buttonUserCompanyDriversFire.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonUserCompanyDriversFire.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonUserCompanyDriversFire.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.buttonUserCompanyDriversFire.Location = new System.Drawing.Point(230, 3);
             this.buttonUserCompanyDriversFire.Name = "buttonUserCompanyDriversFire";
             this.tableLayoutPanelCompanyBottomDataDriversControls.SetRowSpan(this.buttonUserCompanyDriversFire, 2);
             this.buttonUserCompanyDriversFire.Size = new System.Drawing.Size(221, 66);
             this.buttonUserCompanyDriversFire.TabIndex = 27;
-            this.buttonUserCompanyDriversFire.Text = "Fire";
+            this.buttonUserCompanyDriversFire.Text = "Demitir";
             this.buttonUserCompanyDriversFire.UseVisualStyleBackColor = true;
             this.buttonUserCompanyDriversFire.Click += new System.EventHandler(this.buttonUserCompanyDriversFire_Click);
             // 
@@ -1248,7 +1248,7 @@
             this.labelUserCompanyDrivers.Name = "labelUserCompanyDrivers";
             this.labelUserCompanyDrivers.Size = new System.Drawing.Size(40, 13);
             this.labelUserCompanyDrivers.TabIndex = 0;
-            this.labelUserCompanyDrivers.Text = "Drivers";
+            this.labelUserCompanyDrivers.Text = "Motoristas";
             // 
             // listBoxUserCompanyDrivers
             // 
@@ -1297,7 +1297,7 @@
             // 
             this.listBoxVisitedCities.Dock = System.Windows.Forms.DockStyle.Fill;
             this.listBoxVisitedCities.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
-            this.listBoxVisitedCities.Font = new System.Drawing.Font("Microsoft Sans Serif", 2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.listBoxVisitedCities.Font = new System.Drawing.Font("Segoe UI", 2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.listBoxVisitedCities.FormattingEnabled = true;
             this.listBoxVisitedCities.ItemHeight = 4;
             this.listBoxVisitedCities.Location = new System.Drawing.Point(3, 43);
@@ -1331,26 +1331,26 @@
             // buttonUserCompanyCitiesVisit
             // 
             this.buttonUserCompanyCitiesVisit.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonUserCompanyCitiesVisit.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonUserCompanyCitiesVisit.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.buttonUserCompanyCitiesVisit.Location = new System.Drawing.Point(3, 3);
             this.buttonUserCompanyCitiesVisit.Name = "buttonUserCompanyCitiesVisit";
             this.tableLayoutPanel5.SetRowSpan(this.buttonUserCompanyCitiesVisit, 2);
             this.buttonUserCompanyCitiesVisit.Size = new System.Drawing.Size(221, 66);
             this.buttonUserCompanyCitiesVisit.TabIndex = 26;
-            this.buttonUserCompanyCitiesVisit.Text = "Visit";
+            this.buttonUserCompanyCitiesVisit.Text = "Visitar";
             this.buttonUserCompanyCitiesVisit.UseVisualStyleBackColor = true;
             this.buttonUserCompanyCitiesVisit.Click += new System.EventHandler(this.buttonCitiesVisit_Click);
             // 
             // buttonUserCompanyCitiesUnVisit
             // 
             this.buttonUserCompanyCitiesUnVisit.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonUserCompanyCitiesUnVisit.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonUserCompanyCitiesUnVisit.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.buttonUserCompanyCitiesUnVisit.Location = new System.Drawing.Point(230, 3);
             this.buttonUserCompanyCitiesUnVisit.Name = "buttonUserCompanyCitiesUnVisit";
             this.tableLayoutPanel5.SetRowSpan(this.buttonUserCompanyCitiesUnVisit, 2);
             this.buttonUserCompanyCitiesUnVisit.Size = new System.Drawing.Size(221, 66);
             this.buttonUserCompanyCitiesUnVisit.TabIndex = 27;
-            this.buttonUserCompanyCitiesUnVisit.Text = "Unvisit";
+            this.buttonUserCompanyCitiesUnVisit.Text = "Desmarcar visita";
             this.buttonUserCompanyCitiesUnVisit.UseVisualStyleBackColor = true;
             this.buttonUserCompanyCitiesUnVisit.Click += new System.EventHandler(this.buttonCitiesUnVisit_Click);
             // 
@@ -1361,7 +1361,7 @@
             this.buttonUserCompanyCitiesSelectAll.Name = "buttonUserCompanyCitiesSelectAll";
             this.buttonUserCompanyCitiesSelectAll.Size = new System.Drawing.Size(84, 30);
             this.buttonUserCompanyCitiesSelectAll.TabIndex = 28;
-            this.buttonUserCompanyCitiesSelectAll.Text = "Select All";
+            this.buttonUserCompanyCitiesSelectAll.Text = "Selecionar tudo";
             this.buttonUserCompanyCitiesSelectAll.UseVisualStyleBackColor = true;
             this.buttonUserCompanyCitiesSelectAll.Click += new System.EventHandler(this.buttonUserCompanyCitiesSelectAll_Click);
             // 
@@ -1372,7 +1372,7 @@
             this.buttonUserCompanyCitiesUnSelectAll.Name = "buttonUserCompanyCitiesUnSelectAll";
             this.buttonUserCompanyCitiesUnSelectAll.Size = new System.Drawing.Size(84, 30);
             this.buttonUserCompanyCitiesUnSelectAll.TabIndex = 29;
-            this.buttonUserCompanyCitiesUnSelectAll.Text = "Unselect All";
+            this.buttonUserCompanyCitiesUnSelectAll.Text = "Desmarcar tudo";
             this.buttonUserCompanyCitiesUnSelectAll.UseVisualStyleBackColor = true;
             this.buttonUserCompanyCitiesUnSelectAll.Click += new System.EventHandler(this.buttonUserCompanyCitiesUnSelectAll_Click);
             // 
@@ -1429,7 +1429,7 @@
             this.labelUserCompanyVisitedCities.Name = "labelUserCompanyVisitedCities";
             this.labelUserCompanyVisitedCities.Size = new System.Drawing.Size(65, 13);
             this.labelUserCompanyVisitedCities.TabIndex = 20;
-            this.labelUserCompanyVisitedCities.Text = "Visited cities";
+            this.labelUserCompanyVisitedCities.Text = "Cidades visitadas";
             // 
             // tabPageTruck
             // 
@@ -1439,7 +1439,7 @@
             this.tabPageTruck.Padding = new System.Windows.Forms.Padding(3);
             this.tabPageTruck.Size = new System.Drawing.Size(570, 537);
             this.tabPageTruck.TabIndex = 1;
-            this.tabPageTruck.Text = "Truck";
+            this.tabPageTruck.Text = "Caminhão";
             this.tabPageTruck.UseVisualStyleBackColor = true;
             // 
             // tableLayoutPanel9
@@ -1469,7 +1469,7 @@
             this.groupBoxUserTruckTruck.Size = new System.Drawing.Size(562, 98);
             this.groupBoxUserTruckTruck.TabIndex = 29;
             this.groupBoxUserTruckTruck.TabStop = false;
-            this.groupBoxUserTruckTruck.Text = "Truck";
+            this.groupBoxUserTruckTruck.Text = "Caminhão";
             // 
             // tableLayoutPanel8
             // 
@@ -1511,12 +1511,12 @@
             // buttonUserTruckSwitchCurrent
             // 
             this.buttonUserTruckSwitchCurrent.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonUserTruckSwitchCurrent.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonUserTruckSwitchCurrent.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.buttonUserTruckSwitchCurrent.Location = new System.Drawing.Point(3, 3);
             this.buttonUserTruckSwitchCurrent.Name = "buttonUserTruckSwitchCurrent";
             this.buttonUserTruckSwitchCurrent.Size = new System.Drawing.Size(238, 46);
             this.buttonUserTruckSwitchCurrent.TabIndex = 23;
-            this.buttonUserTruckSwitchCurrent.Text = "Set as Current Truck";
+            this.buttonUserTruckSwitchCurrent.Text = "Definir como caminhão atual";
             this.buttonUserTruckSwitchCurrent.UseVisualStyleBackColor = true;
             this.buttonUserTruckSwitchCurrent.Click += new System.EventHandler(this.buttonUserTruckSwitchCurrent_Click);
             // 
@@ -1527,7 +1527,7 @@
             this.buttonUserTruckSelectCurrent.Name = "buttonUserTruckSelectCurrent";
             this.buttonUserTruckSelectCurrent.Size = new System.Drawing.Size(144, 46);
             this.buttonUserTruckSelectCurrent.TabIndex = 27;
-            this.buttonUserTruckSelectCurrent.Text = "Select Current Truck";
+            this.buttonUserTruckSelectCurrent.Text = "Selecionar caminhão atual";
             this.buttonUserTruckSelectCurrent.UseVisualStyleBackColor = true;
             this.buttonUserTruckSelectCurrent.Click += new System.EventHandler(this.buttonUserTruckSelectCurrent_Click);
             // 
@@ -1552,7 +1552,7 @@
             this.groupBoxUserTruckShareTruckSettings.Size = new System.Drawing.Size(562, 108);
             this.groupBoxUserTruckShareTruckSettings.TabIndex = 27;
             this.groupBoxUserTruckShareTruckSettings.TabStop = false;
-            this.groupBoxUserTruckShareTruckSettings.Text = "Share Truck Settings";
+            this.groupBoxUserTruckShareTruckSettings.Text = "Compartilhar configurações do caminhão";
             // 
             // tableLayoutPanel7
             // 
@@ -1583,7 +1583,7 @@
             this.buttonShareTruckWholeTruckPaste.Name = "buttonShareTruckWholeTruckPaste";
             this.buttonShareTruckWholeTruckPaste.Size = new System.Drawing.Size(180, 39);
             this.buttonShareTruckWholeTruckPaste.TabIndex = 5;
-            this.buttonShareTruckWholeTruckPaste.Text = "Paste All Truck Settings";
+            this.buttonShareTruckWholeTruckPaste.Text = "Colar todas as configurações do caminhão";
             this.buttonShareTruckWholeTruckPaste.UseVisualStyleBackColor = true;
             // 
             // buttonShareTruckTruckPaintCopy
@@ -1594,7 +1594,7 @@
             this.buttonShareTruckTruckPaintCopy.Name = "buttonShareTruckTruckPaintCopy";
             this.buttonShareTruckTruckPaintCopy.Size = new System.Drawing.Size(179, 38);
             this.buttonShareTruckTruckPaintCopy.TabIndex = 0;
-            this.buttonShareTruckTruckPaintCopy.Text = "Copy Paint Settings";
+            this.buttonShareTruckTruckPaintCopy.Text = "Copiar configurações de pintura";
             this.buttonShareTruckTruckPaintCopy.UseVisualStyleBackColor = true;
             this.buttonShareTruckTruckPaintCopy.Click += new System.EventHandler(this.buttonTruckPaintCopy_Click);
             // 
@@ -1606,7 +1606,7 @@
             this.buttonShareTruckTruckDetailsPaste.Name = "buttonShareTruckTruckDetailsPaste";
             this.buttonShareTruckTruckDetailsPaste.Size = new System.Drawing.Size(179, 39);
             this.buttonShareTruckTruckDetailsPaste.TabIndex = 4;
-            this.buttonShareTruckTruckDetailsPaste.Text = "Paste Truck Datails";
+            this.buttonShareTruckTruckDetailsPaste.Text = "Colar detalhes do caminhão";
             this.buttonShareTruckTruckDetailsPaste.UseVisualStyleBackColor = true;
             // 
             // buttonShareTruckTruckPaintPaste
@@ -1617,7 +1617,7 @@
             this.buttonShareTruckTruckPaintPaste.Name = "buttonShareTruckTruckPaintPaste";
             this.buttonShareTruckTruckPaintPaste.Size = new System.Drawing.Size(179, 39);
             this.buttonShareTruckTruckPaintPaste.TabIndex = 1;
-            this.buttonShareTruckTruckPaintPaste.Text = "Paste Paint Settings";
+            this.buttonShareTruckTruckPaintPaste.Text = "Colar configurações de pintura";
             this.buttonShareTruckTruckPaintPaste.UseVisualStyleBackColor = true;
             this.buttonShareTruckTruckPaintPaste.Click += new System.EventHandler(this.buttonTruckPaintPaste_Click);
             // 
@@ -1629,7 +1629,7 @@
             this.buttonShareTruckWholeTruckCopy.Name = "buttonShareTruckWholeTruckCopy";
             this.buttonShareTruckWholeTruckCopy.Size = new System.Drawing.Size(180, 38);
             this.buttonShareTruckWholeTruckCopy.TabIndex = 3;
-            this.buttonShareTruckWholeTruckCopy.Text = "Copy All Truck Settings";
+            this.buttonShareTruckWholeTruckCopy.Text = "Copiar todas as configurações do caminhão";
             this.buttonShareTruckWholeTruckCopy.UseVisualStyleBackColor = true;
             // 
             // buttonShareTruckTruckDetailsCopy
@@ -1640,7 +1640,7 @@
             this.buttonShareTruckTruckDetailsCopy.Name = "buttonShareTruckTruckDetailsCopy";
             this.buttonShareTruckTruckDetailsCopy.Size = new System.Drawing.Size(179, 38);
             this.buttonShareTruckTruckDetailsCopy.TabIndex = 2;
-            this.buttonShareTruckTruckDetailsCopy.Text = "Copy Truck Datails";
+            this.buttonShareTruckTruckDetailsCopy.Text = "Copiar detalhes do caminhão";
             this.buttonShareTruckTruckDetailsCopy.UseVisualStyleBackColor = true;
             // 
             // groupBoxUserTruckTruckDetails
@@ -1653,7 +1653,7 @@
             this.groupBoxUserTruckTruckDetails.Size = new System.Drawing.Size(562, 319);
             this.groupBoxUserTruckTruckDetails.TabIndex = 25;
             this.groupBoxUserTruckTruckDetails.TabStop = false;
-            this.groupBoxUserTruckTruckDetails.Text = "Details";
+            this.groupBoxUserTruckTruckDetails.Text = "Detalhes";
             this.groupBoxUserTruckTruckDetails.EnabledChanged += new System.EventHandler(this.groupBoxUserTruckTruckDetails_EnabledChanged);
             // 
             // tableLayoutPanelTruckDetails
@@ -1721,7 +1721,7 @@
             this.tabPageTrailer.Padding = new System.Windows.Forms.Padding(3);
             this.tabPageTrailer.Size = new System.Drawing.Size(570, 537);
             this.tabPageTrailer.TabIndex = 2;
-            this.tabPageTrailer.Text = "Trailer";
+            this.tabPageTrailer.Text = "Reboque";
             this.tabPageTrailer.UseVisualStyleBackColor = true;
             // 
             // tableLayoutPanel12
@@ -1751,7 +1751,7 @@
             this.groupBoxUserTrailerShareTrailerSettings.Size = new System.Drawing.Size(562, 108);
             this.groupBoxUserTrailerShareTrailerSettings.TabIndex = 31;
             this.groupBoxUserTrailerShareTrailerSettings.TabStop = false;
-            this.groupBoxUserTrailerShareTrailerSettings.Text = "Share Trailer Settings";
+            this.groupBoxUserTrailerShareTrailerSettings.Text = "Compartilhar configurações do reboque";
             // 
             // tableLayoutPanel14
             // 
@@ -1782,7 +1782,7 @@
             this.buttonShareTrailerWholeTrailerPaste.Name = "buttonShareTrailerWholeTrailerPaste";
             this.buttonShareTrailerWholeTrailerPaste.Size = new System.Drawing.Size(180, 39);
             this.buttonShareTrailerWholeTrailerPaste.TabIndex = 5;
-            this.buttonShareTrailerWholeTrailerPaste.Text = "Paste All Truck Settings";
+            this.buttonShareTrailerWholeTrailerPaste.Text = "Colar todas as configurações do caminhão";
             this.buttonShareTrailerWholeTrailerPaste.UseVisualStyleBackColor = true;
             // 
             // buttonShareTrailerTrailerPaintCopy
@@ -1793,7 +1793,7 @@
             this.buttonShareTrailerTrailerPaintCopy.Name = "buttonShareTrailerTrailerPaintCopy";
             this.buttonShareTrailerTrailerPaintCopy.Size = new System.Drawing.Size(179, 38);
             this.buttonShareTrailerTrailerPaintCopy.TabIndex = 0;
-            this.buttonShareTrailerTrailerPaintCopy.Text = "Copy Paint Settings";
+            this.buttonShareTrailerTrailerPaintCopy.Text = "Copiar configurações de pintura";
             this.buttonShareTrailerTrailerPaintCopy.UseVisualStyleBackColor = true;
             // 
             // buttonShareTrailerTrailerDetailsPaste
@@ -1804,7 +1804,7 @@
             this.buttonShareTrailerTrailerDetailsPaste.Name = "buttonShareTrailerTrailerDetailsPaste";
             this.buttonShareTrailerTrailerDetailsPaste.Size = new System.Drawing.Size(179, 39);
             this.buttonShareTrailerTrailerDetailsPaste.TabIndex = 4;
-            this.buttonShareTrailerTrailerDetailsPaste.Text = "Paste Truck Datails";
+            this.buttonShareTrailerTrailerDetailsPaste.Text = "Colar detalhes do caminhão";
             this.buttonShareTrailerTrailerDetailsPaste.UseVisualStyleBackColor = true;
             // 
             // buttonShareTrailerTrailerPaintPaste
@@ -1815,7 +1815,7 @@
             this.buttonShareTrailerTrailerPaintPaste.Name = "buttonShareTrailerTrailerPaintPaste";
             this.buttonShareTrailerTrailerPaintPaste.Size = new System.Drawing.Size(179, 39);
             this.buttonShareTrailerTrailerPaintPaste.TabIndex = 1;
-            this.buttonShareTrailerTrailerPaintPaste.Text = "Paste Paint Settings";
+            this.buttonShareTrailerTrailerPaintPaste.Text = "Colar configurações de pintura";
             this.buttonShareTrailerTrailerPaintPaste.UseVisualStyleBackColor = true;
             // 
             // buttonShareTrailerWholeTrailerCopy
@@ -1826,7 +1826,7 @@
             this.buttonShareTrailerWholeTrailerCopy.Name = "buttonShareTrailerWholeTrailerCopy";
             this.buttonShareTrailerWholeTrailerCopy.Size = new System.Drawing.Size(180, 38);
             this.buttonShareTrailerWholeTrailerCopy.TabIndex = 3;
-            this.buttonShareTrailerWholeTrailerCopy.Text = "Copy All Truck Settings";
+            this.buttonShareTrailerWholeTrailerCopy.Text = "Copiar todas as configurações do caminhão";
             this.buttonShareTrailerWholeTrailerCopy.UseVisualStyleBackColor = true;
             // 
             // buttonShareTrailerTrailerDetailsCopy
@@ -1837,7 +1837,7 @@
             this.buttonShareTrailerTrailerDetailsCopy.Name = "buttonShareTrailerTrailerDetailsCopy";
             this.buttonShareTrailerTrailerDetailsCopy.Size = new System.Drawing.Size(179, 38);
             this.buttonShareTrailerTrailerDetailsCopy.TabIndex = 2;
-            this.buttonShareTrailerTrailerDetailsCopy.Text = "Copy Truck Datails";
+            this.buttonShareTrailerTrailerDetailsCopy.Text = "Copiar detalhes do caminhão";
             this.buttonShareTrailerTrailerDetailsCopy.UseVisualStyleBackColor = true;
             // 
             // groupBoxUserTruckTrailer
@@ -1850,7 +1850,7 @@
             this.groupBoxUserTruckTrailer.Size = new System.Drawing.Size(562, 98);
             this.groupBoxUserTruckTrailer.TabIndex = 0;
             this.groupBoxUserTruckTrailer.TabStop = false;
-            this.groupBoxUserTruckTrailer.Text = "Trailer";
+            this.groupBoxUserTruckTrailer.Text = "Reboque";
             // 
             // tableLayoutPanel13
             // 
@@ -1891,12 +1891,12 @@
             // 
             this.buttonUserTrailerSwitchCurrent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonUserTrailerSwitchCurrent.Enabled = false;
-            this.buttonUserTrailerSwitchCurrent.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonUserTrailerSwitchCurrent.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.buttonUserTrailerSwitchCurrent.Location = new System.Drawing.Point(3, 3);
             this.buttonUserTrailerSwitchCurrent.Name = "buttonUserTrailerSwitchCurrent";
             this.buttonUserTrailerSwitchCurrent.Size = new System.Drawing.Size(238, 46);
             this.buttonUserTrailerSwitchCurrent.TabIndex = 29;
-            this.buttonUserTrailerSwitchCurrent.Text = "Set as Current Trailer";
+            this.buttonUserTrailerSwitchCurrent.Text = "Definir como reboque atual";
             this.buttonUserTrailerSwitchCurrent.UseVisualStyleBackColor = true;
             this.buttonUserTrailerSwitchCurrent.Click += new System.EventHandler(this.buttonUserTrailerSwitchCurrent_Click);
             // 
@@ -1918,7 +1918,7 @@
             this.buttonUserTrailerSelectCurrent.Name = "buttonUserTrailerSelectCurrent";
             this.buttonUserTrailerSelectCurrent.Size = new System.Drawing.Size(144, 46);
             this.buttonUserTrailerSelectCurrent.TabIndex = 31;
-            this.buttonUserTrailerSelectCurrent.Text = "Select Current Trailer";
+            this.buttonUserTrailerSelectCurrent.Text = "Selecionar reboque atual";
             this.buttonUserTrailerSelectCurrent.UseVisualStyleBackColor = true;
             this.buttonUserTrailerSelectCurrent.Click += new System.EventHandler(this.buttonUserTrailerSelectCurrent_Click);
             // 
@@ -1932,7 +1932,7 @@
             this.groupBoxUserTrailerTrailerDetails.Size = new System.Drawing.Size(562, 319);
             this.groupBoxUserTrailerTrailerDetails.TabIndex = 30;
             this.groupBoxUserTrailerTrailerDetails.TabStop = false;
-            this.groupBoxUserTrailerTrailerDetails.Text = "Details";
+            this.groupBoxUserTrailerTrailerDetails.Text = "Detalhes";
             this.groupBoxUserTrailerTrailerDetails.EnabledChanged += new System.EventHandler(this.groupBoxUserTrailerTrailerDetails_EnabledChanged);
             // 
             // tableLayoutPanelTrailerDetails
@@ -2023,7 +2023,7 @@
             this.buttonFreightMarketCancelJobEdit.Name = "buttonFreightMarketCancelJobEdit";
             this.buttonFreightMarketCancelJobEdit.Size = new System.Drawing.Size(150, 23);
             this.buttonFreightMarketCancelJobEdit.TabIndex = 29;
-            this.buttonFreightMarketCancelJobEdit.Text = "Cancel";
+            this.buttonFreightMarketCancelJobEdit.Text = "Cancelar";
             this.buttonFreightMarketCancelJobEdit.UseVisualStyleBackColor = true;
             this.buttonFreightMarketCancelJobEdit.Visible = false;
             this.buttonFreightMarketCancelJobEdit.Click += new System.EventHandler(this.buttonFreightMarketCancelJobEdit_Click);
@@ -2032,7 +2032,7 @@
             // 
             this.comboBoxFreightMarketTrailerVariant.DropDownHeight = 208;
             this.comboBoxFreightMarketTrailerVariant.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFreightMarketTrailerVariant.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
+            this.comboBoxFreightMarketTrailerVariant.Font = new System.Drawing.Font("Segoe UI", 14F);
             this.comboBoxFreightMarketTrailerVariant.FormattingEnabled = true;
             this.comboBoxFreightMarketTrailerVariant.IntegralHeight = false;
             this.comboBoxFreightMarketTrailerVariant.Location = new System.Drawing.Point(322, 154);
@@ -2046,7 +2046,7 @@
             // 
             this.comboBoxFreightMarketTrailerDef.DropDownHeight = 210;
             this.comboBoxFreightMarketTrailerDef.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFreightMarketTrailerDef.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
+            this.comboBoxFreightMarketTrailerDef.Font = new System.Drawing.Font("Segoe UI", 14F);
             this.comboBoxFreightMarketTrailerDef.FormattingEnabled = true;
             this.comboBoxFreightMarketTrailerDef.IntegralHeight = false;
             this.comboBoxFreightMarketTrailerDef.ItemHeight = 24;
@@ -2066,7 +2066,7 @@
             this.labelFreightMarketTrailer.Name = "labelFreightMarketTrailer";
             this.labelFreightMarketTrailer.Size = new System.Drawing.Size(36, 13);
             this.labelFreightMarketTrailer.TabIndex = 26;
-            this.labelFreightMarketTrailer.Text = "Trailer";
+            this.labelFreightMarketTrailer.Text = "Reboque";
             // 
             // labelFreightMarketDistanceNumbers
             // 
@@ -2083,7 +2083,7 @@
             this.buttonFreightMarketRandomizeCargo.Name = "buttonFreightMarketRandomizeCargo";
             this.buttonFreightMarketRandomizeCargo.Size = new System.Drawing.Size(150, 23);
             this.buttonFreightMarketRandomizeCargo.TabIndex = 24;
-            this.buttonFreightMarketRandomizeCargo.Text = "Random";
+            this.buttonFreightMarketRandomizeCargo.Text = "Sortear";
             this.buttonFreightMarketRandomizeCargo.UseVisualStyleBackColor = true;
             this.buttonFreightMarketRandomizeCargo.Click += new System.EventHandler(this.buttonFreightMarketRandomizeCargo_Click);
             // 
@@ -2094,7 +2094,7 @@
             this.labelFreightMarketDistance.Name = "labelFreightMarketDistance";
             this.labelFreightMarketDistance.Size = new System.Drawing.Size(90, 13);
             this.labelFreightMarketDistance.TabIndex = 23;
-            this.labelFreightMarketDistance.Text = "Total path length:";
+            this.labelFreightMarketDistance.Text = "Comprimento total do caminho:";
             // 
             // listBoxFreightMarketAddedJobs
             // 
@@ -2116,7 +2116,7 @@
             this.checkBoxFreightMarketRandomDest.Name = "checkBoxFreightMarketRandomDest";
             this.checkBoxFreightMarketRandomDest.Size = new System.Drawing.Size(50, 17);
             this.checkBoxFreightMarketRandomDest.TabIndex = 21;
-            this.checkBoxFreightMarketRandomDest.Text = "RND";
+            this.checkBoxFreightMarketRandomDest.Text = "ALEAT.";
             this.checkBoxFreightMarketRandomDest.UseVisualStyleBackColor = true;
             this.checkBoxFreightMarketRandomDest.CheckedChanged += new System.EventHandler(this.checkBoxRandomDest_CheckedChanged);
             // 
@@ -2127,7 +2127,7 @@
             this.checkBoxFreightMarketFilterDestination.Name = "checkBoxFreightMarketFilterDestination";
             this.checkBoxFreightMarketFilterDestination.Size = new System.Drawing.Size(48, 17);
             this.checkBoxFreightMarketFilterDestination.TabIndex = 20;
-            this.checkBoxFreightMarketFilterDestination.Text = "Filter";
+            this.checkBoxFreightMarketFilterDestination.Text = "Filtro";
             this.checkBoxFreightMarketFilterDestination.UseVisualStyleBackColor = true;
             // 
             // checkBoxFreightMarketFilterSource
@@ -2137,7 +2137,7 @@
             this.checkBoxFreightMarketFilterSource.Name = "checkBoxFreightMarketFilterSource";
             this.checkBoxFreightMarketFilterSource.Size = new System.Drawing.Size(48, 17);
             this.checkBoxFreightMarketFilterSource.TabIndex = 19;
-            this.checkBoxFreightMarketFilterSource.Text = "Filter";
+            this.checkBoxFreightMarketFilterSource.Text = "Filtro";
             this.checkBoxFreightMarketFilterSource.UseVisualStyleBackColor = true;
             // 
             // labelFreightMarketFilterMain
@@ -2147,7 +2147,7 @@
             this.labelFreightMarketFilterMain.Name = "labelFreightMarketFilterMain";
             this.labelFreightMarketFilterMain.Size = new System.Drawing.Size(29, 13);
             this.labelFreightMarketFilterMain.TabIndex = 18;
-            this.labelFreightMarketFilterMain.Text = "Filter";
+            this.labelFreightMarketFilterMain.Text = "Filtro";
             // 
             // labelFreightMarketCountryF
             // 
@@ -2156,7 +2156,7 @@
             this.labelFreightMarketCountryF.Name = "labelFreightMarketCountryF";
             this.labelFreightMarketCountryF.Size = new System.Drawing.Size(43, 13);
             this.labelFreightMarketCountryF.TabIndex = 17;
-            this.labelFreightMarketCountryF.Text = "Country";
+            this.labelFreightMarketCountryF.Text = "País";
             // 
             // labelFreightMarketCompanyF
             // 
@@ -2165,7 +2165,7 @@
             this.labelFreightMarketCompanyF.Name = "labelFreightMarketCompanyF";
             this.labelFreightMarketCompanyF.Size = new System.Drawing.Size(51, 13);
             this.labelFreightMarketCompanyF.TabIndex = 16;
-            this.labelFreightMarketCompanyF.Text = "Company";
+            this.labelFreightMarketCompanyF.Text = "Empresa";
             // 
             // comboBoxFreightMarketCompanies
             // 
@@ -2191,7 +2191,7 @@
             this.buttonFreightMarketClearJobList.Name = "buttonFreightMarketClearJobList";
             this.buttonFreightMarketClearJobList.Size = new System.Drawing.Size(150, 23);
             this.buttonFreightMarketClearJobList.TabIndex = 13;
-            this.buttonFreightMarketClearJobList.Text = "Clear list";
+            this.buttonFreightMarketClearJobList.Text = "Limpar lista";
             this.buttonFreightMarketClearJobList.UseVisualStyleBackColor = true;
             this.buttonFreightMarketClearJobList.Click += new System.EventHandler(this.buttonClearJobList_Click);
             // 
@@ -2201,7 +2201,7 @@
             this.buttonFreightMarketAddJob.Name = "buttonFreightMarketAddJob";
             this.buttonFreightMarketAddJob.Size = new System.Drawing.Size(394, 23);
             this.buttonFreightMarketAddJob.TabIndex = 12;
-            this.buttonFreightMarketAddJob.Text = "Add Job to list";
+            this.buttonFreightMarketAddJob.Text = "Adicionar frete à lista";
             this.buttonFreightMarketAddJob.UseVisualStyleBackColor = true;
             this.buttonFreightMarketAddJob.Click += new System.EventHandler(this.buttonAddJob_Click);
             // 
@@ -2212,13 +2212,13 @@
             this.labelFreightMarketUrgency.Name = "labelFreightMarketUrgency";
             this.labelFreightMarketUrgency.Size = new System.Drawing.Size(47, 13);
             this.labelFreightMarketUrgency.TabIndex = 11;
-            this.labelFreightMarketUrgency.Text = "Urgency";
+            this.labelFreightMarketUrgency.Text = "Urgência";
             // 
             // comboBoxFreightMarketUrgency
             // 
             this.comboBoxFreightMarketUrgency.DropDownHeight = 150;
             this.comboBoxFreightMarketUrgency.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFreightMarketUrgency.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.comboBoxFreightMarketUrgency.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.comboBoxFreightMarketUrgency.FormattingEnabled = true;
             this.comboBoxFreightMarketUrgency.IntegralHeight = false;
             this.comboBoxFreightMarketUrgency.Location = new System.Drawing.Point(406, 116);
@@ -2235,13 +2235,13 @@
             this.labelFreightMarketCargo.Name = "labelFreightMarketCargo";
             this.labelFreightMarketCargo.Size = new System.Drawing.Size(35, 13);
             this.labelFreightMarketCargo.TabIndex = 9;
-            this.labelFreightMarketCargo.Text = "Cargo";
+            this.labelFreightMarketCargo.Text = "Carga";
             // 
             // comboBoxFreightMarketCargoList
             // 
             this.comboBoxFreightMarketCargoList.DropDownHeight = 366;
             this.comboBoxFreightMarketCargoList.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFreightMarketCargoList.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.comboBoxFreightMarketCargoList.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.comboBoxFreightMarketCargoList.FormattingEnabled = true;
             this.comboBoxFreightMarketCargoList.IntegralHeight = false;
             this.comboBoxFreightMarketCargoList.ItemHeight = 24;
@@ -2269,7 +2269,7 @@
             this.labelFreightMarketDestination.Name = "labelFreightMarketDestination";
             this.labelFreightMarketDestination.Size = new System.Drawing.Size(60, 13);
             this.labelFreightMarketDestination.TabIndex = 6;
-            this.labelFreightMarketDestination.Text = "Destination";
+            this.labelFreightMarketDestination.Text = "Destino";
             // 
             // comboBoxFreightMarketDestinationCity
             // 
@@ -2287,7 +2287,7 @@
             this.labelFreightMarketCompany.Name = "labelFreightMarketCompany";
             this.labelFreightMarketCompany.Size = new System.Drawing.Size(51, 13);
             this.labelFreightMarketCompany.TabIndex = 4;
-            this.labelFreightMarketCompany.Text = "Company";
+            this.labelFreightMarketCompany.Text = "Empresa";
             // 
             // labelFreightMarketCity
             // 
@@ -2296,7 +2296,7 @@
             this.labelFreightMarketCity.Name = "labelFreightMarketCity";
             this.labelFreightMarketCity.Size = new System.Drawing.Size(24, 13);
             this.labelFreightMarketCity.TabIndex = 3;
-            this.labelFreightMarketCity.Text = "City";
+            this.labelFreightMarketCity.Text = "Cidade";
             // 
             // comboBoxFreightMarketSourceCompany
             // 
@@ -2314,7 +2314,7 @@
             this.labelFreightMarketSource.Name = "labelFreightMarketSource";
             this.labelFreightMarketSource.Size = new System.Drawing.Size(41, 13);
             this.labelFreightMarketSource.TabIndex = 1;
-            this.labelFreightMarketSource.Text = "Source";
+            this.labelFreightMarketSource.Text = "Origem";
             // 
             // comboBoxFreightMarketSourceCity
             // 
@@ -2350,12 +2350,12 @@
             // 
             // label1
             // 
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label1.Location = new System.Drawing.Point(3, 258);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(562, 202);
             this.label1.TabIndex = 20;
-            this.label1.Text = "Work In Progres";
+            this.label1.Text = "Em desenvolvimento";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // labelCMTrailerType
@@ -2365,7 +2365,7 @@
             this.labelCMTrailerType.Name = "labelCMTrailerType";
             this.labelCMTrailerType.Size = new System.Drawing.Size(63, 13);
             this.labelCMTrailerType.TabIndex = 19;
-            this.labelCMTrailerType.Text = "Trailer Type";
+            this.labelCMTrailerType.Text = "Tipo de reboque";
             // 
             // comboBoxCMTrailerTypes
             // 
@@ -2382,7 +2382,7 @@
             this.buttonCargoMarketRandomizeCargoCompany.Name = "buttonCargoMarketRandomizeCargoCompany";
             this.buttonCargoMarketRandomizeCargoCompany.Size = new System.Drawing.Size(161, 23);
             this.buttonCargoMarketRandomizeCargoCompany.TabIndex = 16;
-            this.buttonCargoMarketRandomizeCargoCompany.Text = "Randomize Cargo list";
+            this.buttonCargoMarketRandomizeCargoCompany.Text = "Sortear lista de cargas";
             this.buttonCargoMarketRandomizeCargoCompany.UseVisualStyleBackColor = true;
             this.buttonCargoMarketRandomizeCargoCompany.Click += new System.EventHandler(this.buttonCargoMarketRandomizeCargoCompany_Click);
             // 
@@ -2392,7 +2392,7 @@
             this.buttonCargoMarketRandomizeCargoCity.Name = "buttonCargoMarketRandomizeCargoCity";
             this.buttonCargoMarketRandomizeCargoCity.Size = new System.Drawing.Size(161, 23);
             this.buttonCargoMarketRandomizeCargoCity.TabIndex = 15;
-            this.buttonCargoMarketRandomizeCargoCity.Text = "Randomize Cargo list";
+            this.buttonCargoMarketRandomizeCargoCity.Text = "Sortear lista de cargas";
             this.buttonCargoMarketRandomizeCargoCity.UseVisualStyleBackColor = true;
             this.buttonCargoMarketRandomizeCargoCity.Click += new System.EventHandler(this.buttonCargoMarketRandomizeCargoCity_Click);
             // 
@@ -2402,7 +2402,7 @@
             this.buttonCargoMarketResetCargoCompany.Name = "buttonCargoMarketResetCargoCompany";
             this.buttonCargoMarketResetCargoCompany.Size = new System.Drawing.Size(161, 23);
             this.buttonCargoMarketResetCargoCompany.TabIndex = 14;
-            this.buttonCargoMarketResetCargoCompany.Text = "Reset Cargo list";
+            this.buttonCargoMarketResetCargoCompany.Text = "Redefinir lista de cargas";
             this.buttonCargoMarketResetCargoCompany.UseVisualStyleBackColor = true;
             this.buttonCargoMarketResetCargoCompany.Click += new System.EventHandler(this.buttonCargoMarketResetCargoCompany_Click);
             // 
@@ -2412,7 +2412,7 @@
             this.buttonCargoMarketResetCargoCity.Name = "buttonCargoMarketResetCargoCity";
             this.buttonCargoMarketResetCargoCity.Size = new System.Drawing.Size(161, 23);
             this.buttonCargoMarketResetCargoCity.TabIndex = 13;
-            this.buttonCargoMarketResetCargoCity.Text = "Reset Cargo list";
+            this.buttonCargoMarketResetCargoCity.Text = "Redefinir lista de cargas";
             this.buttonCargoMarketResetCargoCity.UseVisualStyleBackColor = true;
             this.buttonCargoMarketResetCargoCity.Click += new System.EventHandler(this.buttonCargoMarketResetCargoCity_Click);
             // 
@@ -2440,7 +2440,7 @@
             this.labelCargoMarketSource.Name = "labelCargoMarketSource";
             this.labelCargoMarketSource.Size = new System.Drawing.Size(41, 13);
             this.labelCargoMarketSource.TabIndex = 6;
-            this.labelCargoMarketSource.Text = "Source";
+            this.labelCargoMarketSource.Text = "Origem";
             // 
             // labelCargoMarketCompany
             // 
@@ -2449,7 +2449,7 @@
             this.labelCargoMarketCompany.Name = "labelCargoMarketCompany";
             this.labelCargoMarketCompany.Size = new System.Drawing.Size(51, 13);
             this.labelCargoMarketCompany.TabIndex = 5;
-            this.labelCargoMarketCompany.Text = "Company";
+            this.labelCargoMarketCompany.Text = "Empresa";
             // 
             // comboBoxCargoMarketSourceCity
             // 
@@ -2467,7 +2467,7 @@
             this.labelCargoMarketCity.Name = "labelCargoMarketCity";
             this.labelCargoMarketCity.Size = new System.Drawing.Size(24, 13);
             this.labelCargoMarketCity.TabIndex = 1;
-            this.labelCargoMarketCity.Text = "City";
+            this.labelCargoMarketCity.Text = "Cidade";
             // 
             // comboBoxCargoMarketSourceCompany
             // 
@@ -2487,17 +2487,17 @@
             this.tabPageConvoyTools.Padding = new System.Windows.Forms.Padding(3);
             this.tabPageConvoyTools.Size = new System.Drawing.Size(570, 537);
             this.tabPageConvoyTools.TabIndex = 4;
-            this.tabPageConvoyTools.Text = "Convoy Control";
+            this.tabPageConvoyTools.Text = "Controle de comboio";
             this.tabPageConvoyTools.UseVisualStyleBackColor = true;
             // 
             // label5
             // 
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label5.Location = new System.Drawing.Point(6, 159);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(558, 155);
             this.label5.TabIndex = 8;
-            this.label5.Text = "Work In Progress";
+            this.label5.Text = "Em desenvolvimento";
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tableLayoutPanel1
@@ -2528,7 +2528,7 @@
             this.buttonConvoyToolsGPSCurrentPositionCopy.Name = "buttonConvoyToolsGPSCurrentPositionCopy";
             this.buttonConvoyToolsGPSCurrentPositionCopy.Size = new System.Drawing.Size(273, 23);
             this.buttonConvoyToolsGPSCurrentPositionCopy.TabIndex = 2;
-            this.buttonConvoyToolsGPSCurrentPositionCopy.Text = "Copy current position";
+            this.buttonConvoyToolsGPSCurrentPositionCopy.Text = "Copiar posição atual";
             this.buttonConvoyToolsGPSCurrentPositionCopy.UseVisualStyleBackColor = true;
             this.buttonConvoyToolsGPSCurrentPositionCopy.Click += new System.EventHandler(this.buttonGPSCurrentPositionCopy_Click);
             // 
@@ -2539,7 +2539,7 @@
             this.buttonConvoyToolsGPSCurrentPositionPaste.Name = "buttonConvoyToolsGPSCurrentPositionPaste";
             this.buttonConvoyToolsGPSCurrentPositionPaste.Size = new System.Drawing.Size(273, 23);
             this.buttonConvoyToolsGPSCurrentPositionPaste.TabIndex = 3;
-            this.buttonConvoyToolsGPSCurrentPositionPaste.Text = "Paste current position";
+            this.buttonConvoyToolsGPSCurrentPositionPaste.Text = "Colar posição atual";
             this.buttonConvoyToolsGPSCurrentPositionPaste.UseVisualStyleBackColor = true;
             this.buttonConvoyToolsGPSCurrentPositionPaste.Click += new System.EventHandler(this.buttonGPSCurrentPositionPaste_Click);
             // 
@@ -2550,7 +2550,7 @@
             this.buttonConvoyToolsGPSStoredGPSPathCopy.Name = "buttonConvoyToolsGPSStoredGPSPathCopy";
             this.buttonConvoyToolsGPSStoredGPSPathCopy.Size = new System.Drawing.Size(273, 23);
             this.buttonConvoyToolsGPSStoredGPSPathCopy.TabIndex = 0;
-            this.buttonConvoyToolsGPSStoredGPSPathCopy.Text = "Copy GPS path";
+            this.buttonConvoyToolsGPSStoredGPSPathCopy.Text = "Copiar caminho do GPS";
             this.buttonConvoyToolsGPSStoredGPSPathCopy.UseVisualStyleBackColor = true;
             this.buttonConvoyToolsGPSStoredGPSPathCopy.Click += new System.EventHandler(this.buttonGPSStoredGPSPathCopy_Click);
             // 
@@ -2561,7 +2561,7 @@
             this.buttonConvoyToolsGPSStoredGPSPathPaste.Name = "buttonConvoyToolsGPSStoredGPSPathPaste";
             this.buttonConvoyToolsGPSStoredGPSPathPaste.Size = new System.Drawing.Size(273, 23);
             this.buttonConvoyToolsGPSStoredGPSPathPaste.TabIndex = 1;
-            this.buttonConvoyToolsGPSStoredGPSPathPaste.Text = "Paste GPS path";
+            this.buttonConvoyToolsGPSStoredGPSPathPaste.Text = "Colar caminho do GPS";
             this.buttonConvoyToolsGPSStoredGPSPathPaste.UseVisualStyleBackColor = true;
             this.buttonConvoyToolsGPSStoredGPSPathPaste.Click += new System.EventHandler(this.buttonGPSStoredGPSPathPaste_Click);
             // 
@@ -2572,7 +2572,7 @@
             this.buttonConvoyToolsGPSTruckPositionMultySavePaste.Name = "buttonConvoyToolsGPSTruckPositionMultySavePaste";
             this.buttonConvoyToolsGPSTruckPositionMultySavePaste.Size = new System.Drawing.Size(273, 55);
             this.buttonConvoyToolsGPSTruckPositionMultySavePaste.TabIndex = 5;
-            this.buttonConvoyToolsGPSTruckPositionMultySavePaste.Text = "Create multiple saves with different truck positions";
+            this.buttonConvoyToolsGPSTruckPositionMultySavePaste.Text = "Criar vários saves com posições diferentes do caminhão";
             this.buttonConvoyToolsGPSTruckPositionMultySavePaste.UseVisualStyleBackColor = true;
             this.buttonConvoyToolsGPSTruckPositionMultySavePaste.Click += new System.EventHandler(this.buttonConvoyToolsGPSTruckPositionMultySavePaste_Click);
             // 
@@ -2583,7 +2583,7 @@
             this.buttonConvoyToolsGPSTruckPositionMultySaveCopy.Name = "buttonConvoyToolsGPSTruckPositionMultySaveCopy";
             this.buttonConvoyToolsGPSTruckPositionMultySaveCopy.Size = new System.Drawing.Size(273, 55);
             this.buttonConvoyToolsGPSTruckPositionMultySaveCopy.TabIndex = 4;
-            this.buttonConvoyToolsGPSTruckPositionMultySaveCopy.Text = "Copy truck position from multiple saves";
+            this.buttonConvoyToolsGPSTruckPositionMultySaveCopy.Text = "Copiar posição do caminhão de vários saves";
             this.buttonConvoyToolsGPSTruckPositionMultySaveCopy.UseVisualStyleBackColor = true;
             this.buttonConvoyToolsGPSTruckPositionMultySaveCopy.Click += new System.EventHandler(this.buttonConvoyToolsGPSTruckPositionMultySaveCopy_Click);
             // 
@@ -2604,7 +2604,7 @@
             // 
             this.contextMenuStripFreightMarketJobListEdit.Name = "contextMenuStripFreightMarketJobListEdit";
             this.contextMenuStripFreightMarketJobListEdit.Size = new System.Drawing.Size(107, 22);
-            this.contextMenuStripFreightMarketJobListEdit.Text = "Edit";
+            this.contextMenuStripFreightMarketJobListEdit.Text = "Editar";
             this.contextMenuStripFreightMarketJobListEdit.Click += new System.EventHandler(this.contextMenuStripFreightMarketJobListEdit_Click);
             // 
             // contextMenuStripFreightMarketJobListSeparator
@@ -2616,14 +2616,14 @@
             // 
             this.contextMenuStripFreightMarketJobListDelete.Name = "contextMenuStripFreightMarketJobListDelete";
             this.contextMenuStripFreightMarketJobListDelete.Size = new System.Drawing.Size(107, 22);
-            this.contextMenuStripFreightMarketJobListDelete.Text = "Delete";
+            this.contextMenuStripFreightMarketJobListDelete.Text = "Excluir";
             this.contextMenuStripFreightMarketJobListDelete.Click += new System.EventHandler(this.contextMenuStripFreightMarketJobListDelete_Click);
             // 
             // contextMenuStripCompanyDriversEdit
             // 
             this.contextMenuStripCompanyDriversEdit.Name = "contextMenuStripCompanyDriversEdit";
             this.contextMenuStripCompanyDriversEdit.Size = new System.Drawing.Size(107, 22);
-            this.contextMenuStripCompanyDriversEdit.Text = "Edit";
+            this.contextMenuStripCompanyDriversEdit.Text = "Editar";
             this.contextMenuStripCompanyDriversEdit.Click += new System.EventHandler(this.contextMenuStripCompanyDriversEdit_Click);
             // 
             // contextMenuStripCompanyDriversSeparator
@@ -2635,26 +2635,26 @@
             // 
             this.contextMenuStripCompanyDriversHire.Name = "contextMenuStripCompanyDriversHire";
             this.contextMenuStripCompanyDriversHire.Size = new System.Drawing.Size(107, 22);
-            this.contextMenuStripCompanyDriversHire.Text = "Hire";
+            this.contextMenuStripCompanyDriversHire.Text = "Contratar";
             this.contextMenuStripCompanyDriversHire.Click += new System.EventHandler(this.contextMenuStripCompanyDriversHire_Click);
             // 
             // contextMenuStripCompanyDriversFire
             // 
             this.contextMenuStripCompanyDriversFire.Name = "contextMenuStripCompanyDriversFire";
             this.contextMenuStripCompanyDriversFire.Size = new System.Drawing.Size(107, 22);
-            this.contextMenuStripCompanyDriversFire.Text = "Fire";
+            this.contextMenuStripCompanyDriversFire.Text = "Demitir";
             this.contextMenuStripCompanyDriversFire.Click += new System.EventHandler(this.contextMenuStripCompanyDriversFire_Click);
             // 
             // buttonMainWriteSave
             // 
             this.buttonMainWriteSave.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonMainWriteSave.Enabled = false;
-            this.buttonMainWriteSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonMainWriteSave.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.buttonMainWriteSave.Location = new System.Drawing.Point(3, 486);
             this.buttonMainWriteSave.Name = "buttonMainWriteSave";
             this.buttonMainWriteSave.Size = new System.Drawing.Size(238, 84);
             this.buttonMainWriteSave.TabIndex = 7;
-            this.buttonMainWriteSave.Text = "Save";
+            this.buttonMainWriteSave.Text = "Salvar";
             this.buttonMainWriteSave.UseVisualStyleBackColor = true;
             this.buttonMainWriteSave.Click += new System.EventHandler(this.buttonWriteSave_Click);
             // 
@@ -2662,12 +2662,12 @@
             // 
             this.buttonProfilesAndSavesOpenSaveFolder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonProfilesAndSavesOpenSaveFolder.Enabled = false;
-            this.buttonProfilesAndSavesOpenSaveFolder.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonProfilesAndSavesOpenSaveFolder.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonProfilesAndSavesOpenSaveFolder.Location = new System.Drawing.Point(122, 201);
             this.buttonProfilesAndSavesOpenSaveFolder.Name = "buttonProfilesAndSavesOpenSaveFolder";
             this.buttonProfilesAndSavesOpenSaveFolder.Size = new System.Drawing.Size(110, 23);
             this.buttonProfilesAndSavesOpenSaveFolder.TabIndex = 4;
-            this.buttonProfilesAndSavesOpenSaveFolder.Text = "Open Folder";
+            this.buttonProfilesAndSavesOpenSaveFolder.Text = "Abrir pasta";
             this.buttonProfilesAndSavesOpenSaveFolder.UseVisualStyleBackColor = true;
             this.buttonProfilesAndSavesOpenSaveFolder.Click += new System.EventHandler(this.buttonOpenSaveFolder_Click);
             // 
@@ -2689,7 +2689,7 @@
             this.toolStripStatusMessages.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.toolStripStatusMessages.Name = "toolStripStatusMessages";
             this.toolStripStatusMessages.Size = new System.Drawing.Size(600, 17);
-            this.toolStripStatusMessages.Text = "Not Ready";
+            this.toolStripStatusMessages.Text = "Não está pronto";
             this.toolStripStatusMessages.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // toolStripProgressBarMain
@@ -2704,12 +2704,12 @@
             // 
             this.buttonMainLoadSave.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonMainLoadSave.Enabled = false;
-            this.buttonMainLoadSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonMainLoadSave.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.buttonMainLoadSave.Location = new System.Drawing.Point(3, 3);
             this.buttonMainLoadSave.Name = "buttonMainLoadSave";
             this.buttonMainLoadSave.Size = new System.Drawing.Size(238, 56);
             this.buttonMainLoadSave.TabIndex = 5;
-            this.buttonMainLoadSave.Text = "Load";
+            this.buttonMainLoadSave.Text = "Carregar";
             this.buttonMainLoadSave.UseVisualStyleBackColor = true;
             this.buttonMainLoadSave.Click += new System.EventHandler(this.LoadSaveFile_Click);
             // 
@@ -2732,7 +2732,7 @@
             this.buttonMainAddCustomFolder.Name = "buttonMainAddCustomFolder";
             this.buttonMainAddCustomFolder.Size = new System.Drawing.Size(238, 22);
             this.buttonMainAddCustomFolder.TabIndex = 2;
-            this.buttonMainAddCustomFolder.Text = "Add Custom Folder";
+            this.buttonMainAddCustomFolder.Text = "Adicionar pasta personalizada";
             this.buttonMainAddCustomFolder.UseVisualStyleBackColor = true;
             this.buttonMainAddCustomFolder.Click += new System.EventHandler(this.buttonMainAddCustomFolder_Click);
             // 
@@ -2776,16 +2776,16 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.labelHelpText.AutoSize = true;
             this.labelHelpText.Cursor = System.Windows.Forms.Cursors.Help;
-            this.labelHelpText.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelHelpText.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelHelpText.ForeColor = System.Drawing.Color.Red;
             this.labelHelpText.Location = new System.Drawing.Point(3, 408);
             this.labelHelpText.Name = "labelHelpText";
             this.labelHelpText.Size = new System.Drawing.Size(238, 25);
             this.labelHelpText.TabIndex = 24;
-            this.labelHelpText.Text = "[ Help ? ]";
+            this.labelHelpText.Text = "[ Ajuda ? ]";
             this.labelHelpText.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.toolTipMain.SetToolTip(this.labelHelpText, "- Open game.\r\n- In \"Main menu\" select\r\n- \"Edit profile\"\r\n- Turn off \"Use Steam Cl" +
-        "oud\"\r\n- \"Apply\" changes.\r\n- \"Continue game\" in order to move save files.");
+            this.toolTipMain.SetToolTip(this.labelHelpText, "- Abra o jogo.\r\n- No \"Menu principal\" escolha\r\n- \"Editar perfil\"\r\n- Desative \"Usar Steam Cl" +
+        "oud\"\r\n- \"Aplique\" as alterações.\r\n- \"Continue o jogo\" para mover os saves.");
             // 
             // groupBoxMainProfilesAndSaves
             // 
@@ -2805,7 +2805,7 @@
             this.groupBoxMainProfilesAndSaves.Size = new System.Drawing.Size(238, 230);
             this.groupBoxMainProfilesAndSaves.TabIndex = 21;
             this.groupBoxMainProfilesAndSaves.TabStop = false;
-            this.groupBoxMainProfilesAndSaves.Text = "Profiles And Saves";
+            this.groupBoxMainProfilesAndSaves.Text = "Perfis e saves";
             // 
             // buttonProfilesAndSavesRestoreBackup
             // 
@@ -2889,7 +2889,7 @@
             this.radioButtonMainGameSwitchETS.Appearance = System.Windows.Forms.Appearance.Button;
             this.radioButtonMainGameSwitchETS.AutoSize = true;
             this.radioButtonMainGameSwitchETS.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.radioButtonMainGameSwitchETS.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.radioButtonMainGameSwitchETS.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.radioButtonMainGameSwitchETS.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.radioButtonMainGameSwitchETS.Location = new System.Drawing.Point(3, 3);
             this.radioButtonMainGameSwitchETS.Name = "radioButtonMainGameSwitchETS";
@@ -2907,7 +2907,7 @@
             this.radioButtonMainGameSwitchATS.Appearance = System.Windows.Forms.Appearance.Button;
             this.radioButtonMainGameSwitchATS.AutoSize = true;
             this.radioButtonMainGameSwitchATS.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.radioButtonMainGameSwitchATS.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.radioButtonMainGameSwitchATS.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.radioButtonMainGameSwitchATS.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.radioButtonMainGameSwitchATS.Location = new System.Drawing.Point(125, 3);
             this.radioButtonMainGameSwitchATS.Name = "radioButtonMainGameSwitchATS";
@@ -2942,7 +2942,7 @@
             this.buttonMainCloseSave.Name = "buttonMainCloseSave";
             this.buttonMainCloseSave.Size = new System.Drawing.Size(116, 24);
             this.buttonMainCloseSave.TabIndex = 23;
-            this.buttonMainCloseSave.Text = "Unload";
+            this.buttonMainCloseSave.Text = "Descarregar";
             this.buttonMainCloseSave.UseVisualStyleBackColor = true;
             this.buttonMainCloseSave.Visible = false;
             this.buttonMainCloseSave.Click += new System.EventHandler(this.buttonMainCloseSave_Click);
@@ -2954,7 +2954,7 @@
             this.buttonUserCompanyDriversSelectAll.Name = "buttonUserCompanyDriversSelectAll";
             this.buttonUserCompanyDriversSelectAll.Size = new System.Drawing.Size(84, 30);
             this.buttonUserCompanyDriversSelectAll.TabIndex = 28;
-            this.buttonUserCompanyDriversSelectAll.Text = "Select All";
+            this.buttonUserCompanyDriversSelectAll.Text = "Selecionar tudo";
             this.buttonUserCompanyDriversSelectAll.UseVisualStyleBackColor = true;
             this.buttonUserCompanyDriversSelectAll.Click += new System.EventHandler(this.buttonUserCompanyDriversSelectAll_Click);
             // 
@@ -2965,7 +2965,7 @@
             this.buttonUserCompanyDriversUnSelectAll.Name = "buttonUserCompanyDriversUnSelectAll";
             this.buttonUserCompanyDriversUnSelectAll.Size = new System.Drawing.Size(84, 30);
             this.buttonUserCompanyDriversUnSelectAll.TabIndex = 29;
-            this.buttonUserCompanyDriversUnSelectAll.Text = "Unselect All";
+            this.buttonUserCompanyDriversUnSelectAll.Text = "Desmarcar tudo";
             this.buttonUserCompanyDriversUnSelectAll.UseVisualStyleBackColor = true;
             this.buttonUserCompanyDriversUnSelectAll.Click += new System.EventHandler(this.buttonUserCompanyDriversUnSelectAll_Click);
             // 

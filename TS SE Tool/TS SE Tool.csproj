@@ -230,6 +230,7 @@
     <Compile Include="CustomClasses\Utilities\AssemblyData.cs" />
     <Compile Include="CustomClasses\Utilities\DateTimeUtilities.cs" />
     <Compile Include="CustomClasses\Utilities\Graphics_TSSET.cs" />
+    <Compile Include="CustomClasses\Utilities\UiTheme.cs" />
     <Compile Include="CustomClasses\Utilities\IO_Utilities.cs" />
     <Compile Include="CustomClasses\Utilities\NumericUtilities.cs" />
     <Compile Include="CustomClasses\Utilities\TextUtilities.cs" />
@@ -479,6 +480,9 @@
     <None Include="Resources\MainIco.ico" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="lang\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="SII_Decrypt.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

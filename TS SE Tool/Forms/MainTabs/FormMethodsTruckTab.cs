@@ -176,7 +176,7 @@ namespace TS_SE_Tool
             //label - Fuel
             Label labelF = new Label();
             labelF.Name = "labelTruckDetailsFuel";
-            labelF.Text = "Fuel";
+            labelF.Text = "Combustível";
             labelF.AutoSize = true;
             labelF.Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top | AnchorStyles.Bottom;
             labelF.TextAlign = ContentAlignment.MiddleCenter;
@@ -195,7 +195,7 @@ namespace TS_SE_Tool
             //label
             Label labelPlate = new Label();
             labelPlate.Name = "labelUserTruckLicensePlate";
-            labelPlate.Text = "License plate";
+            labelPlate.Text = "Placa";
             labelPlate.Margin = new Padding(0);
             labelPlate.Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top | AnchorStyles.Bottom;
             labelPlate.TextAlign = ContentAlignment.MiddleCenter;
@@ -1149,7 +1149,7 @@ namespace TS_SE_Tool
 
             string tmpString = BitConverter.ToString(Utilities.ZipDataUtilities.zipText(tempPaint)).Replace("-", "");
             Clipboard.SetText(tmpString);
-            MessageBox.Show("Paint data has been copied.");
+            MessageBox.Show("Os dados de pintura foram copiados.");
         }
 
         private void buttonTruckPaintPaste_Click(object sender, EventArgs e)
@@ -1169,14 +1169,14 @@ namespace TS_SE_Tool
 
                     //UserTruckDictionary[comboBoxUserTruckCompanyTrucks.SelectedValue.ToString()].Parts.Find(xp => xp.PartType == "paintjob").PartData = paintstr;
 
-                    MessageBox.Show("Paint data  has been inserted.");
+                    MessageBox.Show("Os dados de pintura foram inseridos.");
                 }
                 else
-                    MessageBox.Show("Wrong data. Expected Paint data but\r\n" + Lines[0] + "\r\nwas found.");
+                    MessageBox.Show("Dados inválidos. Eram esperados dados de pintura, mas\r\n" + Lines[0] + "\r\nfoi encontrado.");
             }
             catch
             {
-                MessageBox.Show("Something gone wrong with decoding.");
+                MessageBox.Show("Algo deu errado na decodificação.");
             }
         }
         //end Share buttons

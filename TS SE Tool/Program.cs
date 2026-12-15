@@ -58,6 +58,7 @@ namespace TS_SE_Tool
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            Utilities.UiTheme.ApplyGlobal();
             Application.Run(new FormMain());
             IO_Utilities.LogWriter("--- END ---");
         }
@@ -71,17 +72,17 @@ namespace TS_SE_Tool
             {
                 Exception ex = t.Exception;
 
-                string errorMsg = "An application error occurred. Please contact the Developer at " + Utilities.Web_Utilities.External.linkMailDeveloper + " . Information can be found in \" Errorlog \" file.";
+                string errorMsg = "Ocorreu um erro no aplicativo. Entre em contato com o desenvolvedor em " + Utilities.Web_Utilities.External.linkMailDeveloper + " . Os detalhes estão no arquivo \" Errorlog \".";
 
                 IO_Utilities.ErrorLogWriter(ex.Message + "\n\nStack Trace:\n" + ex.StackTrace);
 
-                result = MessageBox.Show(errorMsg, "Windows Forms Error", MessageBoxButtons.AbortRetryIgnore, MessageBoxIcon.Stop);
+                result = MessageBox.Show(errorMsg, "Erro do Windows Forms", MessageBoxButtons.AbortRetryIgnore, MessageBoxIcon.Stop);
             }
             catch
             {
                 try
                 {
-                    MessageBox.Show("Fatal Windows Forms Error", "Fatal Windows Forms Error", MessageBoxButtons.AbortRetryIgnore, MessageBoxIcon.Stop);
+                    MessageBox.Show("Erro fatal do Windows Forms", "Erro fatal do Windows Forms", MessageBoxButtons.AbortRetryIgnore, MessageBoxIcon.Stop);
                 }
                 finally
                 {
@@ -104,9 +105,9 @@ namespace TS_SE_Tool
             {
                 Exception ex = (Exception)e.ExceptionObject;
 
-                string errorMsg = "An application error occurred. Please contact the Developer at " + Utilities.Web_Utilities.External.linkMailDeveloper + " . Information can be found in \" Errorlog \" file.";
+                string errorMsg = "Ocorreu um erro no aplicativo. Entre em contato com o desenvolvedor em " + Utilities.Web_Utilities.External.linkMailDeveloper + " . Os detalhes estão no arquivo \" Errorlog \".";
 
-                MessageBox.Show(errorMsg, "Non-UI Error", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show(errorMsg, "Erro fora da interface", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 
                 IO_Utilities.ErrorLogWriter(ex.Message + "\n\nStack Trace:\n" + ex.StackTrace);
             }
@@ -114,8 +115,8 @@ namespace TS_SE_Tool
             {
                 try
                 {
-                    MessageBox.Show("Fatal Non-UI Error. Could not write the error to the event log.\r\nReason: " 
-                        + exc.Message, "Fatal Non-UI Error", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                    MessageBox.Show("Erro fatal fora da interface. Não foi possível gravar o erro no log de eventos.\r\nMotivo: " 
+                        + exc.Message, "Erro fatal fora da interface", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 }
                 finally
                 {

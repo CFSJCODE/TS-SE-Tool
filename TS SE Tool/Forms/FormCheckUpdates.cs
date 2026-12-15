@@ -43,20 +43,21 @@ namespace TS_SE_Tool
         public FormCheckUpdates(string _formMode)
         {
             InitializeComponent();
+            Utilities.UiTheme.Apply(this);
             this.Size = new Size(300, 130);
             FormMode = _formMode;
         }
 
         private void FormCheckUpdates_Load(object sender, EventArgs e)
         {
-            buttonDownload.Text = "Download && Update";
+            buttonDownload.Text = "Baixar e atualizar";
 
             if (FormMode == "check")
                 CheckLatestVersion();
 
             else if(FormMode == "download")
             {
-                labelStatus.Text = labelStatus.Text = String.Format("New version {0} available!\r\nClick on Download to update.", NewVersion[0]);
+                labelStatus.Text = labelStatus.Text = String.Format("Nova versão {0} disponível!\r\nClique em Baixar para atualizar.", NewVersion[0]);
 
                 buttonDownload.Visible = true;
                 buttonDownload.Click += new EventHandler(this.buttonDownload_Click);
@@ -90,16 +91,16 @@ namespace TS_SE_Tool
 
                 startDownload();
 
-                labelStatus.Text = "Checking file...";
+                labelStatus.Text = "Verificando arquivo...";
                 properFileDownloaded = checkFileHash(Directory.GetCurrentDirectory() + @"\updater\ts.set.newversion.zip", NewVersion[1]);
 
                 if (!properFileDownloaded)
-                    labelStatus.Text = "Hash not matching!";
+                    labelStatus.Text = "O hash não confere!";
 
                 Thread.Sleep(1000);
             } while (!properFileDownloaded);
 
-            labelStatus.Text = "Ready for update.";
+            labelStatus.Text = "Pronto para atualizar.";
             progressBarDownload.Visible = false;
 
             if (properFileDownloaded)
@@ -113,7 +114,7 @@ namespace TS_SE_Tool
             }
             else
             {
-                MessageBox.Show("Unable to download new version. Try later or download new version manually.", "Download failed");
+                MessageBox.Show("Não foi possível baixar a nova versão. Tente mais tarde ou baixe manualmente.", "Falha no download");
                 this.Close();
                 this.DialogResult = DialogResult.Abort;
             }
@@ -123,7 +124,7 @@ namespace TS_SE_Tool
         {
             //Close Start updater and TSSET
             buttonDownload.Visible = false;
-            labelStatus.Text = "Starting Updater";
+            labelStatus.Text = "Iniciando o atualizador";
             buttonOK.Text = "OK";
 
             //copy updater
@@ -133,8 +134,8 @@ namespace TS_SE_Tool
             }
             else
             {
-                MessageBox.Show("Unable to find Updater.exe." + Environment.NewLine + "Please update manually." + Environment.NewLine + "New version located in Updater folder.", "Updater not exist. Manual update");
-                labelStatus.Text = "Updater.exe doesn't exist";
+                MessageBox.Show("Updater.exe não encontrado." + Environment.NewLine + "Atualize manualmente." + Environment.NewLine + "A nova versão está na pasta Updater.", "Atualizador ausente. Atualização manual");
+                labelStatus.Text = "Updater.exe não existe";
 
                 Process.Start("updater");
 
@@ -146,15 +147,15 @@ namespace TS_SE_Tool
             {
                 this.Size = new Size(300, 130);
                 Process.Start(Directory.GetCurrentDirectory() + @"\updater.exe", "true " + NewVersion[1] + " " + Process.GetCurrentProcess().Id.ToString());
-                labelStatus.Text = "You can now finish your work.\r\nUpdate will start on exit.";
+                labelStatus.Text = "Você pode terminar seu trabalho.\r\nA atualização começará ao sair.";
 
                 MainForm.ForseExit = true;
                 Application.Exit();
             }
             else
             {
-                MessageBox.Show("Unable to find Updater.exe. Please update manually. New version located in Updater folder.", "File not exist");
-                labelStatus.Text = "Updater.exe doesn't exist";
+                MessageBox.Show("Updater.exe não encontrado. Atualize manualmente. A nova versão está na pasta Updater.", "Arquivo não existe");
+                labelStatus.Text = "Updater.exe não existe";
 
                 Process.Start("updater");
 
@@ -168,7 +169,7 @@ namespace TS_SE_Tool
         //Check
         private async void CheckLatestVersion()
         {
-            labelStatus.Text = "Checking for updates";
+            labelStatus.Text = "Verificando atualizações";
 
             NewVersion = await Task.Run(() => Web_Utilities.External.CheckNewVersionAvailability(labelStatus));
 
@@ -183,34 +184,34 @@ namespace TS_SE_Tool
 
                     buttonDownload.Visible = true;
                     buttonDownload.Click += new EventHandler(this.buttonDownload_Click);
-                    buttonOK.Text = "Cancel";
+                    buttonOK.Text = "Cancelar";
 
 
                     if (checkBool)
                     {
-                        labelStatus.Text = String.Format("New version {0} available!", NewVersion[0]);
+                        labelStatus.Text = String.Format("Nova versão {0} disponível!", NewVersion[0]);
 
                         SetStatusLabelvisual(visualStatus.good);
                     }
                     else
                     {
-                        labelStatus.Text = String.Format("You are using latest version!");
+                        labelStatus.Text = String.Format("Você está usando a versão mais recente!");
 
                         SetStatusLabelvisual(visualStatus.neutral);
 
-                        buttonDownload.Text = "Download && Repair";
+                        buttonDownload.Text = "Baixar e reparar";
                     }
                 }
                 else
                 {
-                    labelStatus.Text = String.Format("Hello developer =)");
+                    labelStatus.Text = String.Format("Olá, desenvolvedor =)");
 
                     SetStatusLabelvisual(visualStatus.neutral);
                 }
             }
             else
             {
-                labelStatus.Text = String.Format("Cannot check for updates!");
+                labelStatus.Text = String.Format("Falha ao verificar atualizações!");
 
                 SetStatusLabelvisual(visualStatus.bad);
             }
@@ -233,7 +234,7 @@ namespace TS_SE_Tool
                 case visualStatus.neutral:
                     {
                         labelStatus.ForeColor = this.ForeColor;
-                        labelStatus.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
+                        labelStatus.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
 
                         break;
                     }
@@ -241,14 +242,14 @@ namespace TS_SE_Tool
                 case visualStatus.good:
                     {
                         labelStatus.ForeColor = Color.LimeGreen;
-                        labelStatus.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 204);
+                        labelStatus.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 204);
 
                         break;
                     }
                 case visualStatus.bad:
                     {
                         labelStatus.ForeColor = Color.Crimson;
-                        labelStatus.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 204);
+                        labelStatus.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 204);
 
                         break;
                     }
@@ -279,7 +280,7 @@ namespace TS_SE_Tool
         private void startDownload() //async 
         {
             labelStatus.ForeColor = this.ForeColor;
-            labelStatus.Text = "Downloading...";
+            labelStatus.Text = "Baixando...";
 
             if(!Directory.Exists("updater"))
             {
@@ -332,7 +333,7 @@ namespace TS_SE_Tool
         void client_DownloadFileCompleted(object sender, AsyncCompletedEventArgs e)
         {
             buttonOK.Enabled = true;
-            labelStatus.Text = "Downloaded!";
+            labelStatus.Text = "Download concluído!";
         }
         //
     }

@@ -31,7 +31,7 @@ namespace TS_SE_Tool
             tempString += SiiNunitData.Player.my_truck_placement;
             string asd = BitConverter.ToString(Utilities.ZipDataUtilities.zipText(tempString)).Replace("-", "");
             Clipboard.SetText(asd);
-            MessageBox.Show("Truck GPS position has been copied.");
+            MessageBox.Show("A posição GPS do caminhão foi copiada.");
         }
 
         private void buttonGPSCurrentPositionPaste_Click(object sender, EventArgs e)
@@ -52,14 +52,14 @@ namespace TS_SE_Tool
 
                     SiiNunitData.Player.my_truck_placement = new SCS_Placement(tempstr[0]);
 
-                    MessageBox.Show("Truck GPS position has been inserted.");
+                    MessageBox.Show("A posição GPS do caminhão foi inserida.");
                 }
                 else
-                    MessageBox.Show("Wrong data. Expected Truck GPS data but\r\n" + Lines[0] + "\r\nwas found.");
+                    MessageBox.Show("Dados inválidos. Eram esperados dados de GPS do caminhão, mas\r\n" + Lines[0] + "\r\nfoi encontrado.");
             }
             catch
             {
-                MessageBox.Show("Something gone wrong with decoding.");
+                MessageBox.Show("Algo deu errado na decodificação.");
             }
         }
 
@@ -111,7 +111,7 @@ namespace TS_SE_Tool
             //MessageBox.Show(tempPaint);
             string asd = BitConverter.ToString(Utilities.ZipDataUtilities.zipText(tempData)).Replace("-", "");
             Clipboard.SetText(asd);
-            MessageBox.Show("GPS Path data has been copied.");
+            MessageBox.Show("Os dados do caminho GPS foram copiados.");
         }
 
         private void buttonGPSStoredGPSPathPaste_Click(object sender, EventArgs e)
@@ -260,14 +260,14 @@ namespace TS_SE_Tool
                         }
                     }
 
-                    MessageBox.Show("GPS Path data has been inserted.");
+                    MessageBox.Show("Os dados do caminho GPS foram inseridos.");
                 }
                 else
-                    MessageBox.Show("Wrong data. Expected GPS Path data but\r\n" + Lines[0] + "\r\nwas found.");
+                    MessageBox.Show("Dados inválidos. Eram esperados dados de caminho GPS, mas\r\n" + Lines[0] + "\r\nfoi encontrado.");
             }
             catch
             {
-                MessageBox.Show("Something gone wrong with decoding.");
+                MessageBox.Show("Algo deu errado na decodificação.");
             }
         }
 
