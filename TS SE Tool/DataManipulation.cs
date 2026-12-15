@@ -768,11 +768,13 @@ namespace TS_SE_Tool
             //Unallocated Drivers
             if (extraDrivers.Count() > 0)
             {
-                if (extraDrivers.Contains(SiiNunitData.Player.drivers[0]))
-                {
-                    Garages tmpG = new Garages(SiiNunitData.Player.hq_city);
+                //Garages has no value equality, so look the HQ garage up by name
+                int hqIdx = SiiNunitData.Player.drivers.Count > 0
+                    ? GaragesList.FindIndex(x => x.GarageName == SiiNunitData.Player.hq_city)
+                    : -1;
 
-                    int hqIdx = GaragesList.IndexOf(tmpG);
+                if (hqIdx > -1 && extraDrivers.Contains(SiiNunitData.Player.drivers[0]))
+                {
                     int sIdx = 0;
 
                     int DrvIdx, VhcIdx;

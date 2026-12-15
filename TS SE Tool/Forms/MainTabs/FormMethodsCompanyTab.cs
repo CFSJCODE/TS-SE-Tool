@@ -1334,7 +1334,9 @@ namespace TS_SE_Tool
                         extraVehicles.Add(null);
                     }
 
-                    SiiNunitData.Player.AddStaffDriver(item.driverNameless);
+                    //a driver dismissed while on a job is still on staff: rehiring only cancels the dismissal
+                    if (!SiiNunitData.Player.drivers.Contains(item.driverNameless))
+                        SiiNunitData.Player.AddStaffDriver(item.driverNameless);
 
                     if (item.state == Driver.driverState.FreeDriver)
                         SiiNunitData.Economy.driver_pool.Remove(item.driverNameless);

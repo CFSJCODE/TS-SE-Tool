@@ -1056,7 +1056,7 @@ namespace TS_SE_Tool
 
             if (SiiNunitData.Player_Job != null)
             {
-                if ((string)SelectedItem[1] == "Q") // check Truck type
+                if (Convert.ToByte(SelectedItem[1]) == 0) // check Truck type: 0 = quick job truck, 1 = owned
                 {
                     SiiNunitData.NamelessIgnoreList.Remove(SiiNunitData.Player.assigned_truck);
 
@@ -1125,6 +1125,12 @@ namespace TS_SE_Tool
                 SiiNunitData.NamelessControlList.AddRange(addAcc);
 
                 SelectedUserCompanyTruck.TruckMainData.accessories.AddRange(addAcc);
+
+                //accessories that stayed may have been edited in the dialog
+                foreach (string acc in newAccList.Except(addAcc))
+                {
+                    SiiNunitData.SiiNitems[acc] = frm.Accessories[acc];
+                }
             }
         }
         //

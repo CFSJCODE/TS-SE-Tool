@@ -170,6 +170,9 @@ namespace TS_SE_Tool
                 dynamic newAccItem = tmp.DetectTag(accName.ToLower(), dataLines);
 
                 dataGridViewAccessories.Rows[selectedIndex].Cells[2].Value = newAccItem;
+
+                //keep the dictionary the caller reads in step with the grid
+                Accessories[(string)dataGridViewAccessories.Rows[selectedIndex].Cells[0].Value] = newAccItem;
             }
         }
 

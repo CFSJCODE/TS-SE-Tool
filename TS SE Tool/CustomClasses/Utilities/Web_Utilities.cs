@@ -60,14 +60,16 @@ namespace TS_SE_Tool.Utilities
         internal string linkGithubReleasesLatest = "https://github.com/CFSJCODE/TS-SE-Tool/releases/latest";
 
         //Update check of the maintained fork: GitHub "latest release" API. The release must carry
-        //an asset named "TS.SE.Tool.<version>.zip" (same layout as the original releases).
+        //an asset named "TS.SE.Tool.<version>.zip" (same layout as the original releases) and
+        //"TS.SE.Tool.<version>.zip.sha512" holding the zip's SHA-512 in hex - the downloader and
+        //the updater both verify the zip against it.
         internal string linkGithubApiLatestRelease = "https://api.github.com/repos/CFSJCODE/TS-SE-Tool/releases/latest";
 
         //Filled by GetLatestVersionData(): direct download link of the release zip.
         internal string linkLatestReleaseAsset = null;
 
         private static readonly Regex ReleaseTagRegex = new Regex("\"tag_name\"\\s*:\\s*\"v?(?<v>[0-9.]+)\"", RegexOptions.Compiled);
-        private static readonly Regex ReleaseDateRegex = new Regex("\"published_at\"\\s*:\\s*\"(?<d>[^\"]+)\"", RegexOptions.Compiled);
+        private static readonly Regex ReleaseHashAssetRegex = new Regex("\"browser_download_url\"\\s*:\\s*\"(?<u>[^\"]*/TS\\.SE\\.Tool\\.[0-9.]+\\.zip\\.sha512)\"", RegexOptions.Compiled);
         private static readonly Regex ReleaseAssetRegex = new Regex("\"browser_download_url\"\\s*:\\s*\"(?<u>[^\"]*/TS\\.SE\\.Tool\\.[0-9.]+\\.zip)\"", RegexOptions.Compiled);
 
         private static System.Timers.Timer aTimer;
@@ -138,15 +140,23 @@ namespace TS_SE_Tool.Utilities
 
                     Match tag = ReleaseTagRegex.Match(json);
                     Match asset = ReleaseAssetRegex.Match(json);
+                    Match hashAsset = ReleaseHashAssetRegex.Match(json);
 
-                    if (!tag.Success || !asset.Success)
+                    //no checksum - no update: the zip could not be verified before installing
+                    if (!tag.Success || !asset.Success || !hashAsset.Success)
+                        return null;
+
+                    string hashText = client.DownloadString(hashAsset.Groups["u"].Value).Trim();
+                    string hash = hashText.Split(new char[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+                                          .FirstOrDefault()?.Replace("-", "").ToUpperInvariant();
+
+                    if (string.IsNullOrEmpty(hash) || hash.Length != 128)
                         return null;
 
                     linkLatestReleaseAsset = asset.Groups["u"].Value;
 
-                    Match date = ReleaseDateRegex.Match(json);
-
-                    return "TS.SE.Tool." + tag.Groups["v"].Value + ".zip\t" + (date.Success ? date.Groups["d"].Value : "-");
+                    //same "file<TAB>SHA-512" contract the original version endpoint used
+                    return "TS.SE.Tool." + tag.Groups["v"].Value + ".zip\t" + hash;
                 }
             }
             catch (Exception ex)

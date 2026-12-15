@@ -1082,10 +1082,22 @@ namespace TS_SE_Tool
                     if ((attributes & FileAttributes.ReadOnly) != 0)
                         File.SetAttributes(_path, attributes & ~FileAttributes.ReadOnly);
 
-                    File.Delete(_path);
+                    //Swap in one step: the original stays in place if the replacement fails.
+                    try
+                    {
+                        File.Replace(tempPath, _path, null);
+                    }
+                    catch (PlatformNotSupportedException)
+                    {
+                        //file systems without ReplaceFile support: overwrite in place
+                        File.Copy(tempPath, _path, true);
+                        File.Delete(tempPath);
+                    }
                 }
-
-                File.Move(tempPath, _path);
+                else
+                {
+                    File.Move(tempPath, _path);
+                }
             }
             catch (UnauthorizedAccessException ex)
             {

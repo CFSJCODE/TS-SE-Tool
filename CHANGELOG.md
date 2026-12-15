@@ -33,6 +33,11 @@ which is newer than the original `master` (0.3.1.0).
   leaves every button disabled (#79, #98).
 
 ### Stability
+- Save files are swapped in with `File.Replace`, so a failed write keeps the original.
+- "Switch current" truck no longer crashes when a job is active.
+- Accessory edits made in the vehicle editor are written to the save.
+- Moving the player's driver after an HQ downgrade no longer crashes.
+- Rehiring a driver dismissed during a job no longer duplicates them in the save.
 - Fixed crashes on load errors, empty driver lists, missing garages, accessories
   and freight market selections (#104, #118, #121).
 - The "unidentified blocks" popup is now a log entry and status message (#144, #145).
@@ -41,5 +46,7 @@ which is newer than the original `master` (0.3.1.0).
 
 ### Project
 - The update check and download use this fork's GitHub Releases. A release must carry
-  an asset named `TS.SE.Tool.<version>.zip`.
+  `TS.SE.Tool.<version>.zip` and `TS.SE.Tool.<version>.zip.sha512` (the zip's SHA-512 in hex,
+  e.g. `(Get-FileHash -Algorithm SHA512 TS.SE.Tool.<version>.zip).Hash`). Without the
+  checksum no update is offered.
 - GitHub Actions build on every push and pull request (#66).
