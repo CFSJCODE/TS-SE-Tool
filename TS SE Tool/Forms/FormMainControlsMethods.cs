@@ -24,10 +24,11 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using System.ComponentModel;
 using System.Windows.Forms;
 using System.Reflection;
-using ICSharpCode.SharpZipLib.GZip;
 using Microsoft.Win32;
+
 using TS_SE_Tool.Utilities;
 
 namespace TS_SE_Tool
@@ -92,6 +93,8 @@ namespace TS_SE_Tool
                 HelpTranslateFormMethod(this, toolTipMain);
                 HelpTranslateMenuStripMethod(menuStripMain);
 
+                HelpTranslatContextMenuStripMethod(contextMenuStripMain);
+
                 this.ResumeLayout();
 
                 LngFileLoader("countries_translate.txt", CountriesLngDict, ProgSettingsV.Language);
@@ -105,7 +108,7 @@ namespace TS_SE_Tool
                 LoadDriverNamesLng();
 
                 AddTranslationToData();
-                RefreshComboboxes();
+                TranslateComboBoxes();
                 CorrectControlsPositions();
             }
             catch
@@ -140,12 +143,12 @@ namespace TS_SE_Tool
         //Downloads
         private void checkGitHubRelesesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Process.Start(Utilities.Web_Utilities.External.linGithubReleases);
+            Process.Start(Utilities.Web_Utilities.External.linkGithubReleases);
         }
 
         private void checkTMPForumToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Process.Start(Utilities.Web_Utilities.External.linTMPforum);
+            Process.Start(Utilities.Web_Utilities.External.linkTMPforum);
         }
 
         private void checkSCSForumToolStripMenuItem_Click(object sender, EventArgs e)
@@ -158,30 +161,35 @@ namespace TS_SE_Tool
             FormCheckUpdates FormWindow = new FormCheckUpdates("check");
             FormWindow.ShowDialog();
         }
+
         //Menu controls End
 
         //Form methods
         private void ToggleControlsAccess(bool _state)
         {
+            //Main Save controls
             buttonMainWriteSave.Enabled = _state;
             buttonMainWriteSave.Visible = _state;
 
-            foreach (TabPage tp in tabControlMain.TabPages)
-            {
-                tp.Enabled = _state;
-            }
+            buttonMainCloseSave.Visible = _state;
+
+            //Main tabs
+            foreach (TabPage tp in tabControlMain.TabPages)            
+                tp.Enabled = _state;            
 
             //Profile
-            int pSkillsNameHeight = 64, pSkillsNameWidth = 64;
             for (int i = 0; i < 6; i++)
             {
                 Control[] tmp = this.Controls.Find("profileSkillsPanel" + i.ToString(), true);
-                if(tmp[0] != null)
+
+                if (tmp[0] != null)
                 {
-                    Bitmap bgimg = new Bitmap(SkillImgS[i], pSkillsNameHeight, pSkillsNameWidth);
-                    tmp[0].BackgroundImage = bgimg;
-                    if (!_state)
-                        tmp[0].BackgroundImage = ConvertBitmapToGrayscale(tmp[0].BackgroundImage);
+                    Bitmap bgimg = new Bitmap(SkillImgS[i], 64, 64);
+
+                    if (_state)
+                        tmp[0].BackgroundImage = bgimg;
+                    else
+                        tmp[0].BackgroundImage = Graphics_TSSET.ConvertBitmapToGrayscale(bgimg);
                 }
             }
         }
@@ -194,8 +202,9 @@ namespace TS_SE_Tool
             checkBoxProfilesAndSavesProfileBackups.Enabled = _state;
             buttonProfilesAndSavesRefreshAll.Enabled = _state;
             buttonProfilesAndSavesEditProfile.Enabled = _state;
+            buttonProfilesAndSavesRestoreBackup.Enabled = _state;
 
-            comboBoxPrevProfiles.Enabled = _state;
+            comboBoxRootFolders.Enabled = _state;
             comboBoxProfiles.Enabled = _state;
             comboBoxSaves.Enabled = _state;
 
@@ -203,6 +212,67 @@ namespace TS_SE_Tool
             buttonMainLoadSave.Enabled = _state;
 
             buttonMainWriteSave.Enabled = _state;
+
+            if (_state)
+                CheckSaveControls();
+        }
+
+        private void CheckSaveControls()
+        {
+            // Root
+            DataRowView drv = (DataRowView)comboBoxRootFolders.SelectedItem;
+
+            Font loadButtonFont = buttonMainLoadSave.Font;
+
+            // Change Load button properties based on Profile type
+            if (drv["ProfileType"].ToString() == "steam")
+            {
+                //Steam Cloud profiles can be edited; sync may overwrite the edit, so the
+                //help text stays visible and loading asks for confirmation (upstream #136).
+                buttonMainLoadSave.Enabled = true;
+                buttonMainLoadSave.Text = ResourceManagerMain.GetString(buttonMainLoadSave.Name); // Load
+
+                buttonMainLoadSave.Font = new Font(loadButtonFont.FontFamily, 18F, FontStyle.Bold);
+
+                labelHelpText.Visible = true;
+                SteamSelectedTimer.Stop();
+                SteamSelectedTimer.Enabled = false;
+            }
+            else
+            {
+                buttonMainLoadSave.Enabled = true;
+                buttonMainLoadSave.Text = ResourceManagerMain.GetString(buttonMainLoadSave.Name); // Load
+
+                buttonMainLoadSave.Font = new Font(loadButtonFont.FontFamily, 18F, FontStyle.Bold);
+
+                labelHelpText.Visible = false;
+                SteamSelectedTimer.Stop();
+                SteamSelectedTimer.Enabled = false;
+            }
+
+            //===
+            // Save
+            drv = (DataRowView)comboBoxSaves.SelectedItem;
+
+            string savePath = drv["savePath"].ToString() + @"\game.sii",
+                   backupPath = drv["savePath"].ToString() + @"\game_backup.sii";
+
+            //===
+            // Backup button
+
+            if (File.Exists(backupPath))
+                buttonProfilesAndSavesRestoreBackup.Enabled = true;
+            else
+                buttonProfilesAndSavesRestoreBackup.Enabled = false;
+
+            //===
+            // Decode buton
+            sbyte saveFileFormat = GetSaveFileFormat(savePath).saveFileFormat;
+
+            if (saveFileFormat == 2 || saveFileFormat == 4)
+                buttonMainDecryptSave.Enabled = true;
+            else
+                buttonMainDecryptSave.Enabled = false;
         }
 
         //Main part controls
@@ -215,14 +285,14 @@ namespace TS_SE_Tool
             else
                 ToggleGame("ATS");
 
-            FillAllProfilesPaths();
+            FillRootFoldersPaths(); // Populate with appropriate root folders
         }
 
         public void ToggleGame(string _game)
         {
             if (tempSavefileInMemory != null)
             {
-                DialogResult result = MessageBox.Show("Savefile not saved.\nDo you want to discard changes and switch game type?", "Switching game", 
+                DialogResult result = MessageBox.Show("Savefile not saved." + Environment.NewLine + "Do you want to discard changes and switch game type?", "Switching game", 
                     MessageBoxButtons.YesNo);
 
                 if (result == DialogResult.No)
@@ -237,10 +307,7 @@ namespace TS_SE_Tool
                 }
             }
 
-            if (_game == "ETS2")
-                GameType = _game;
-            else
-                GameType = _game;
+            GameType = _game;
         }
 
         private void buttonMainAddCustomFolder_Click(object sender, EventArgs e)
@@ -252,44 +319,102 @@ namespace TS_SE_Tool
         //Profile list
         private void buttonRefreshAll_Click(object sender, EventArgs e)
         {
-            FillAllProfilesPaths();
+            FillRootFoldersPaths(); // RePopulate root folders
         }
 
         private void buttonProfilesAndSavesEditProfile_Click(object sender, EventArgs e)
         {
             FormProfileEditor FormWindow = new FormProfileEditor();
             FormWindow.ParentForm = this;
+
             DialogResult t = FormWindow.ShowDialog();
 
             if (t != DialogResult.Cancel)
             {
-                //Refresh
-                buttonMainDecryptSave.Enabled = true;
-                buttonMainLoadSave.Enabled = true;
-
-                FillAllProfilesPaths();
+                FillRootFoldersPaths(); // RePopulate root folders
             }
         }
         
+        private void buttonProfilesAndSavesRestoreBackup_Click(object sender, EventArgs e)
+        {
+            //Set variables
+            string SiiSavePath = Globals.SelectedSavePath + @"\game.sii", 
+                   SiiSavePathBackup = Globals.SelectedSavePath + @"\game_backup.sii";
+
+            //If backups exist
+            if (File.Exists(SiiSavePathBackup))
+            {
+                DialogResult dr = MessageBox.Show("Restoring from backup file will overwrite existing save file." + Environment.NewLine +
+                                                  "Select: Yes - Overwrite | No - Swap files | Cancel - Abort restoring.", 
+                                                  "Restoring Save file from Backup", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+                //If Cancel - exit Method
+                if (dr == DialogResult.Cancel)
+                    return;
+
+                //Set variables
+                string SiiInfoPath = Globals.SelectedSavePath + @"\info.sii",
+                       SiiInfoPathBackup = Globals.SelectedSavePath + @"\info_backup.sii";
+
+                if (dr == DialogResult.No)
+                {
+                    //Swap
+                    SwapFiles(SiiSavePath, SiiSavePathBackup);
+
+                    if (File.Exists(SiiInfoPathBackup))
+                        SwapFiles(SiiInfoPath, SiiInfoPathBackup);
+                }
+                else
+                {
+                    //Overwrite
+                    File.Copy(SiiSavePathBackup, SiiSavePath, true);
+                    File.Delete(SiiSavePathBackup);
+
+                    if (File.Exists(SiiInfoPathBackup))
+                    {
+                        File.Copy(SiiInfoPathBackup, SiiInfoPath, true);
+                        File.Delete(SiiInfoPathBackup);
+                    }                        
+                }
+
+                //Swap Files Function
+                void SwapFiles(string _firstFile, string _secondFile)
+                {
+                    string tmpFile = Directory.GetParent(_firstFile).FullName + "\\tmp";
+
+                    File.Copy(_firstFile, tmpFile, true);
+                    File.Copy(_secondFile, _firstFile, true);
+                    File.Copy(tmpFile, _secondFile, true);
+
+                    File.Delete(tmpFile);
+                }
+            }
+        }
+
         //Buttons
         private void buttonDecryptSave_Click(object sender, EventArgs e)
         {
+            //Initial State Setup
             SetDefaultValues(false);
             ClearFormControls(true);
 
             ToggleMainControlsAccess(false);
 
-            SavefilePath = Globals.SavesHex[comboBoxSaves.SelectedIndex];
-            string SiiSavePath = SavefilePath + @"\game.sii";
+            //Set variables
+            Globals.SelectedSavePath = Globals.SavesHex[comboBoxSaves.SelectedIndex];
+            string SiiSavePath = Globals.SelectedSavePath + @"\game.sii";
 
+            //Decrypt
             string[] file = NewDecodeFile(SiiSavePath);
 
+            //Check result
             if (file != null)
             {
-                IO_Utilities.LogWriter("Backing up file to: " + SavefilePath + @"\game_backup.sii");
+                IO_Utilities.LogWriter("Backing up file to: " + Globals.SelectedSavePath + @"\game_backup.sii");
 
-                File.Copy(SiiSavePath, SavefilePath + @"\game_backup.sii", true);
+                //Backup
+                File.Copy(SiiSavePath, Globals.SelectedSavePath + @"\game_backup.sii", true);
 
+                //Write Decrypted file
                 File.WriteAllLines(SiiSavePath, file);
 
                 UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Clear);
@@ -297,6 +422,7 @@ namespace TS_SE_Tool
             else
                 UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_could_not_decode_file");
 
+            //Unlock controls
             ToggleMainControlsAccess(true);
             buttonMainDecryptSave.Enabled = false;
 
@@ -309,23 +435,70 @@ namespace TS_SE_Tool
 
         private void buttonOpenSaveFolder_Click(object sender, EventArgs e)
         {
+            //Open Save Folder
             if (Directory.Exists(Globals.SavesHex[comboBoxSaves.SelectedIndex]))
                 Process.Start(Globals.SavesHex[comboBoxSaves.SelectedIndex]);
-            //else
         }
 
+        internal static BackgroundWorker workerLoadSaveFile;
         private void LoadSaveFile_Click(object sender, EventArgs e)
         {
-            ToggleMainControlsAccess(false);
+            DataRowView rootRow = comboBoxRootFolders.SelectedItem as DataRowView;
 
+            if (rootRow != null && rootRow["ProfileType"].ToString() == "steam")
+            {
+                DialogResult steamDR = MessageBox.Show(
+                    "This profile is stored in Steam Cloud." + Environment.NewLine + Environment.NewLine +
+                    "Steam can replace an edited save with its cloud copy. Before saving changes, close the game and " +
+                    "turn off Steam Cloud for this profile in the game's profile settings (or move the profile to local)." + Environment.NewLine + Environment.NewLine +
+                    "Load this save anyway?",
+                    "Steam Cloud profile", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+                if (steamDR != DialogResult.Yes)
+                    return;
+            }
+
+            //Initial State Setup 
+            ToggleMainControlsAccess(false);
+            ToggleControlsAccess(false);
+            ClearFormControls(true);
+
+            SetDefaultValues(false);
+            ClearJobData();
+
+            //Load Save file
+
+            //Set variables
+            Globals.SelectedSavePath = Globals.SavesHex[comboBoxSaves.SelectedIndex];
+            Globals.SelectedSave = Globals.SelectedSavePath.Split(new string[] { "\\" }, StringSplitOptions.None).Last();
+            Globals.SelectedSaveName = GetCustomSaveFilename(Globals.SelectedSavePath);
+
+            Globals.SelectedProfilePath = Globals.ProfilesHex[comboBoxProfiles.SelectedIndex];
+            Globals.SelectedProfile = Globals.SelectedProfilePath.Split(new string[] { "\\" }, StringSplitOptions.None).Last();
+            Globals.SelectedProfileName = Utilities.TextUtilities.FromHexToString(Globals.SelectedProfile);
+
+            //Setup BG worker
+            workerLoadSaveFile = new BackgroundWorker();
+            workerLoadSaveFile.WorkerReportsProgress = true;
+
+            workerLoadSaveFile.DoWork += LoadSaveFile;
+            workerLoadSaveFile.ProgressChanged += worker_ProgressChanged;
+            workerLoadSaveFile.RunWorkerCompleted += worker_RunWorkerCompleted;
+
+            //Start BG worker
+            workerLoadSaveFile.RunWorkerAsync();
+        }
+
+        private void buttonMainCloseSave_Click(object sender, EventArgs e)
+        {
             ToggleControlsAccess(false);
 
-            //Load save file
-            LoadSaveFile();
+            SetDefaultValues(false);
 
-            //GC
+            ClearFormControls(true);
+
             GC.Collect();
-            //GC.WaitForPendingFinalizers();
+            GC.WaitForPendingFinalizers();
         }
 
         private void buttonWriteSave_Click(object sender, EventArgs e)
@@ -340,130 +513,181 @@ namespace TS_SE_Tool
                 }
             }
 
+            ToggleMainControlsAccess(false);
             ToggleControlsAccess(false);
 
-            string SiiSavePath = SavefilePath + @"\game.sii";
-
-            IO_Utilities.LogWriter("Backing up file to: " + SavefilePath + @"\game_backup.sii");
-            //File.Copy(SiiSavePath, SiiSavePath + "_backup", true);
-            File.Copy(SiiSavePath, SavefilePath + @"\game_backup.sii", true);
-
             //Write
-            NewWrireSaveFile();
 
-            buttonMainDecryptSave.Enabled = true;
-            MessageBox.Show("File saved", "Saving", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            workerLoadSaveFile = new BackgroundWorker();
+            workerLoadSaveFile.WorkerReportsProgress = true;
+
+            workerLoadSaveFile.DoWork += NewWrireSaveFile;
+            workerLoadSaveFile.ProgressChanged += worker_ProgressChanged;
+            workerLoadSaveFile.RunWorkerCompleted += workerWrite_RunWorkerCompleted;
+
+            workerLoadSaveFile.RunWorkerAsync();
         }
 
         //Profile and Saves groupbox
         private void checkBoxProfileBackups_CheckedChanged(object sender, EventArgs e)
         {
-            string sv = comboBoxPrevProfiles.SelectedValue.ToString();
+            comboBoxRootFolders.SelectedIndexChanged -= comboBoxRootFolders_SelectedIndexChanged;
 
-            FillAllProfilesPaths();
+            string sv = comboBoxRootFolders.SelectedValue.ToString();
 
-            //if (checkBoxProfilesAndSavesProfileBackups.Checked)
-            //{
-            int index = FindByValue(comboBoxPrevProfiles, sv);
+            FillRootFoldersPaths(); // refresh list as backup entries was deleted\added
+
+            int index = FindByValue(comboBoxRootFolders, sv); // try find previous value
 
             if (index > -1)
-                comboBoxPrevProfiles.SelectedValue = sv;
+            {
+                comboBoxRootFolders.SelectedValue = sv; // if exists - set as selected
+                comboBoxRootFolders.SelectedIndexChanged += comboBoxRootFolders_SelectedIndexChanged;
+            }
             else
-                comboBoxPrevProfiles.SelectedIndex = 0;
-            //}
+            {
+                comboBoxRootFolders.SelectedIndexChanged += comboBoxRootFolders_SelectedIndexChanged;
+                comboBoxRootFolders.SelectedIndex = 0; // if not - select first in the list
+            }
         }
 
-        public void FillAllProfilesPaths()
+        //Returns (game home folder, list prefix, profile type) for every existing location.
+        private List<Tuple<string, string, string>> FindGameHomeFolders(out string _docError, out string _steamError)
         {
-            try
+            List<Tuple<string, string, string>> result = new List<Tuple<string, string, string>>();
+            HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            string gameFolder = dictionaryProfiles[GameType].TrimStart('\\');
+
+            void addHome(string _path, string _prefix, string _type)
             {
-                string MyDocumentsPath = "";
-                string RemoteUserdataDirectory = "";
-
-                string SteamError = "", MyDocError = "";
-                bool SteamFolderEx = false, MyDocFolderEx = true;
-
                 try
                 {
-                    //string SteamInstallPath = Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath", null).ToString();
-                    string SteamInstallPath = Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Valve\Steam", "InstallPath", null).ToString();
+                    if (string.IsNullOrEmpty(_path) || !Directory.Exists(_path))
+                        return;
 
-                    if (SteamInstallPath == null)
+                    string full = Path.GetFullPath(_path).TrimEnd('\\');
+
+                    if (seen.Add(full))
+                        result.Add(new Tuple<string, string, string>(full, _prefix, _type));
+                }
+                catch
+                { }
+            }
+
+            //Documents, including OneDrive redirection
+            List<string> documents = new List<string>
+            {
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Documents"),
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "OneDrive", "Documents")
+            };
+
+            foreach (string variable in new[] { "OneDrive", "OneDriveConsumer", "OneDriveCommercial" })
+            {
+                string oneDrive = Environment.GetEnvironmentVariable(variable);
+
+                if (!string.IsNullOrEmpty(oneDrive))
+                    documents.Add(Path.Combine(oneDrive, "Documents"));
+            }
+
+            foreach (string document in documents.Where(x => !string.IsNullOrEmpty(x)))
+            {
+                bool oneDriveDocuments = document.IndexOf("OneDrive", StringComparison.OrdinalIgnoreCase) >= 0;
+                addHome(Path.Combine(document, gameFolder), oneDriveDocuments ? "[L OneDrive]" : "[L]", "local");
+            }
+
+            int localCount = result.Count;
+            _docError = localCount == 0 ? "Folder in \"My documents\" for - " + GameType + " game does not exist." : "";
+
+            //Steam Cloud: every account of every Steam install
+            List<string> steamRoots = new List<string>();
+
+            void addSteamRoot(object _value)
+            {
+                string value = _value as string;
+
+                if (!string.IsNullOrEmpty(value))
+                    steamRoots.Add(value.Replace('/', '\\'));
+            }
+
+            try { addSteamRoot(Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam", "SteamPath", null)); } catch { }
+            try { addSteamRoot(Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Valve\Steam", "InstallPath", null)); } catch { }
+            try { addSteamRoot(Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath", null)); } catch { }
+
+            string programFilesX86 = Environment.GetEnvironmentVariable("ProgramFiles(x86)");
+
+            if (!string.IsNullOrEmpty(programFilesX86))
+                steamRoots.Add(Path.Combine(programFilesX86, "Steam"));
+
+            string gameID = GameType == "ETS2" ? "227300" : "270880";
+
+            List<string> steamHomes = new List<string>();
+
+            foreach (string steamRoot in steamRoots.Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    string userdata = Path.Combine(steamRoot, "userdata");
+
+                    if (!Directory.Exists(userdata))
+                        continue;
+
+                    foreach (string userDir in Directory.GetDirectories(userdata).OrderByDescending(f => new DirectoryInfo(f).LastWriteTime))
                     {
-                        //unknown steam path
-                        SteamError = "Can not detect Steam install folder.";
-                    }
-                    else
-                    {
-                        string SteamCloudPath = SteamInstallPath + @"\userdata";
-                        if (!Directory.Exists(SteamCloudPath))
-                        {
-                            //no userdata
-                            SteamError = "No userdata in Steam folder.";
-                        }
-                        else
-                        {
-                            string[] userdatadirectories = Directory.GetDirectories(SteamCloudPath);
+                        if (!Path.GetFileName(userDir).All(Char.IsDigit))
+                            continue;
 
-                            if (userdatadirectories.Length == 0)
-                            {
-                                //no steam user directories
-                                SteamError = "No user folders found in Steam folder.";
-                            }
-                            else
-                            {
-                                //DateTime lastHigh = DateTime.Now;
+                        string remote = Path.Combine(userDir, gameID, "remote");
 
-                                string[] CurrentUserDirs = Directory.GetDirectories(SteamCloudPath).OrderByDescending(f => new FileInfo(f).LastWriteTime).ToArray();
-                                string CurrentUserDir = "";
-
-                                foreach (string tmpDir in CurrentUserDirs)
-                                {
-                                    string tmp = Path.GetFileName(tmpDir);
-
-                                    if (tmp.All(Char.IsDigit))
-                                    {
-                                        CurrentUserDir = tmpDir;
-                                        break;
-                                    }
-                                }
-
-                                string GameID = "";
-                                if (GameType == "ETS2")
-                                    GameID = @"\227300"; //ETS2
-                                else
-                                    GameID = @"\270880"; //ATS
-
-                                if (!Directory.Exists(CurrentUserDir + GameID))
-                                {
-                                    SteamError = "Game folder for this game - " + GameType + " in Steam folder does not exist.";
-                                }
-                                else
-                                {
-                                    RemoteUserdataDirectory = CurrentUserDir + GameID + @"\remote";
-                                    SteamFolderEx = true;
-                                }
-                            }
-                        }
+                        if (Directory.Exists(remote))
+                            steamHomes.Add(remote);
                     }
                 }
                 catch
                 { }
+            }
 
-                if (!SteamFolderEx)
+            foreach (string remote in steamHomes)
+            {
+                //with several Steam accounts show which one a folder belongs to
+                string accountID = Directory.GetParent(Directory.GetParent(remote).FullName).Name;
+                addHome(remote, steamHomes.Count > 1 ? "[S " + accountID + "]" : "[S]", "steam");
+            }
+
+            if (steamRoots.Count == 0)
+                _steamError = "Can not detect Steam install folder.";
+            else if (result.Count == localCount)
+                _steamError = "Game folder for - " + GameType + " game in Steam folder does not exist.";
+            else
+                _steamError = "";
+
+            return result;
+        }
+
+        public void FillRootFoldersPaths()
+        {
+            try
+            {
+                string SteamError = "", MyDocError = "";
+
+                //Every place the game can keep its home folder: Documents (also when it is
+                //redirected to OneDrive) and every Steam account's cloud folder in every
+                //Steam install. Before, only the most recently used Steam account was read,
+                //so profiles of other accounts were missing (upstream #74, #99, #101, #131, #135).
+                //Search locations follow TruckCraft's discovery (Apache-2.0, github.com/chrissts/TruckCraft).
+                List<Tuple<string, string, string>> gameHomes = FindGameHomeFolders(out MyDocError, out SteamError);
+
+                bool MyDocFolderExist = gameHomes.Any(x => x.Item3 == "local");
+                bool SteamFolderExist = gameHomes.Any(x => x.Item3 == "steam");
+
+                if (!SteamFolderExist && SteamError != "")
                     IO_Utilities.LogWriter(SteamError);
-                //
 
-                MyDocumentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) + dictionaryProfiles[GameType];
-
-                if (!Directory.Exists(MyDocumentsPath))
-                {
-                    MyDocError = "Folder in \"My documents\" for this game - " + GameType + " does not exist.";
-                    MyDocFolderEx = false;
+                if (!MyDocFolderExist && MyDocError != "")
                     IO_Utilities.LogWriter(MyDocError);
-                }
-                //
 
+                //Setup combobox DataTable
                 DataTable combDT = new DataTable();
                 DataColumn dc = new DataColumn("ProfileID", typeof(string));
                 combDT.Columns.Add(dc);
@@ -474,63 +698,43 @@ namespace TS_SE_Tool
                 dc = new DataColumn("ProfileType", typeof(string));
                 combDT.Columns.Add(dc);
 
+                //Collect Root folders
                 List<string> tempList = new List<string>();
 
-                if (MyDocFolderEx || SteamFolderEx)
+                // Standart folders
+                foreach (Tuple<string, string, string> home in gameHomes)
+                {
+                    string homePath = home.Item1, prefix = home.Item2, type = home.Item3;
+
                     if (checkBoxProfilesAndSavesProfileBackups.Checked)
                     {
-                        if (MyDocFolderEx)
-                            foreach (string folder in Directory.GetDirectories(MyDocumentsPath))
+                        //If backups selected
+                        foreach (string folder in Directory.GetDirectories(homePath))
+                        {
+                            if (Path.GetFileName(folder).StartsWith("profiles"))
                             {
-                                if (Path.GetFileName(folder).StartsWith("profiles")) //Documents
+                                if (Directory.GetDirectories(folder).Count() > 0)
                                 {
-                                    if (Directory.Exists(folder) && Directory.GetDirectories(folder).Count() > 0)
-                                    {
-                                        combDT.Rows.Add(folder, "[L] " + Path.GetFileName(folder), "local");
-                                        tempList.Add(folder);
-                                    }
+                                    combDT.Rows.Add(folder, prefix + " " + Path.GetFileName(folder), type);
+                                    tempList.Add(folder);
                                 }
                             }
-
-                        //string RemoteUserdataDirectory Steam Profiles
-                        if (SteamFolderEx)
-                            foreach (string folder in Directory.GetDirectories(RemoteUserdataDirectory))
-                            {
-                                if (Path.GetFileName(folder).StartsWith("profiles")) //Steam
-                                {
-                                    if (Directory.Exists(folder) && Directory.GetDirectories(folder).Count() > 0)
-                                    {
-                                        combDT.Rows.Add(folder, "[S] " + Path.GetFileName(folder), "steam");
-                                        tempList.Add(folder);
-                                    }
-                                }
-                            }
+                        }
                     }
                     else
                     {
-                        string folder = "";
-                        if (MyDocFolderEx)
-                        {
-                            folder = MyDocumentsPath + @"\profiles";
+                        //Without backups
+                        string folder = Path.Combine(homePath, "profiles");
 
-                            if (Directory.Exists(folder) && Directory.GetDirectories(folder).Count() > 0)
-                            {
-                                combDT.Rows.Add(folder, "[L] profiles", "local");
-                                tempList.Add(folder);
-                            }
-                        }
-                        if (SteamFolderEx)
+                        if (Directory.Exists(folder) && Directory.GetDirectories(folder).Count() > 0)
                         {
-                            folder = RemoteUserdataDirectory + @"\profiles";
-
-                            if (Directory.Exists(folder) && Directory.GetDirectories(folder).Count() > 0)
-                            {
-                                combDT.Rows.Add(folder, "[S] profiles", "steam");
-                                tempList.Add(folder);
-                            }
+                            combDT.Rows.Add(folder, prefix + " profiles", type);
+                            tempList.Add(folder);
                         }
                     }
+                }
 
+                // Custom folders
                 int cpIndex = 0;
                 if (ProgSettingsV.CustomPaths.Keys.Contains(GameType))
                     foreach (string CustPath in ProgSettingsV.CustomPaths[GameType])
@@ -551,32 +755,41 @@ namespace TS_SE_Tool
                         }
                     }
 
-                if (!MyDocFolderEx && !SteamFolderEx)
+                if (!MyDocFolderExist && !SteamFolderExist)
                 {
-                    IO_Utilities.LogWriter("Standart Save folders does not exist for this game - " + GameType + ". " + MyDocError + " " + SteamError +
-                        " Check installation. Start game first (Steam).");
+                    IO_Utilities.LogWriter("Standart Save folders does not exist for this game - " + GameType + "." + Environment.NewLine + MyDocError + " " + SteamError + Environment.NewLine +
+                        "Check installation. Start game first (Steam).");
                 }
 
+                //Save Root paths
                 Globals.ProfilesPaths = tempList.ToArray();
 
-                comboBoxPrevProfiles.ValueMember = "ProfileID";
-                comboBoxPrevProfiles.DisplayMember = "ProfileName";
-                comboBoxPrevProfiles.DataSource = combDT;
+                //Populate combobox
+                comboBoxRootFolders.ValueMember = "ProfileID";
+                comboBoxRootFolders.DisplayMember = "ProfileName";
 
-                if (comboBoxPrevProfiles.Items.Count > 0)
+                comboBoxRootFolders.DataSource = combDT;
+
+                if (comboBoxRootFolders.Items.Count > 0)
                 {
-                    comboBoxPrevProfiles.Enabled = true;
+                    comboBoxRootFolders.Enabled = true;
                 }
                 else
                 {
-                    comboBoxPrevProfiles.SelectedIndex = -1;
-                    comboBoxPrevProfiles.Enabled = false;
+                    comboBoxRootFolders.SelectedIndex = -1;
+                    comboBoxRootFolders.Enabled = false;
 
                     comboBoxProfiles.Enabled = false;
                     comboBoxSaves.Enabled = false;
 
-                    MessageBox.Show("Standart Save folders does not exist for this game - " + GameType + ".\r\n" + MyDocError + "\r\n" + SteamError +
-                        "\r\nCheck installation, start game and update list or Add Custom paths.");
+                    //A modal box here opened while the splash screen was still in front, so it
+                    //could end up hidden and the tool looked frozen / only ran in the background
+                    //(upstream #74, #99, #110, #135, #139). Report it in the status bar instead.
+                    IO_Utilities.LogWriter("Standart Save folders does not exist for this game - " + GameType + "." + Environment.NewLine +
+                                    MyDocError + Environment.NewLine + SteamError);
+
+                    UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "message_No " + GameType +
+                        " profiles found. Start the game once, then Refresh, or add a Custom path.");
                 }
             }
             catch
@@ -585,74 +798,57 @@ namespace TS_SE_Tool
             }
         }
 
-        private void comboBoxPrevProfiles_SelectedIndexChanged(object sender, EventArgs e)
+        private void comboBoxRootFolders_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (!Directory.Exists(Globals.ProfilesPaths[comboBoxPrevProfiles.SelectedIndex]))            
-                return;            
+            if (!Directory.Exists(Globals.ProfilesPaths[comboBoxRootFolders.SelectedIndex]))
+                return;
 
+            // Disable save\profile control buttons
             buttonProfilesAndSavesEditProfile.Enabled = false;
             buttonMainDecryptSave.Enabled = false;
             buttonProfilesAndSavesOpenSaveFolder.Enabled = false;
             buttonMainLoadSave.Enabled = false;
 
-            FillProfiles();
+            FillProfiles(); // Populate Profiles list
 
-            string sv = comboBoxPrevProfiles.SelectedValue.ToString();
-
-            int index = FindByValue(comboBoxPrevProfiles, sv);
-
-            if (index > -1)
-                comboBoxPrevProfiles.SelectedValue = sv;
-            else
-                comboBoxPrevProfiles.SelectedIndex = 0;
         }
 
-        private void comboBoxPrevProfiles_DropDown(object sender, EventArgs e)
+        private void comboBoxRootFolders_DropDown(object sender, EventArgs e)
         {
-            comboBoxPrevProfiles.SelectedIndexChanged -= comboBoxPrevProfiles_SelectedIndexChanged;
+            comboBoxRootFolders.SelectedIndexChanged -= comboBoxRootFolders_SelectedIndexChanged;
 
-            string sv = comboBoxPrevProfiles.SelectedValue.ToString();
+            string sv = comboBoxRootFolders.SelectedValue.ToString(); //save selected value
 
-            FillAllProfilesPaths();
+            FillRootFoldersPaths(); // refresh list in case entries was deleted\added
 
-            int index = FindByValue(comboBoxPrevProfiles, sv);
+            int index = FindByValue(comboBoxRootFolders, sv); // try find previous value
 
             if (index > -1)
-                comboBoxPrevProfiles.SelectedValue = sv;
+            {
+                comboBoxRootFolders.SelectedValue = sv; // if exists - set as selected
+                comboBoxRootFolders.SelectedIndexChanged += comboBoxRootFolders_SelectedIndexChanged;
+            }
             else
-                comboBoxPrevProfiles.SelectedIndex = 0;
-
-            comboBoxPrevProfiles.SelectedIndexChanged += comboBoxPrevProfiles_SelectedIndexChanged;
+            {
+                comboBoxRootFolders.SelectedIndexChanged += comboBoxRootFolders_SelectedIndexChanged;
+                comboBoxRootFolders.SelectedIndex = 0; // if not - select first in the list
+            }
         }
 
         public void FillProfiles()
         {
             try
             {
-                if (!Directory.Exists(Globals.ProfilesPaths[comboBoxPrevProfiles.SelectedIndex]))
+                if (!Directory.Exists(Globals.ProfilesPaths[comboBoxRootFolders.SelectedIndex]))
                 {
-                    FillAllProfilesPaths();
+                    FillRootFoldersPaths();
                     return;
                 }
 
-                comboBoxProfiles.SelectedIndexChanged -= new EventHandler(comboBoxProfiles_SelectedIndexChanged);
+                string ProfileName = "", 
+                       SelectedFolder = comboBoxRootFolders.SelectedValue.ToString();                
 
-                string ProfileName = "";
-                string SelectedFolder = "";
-                SelectedFolder = comboBoxPrevProfiles.SelectedValue.ToString();
-
-                List<string> includedFiles = new List<string>();
-                includedFiles = Directory.GetFiles(SelectedFolder).Select(Path.GetFileName).ToList();
-
-                if (includedFiles.Contains("profile.sii") || includedFiles.Contains("game.sii"))
-                {
-                    Globals.ProfilesHex.Clear();
-                    Globals.ProfilesHex.Add(SelectedFolder);
-                }
-                else
-                    Globals.ProfilesHex = Directory.GetDirectories(SelectedFolder).OrderByDescending(f => new FileInfo(f).LastWriteTime).ToList();
-
-
+                //Setup combobox DataTable
                 DataTable combDT = new DataTable();
                 DataColumn dc = new DataColumn("ProfilePath", typeof(string));
                 combDT.Columns.Add(dc);
@@ -664,57 +860,35 @@ namespace TS_SE_Tool
                 dcDisplay.Expression = string.Format("IIF(ProfilePath <> 'null', {1}, '-- not found --')", "ProfilePath", "ProfileName");
                 combDT.Columns.Add(dcDisplay);
 
+                //Filter Profile folders
+                Globals.ProfilesHex = Directory.GetDirectories(SelectedFolder).OrderByDescending(f => new FileInfo(f).LastWriteTime).ToList();
+
                 if (Globals.ProfilesHex.Count > 0)
                 {
                     List<string> NewProfileHex = new List<string>();
 
-                    if (!includedFiles.Contains("game.sii"))
+                    foreach (string profilePath in Globals.ProfilesHex)
                     {
-                        foreach (string profile in Globals.ProfilesHex)
-                        {
-                            if (Directory.Exists(profile + @"\save"))
-                            {
-                                ProfileName = Utilities.TextUtilities.FromHexToString(Path.GetFileName(profile));
+                        string profileFolder = profilePath.Substring(profilePath.LastIndexOf(@"\") + 1);
 
-                                if (ProfileName != null)
-                                {
-                                    combDT.Rows.Add(profile, ProfileName);
-                                    NewProfileHex.Add(profile);
-                                }
-                            }                                
+                        if (!profileFolder.Contains(" ") && Directory.Exists(profilePath + @"\save"))
+                        {
+                            ProfileName = Utilities.TextUtilities.FromHexToString(Path.GetFileName(profilePath));
+
+                            if (ProfileName != null)
+                            {
+                                combDT.Rows.Add(profilePath, ProfileName);
+                                NewProfileHex.Add(profilePath);
+                            }
                         }
-                    }
-                    else
-                    {
-                        NewProfileHex.Add(SelectedFolder);
-                        combDT.Rows.Add(SelectedFolder, "[C] Custom profile", "custom");
                     }
 
                     Globals.ProfilesHex = NewProfileHex;
 
                     //
-                    bool isFoundSaves = false;
-
                     if (combDT.Rows.Count > 0)
-                        isFoundSaves = true;
-
-                    if (isFoundSaves)
                     {
                         comboBoxProfiles.Enabled = true;
-                    }
-                    else
-                    {
-                        combDT.Rows.Add("null");
-                        comboBoxProfiles.Enabled = false;
-                        comboBoxSaves.Enabled = false;
-                    }
-
-                    comboBoxProfiles.ValueMember = "ProfilePath";
-                    comboBoxProfiles.DisplayMember = "DisplayMember";
-                    //
-
-                    if (isFoundSaves)
-                    {
 
                         buttonProfilesAndSavesEditProfile.Enabled = true;
 
@@ -722,21 +896,28 @@ namespace TS_SE_Tool
                     }
                     else
                     {
+                        combDT.Rows.Add("null");
+
+                        comboBoxProfiles.Enabled = false;
+                        comboBoxSaves.Enabled = false;
+
                         buttonProfilesAndSavesEditProfile.Enabled = false;
 
                         UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_No valid Saves was found");
                     }
 
-                    comboBoxProfiles.SelectedIndexChanged += new EventHandler(comboBoxProfiles_SelectedIndexChanged);
+                    comboBoxProfiles.ValueMember = "ProfilePath";
+                    comboBoxProfiles.DisplayMember = "DisplayMember";
+
                     comboBoxProfiles.DataSource = combDT;
                 }
                 else
                 {
                     comboBoxProfiles.Enabled = false;
                     comboBoxSaves.Enabled = false;
+
                     buttonProfilesAndSavesOpenSaveFolder.Enabled = false;
                     buttonMainDecryptSave.Enabled = false;
-                    //buttonMainLoadSave.Enabled = false;
 
                     MessageBox.Show("Please select another folder", "No valid profiles found");
                 }
@@ -757,32 +938,29 @@ namespace TS_SE_Tool
 
                     if (File.Exists(AvatarPath))
                     {
-                        Bitmap Source = new Bitmap(AvatarPath);
-                        Rectangle SourceRect = new Rectangle(0, 0, 95, 95);
-                        Bitmap Cropped = Source.Clone(SourceRect, Source.PixelFormat);
-                        pictureBoxProfileAvatar.Image = Cropped;
+                        Bitmap SourceImg = new Bitmap(AvatarPath);
+                        Rectangle AvatarArea = new Rectangle(0, 0, 95, 95);
+                        Bitmap CroppedImg = SourceImg.Clone(AvatarArea, SourceImg.PixelFormat);
+
+                        pictureBoxProfileAvatar.Image = CroppedImg;
                     }
                     else
                     {
-                        string[] imgpaths = new string[] { @"img\unknown.dds" };
-                        pictureBoxProfileAvatar.Image = ExtImgLoader(imgpaths, 95, 95, 0, 0)[0];
+                        pictureBoxProfileAvatar.Image = MainIcons[0]; // placeholder icon
                     }
                 }
                 catch
                 {
-                    string[] imgpaths = new string[] { @"img\unknown.dds" };
-                    pictureBoxProfileAvatar.Image = ExtImgLoader(imgpaths, 95, 95, 0, 0)[0];
+                    pictureBoxProfileAvatar.Image = MainIcons[0]; // placeholder icon
                 }
 
                 try
                 {
                     //Read profile data
-                    string SiiProfilePath = Globals.ProfilesHex[comboBoxProfiles.SelectedIndex] + @"\profile.sii";
-
-                    LoadProfileDataFile();
+                    LoadProfileDataFile(Globals.ProfilesHex[comboBoxProfiles.SelectedIndex] + @"\profile.sii"); // Profile file path
 
                     //Add tooltip to Avatar
-                    toolTipMain.SetToolTip(pictureBoxProfileAvatar, MainSaveFileProfileData.getProfileSummary(PlayerLevelNames));
+                    toolTipMain.SetToolTip(pictureBoxProfileAvatar, MainSaveFileProfileData.getProfileSummary(PlayerLevelNames)); // Profile stats
                 }
                 catch
                 { }
@@ -795,25 +973,29 @@ namespace TS_SE_Tool
             }
 
             if (comboBoxProfiles.SelectedIndex > -1)
-                FillProfileSaves();
+                FillProfileSaves(); // Populate Save folders list
         }
 
         private void comboBoxProfiles_DropDown(object sender, EventArgs e)
         {
-            comboBoxProfiles.SelectedIndexChanged -= comboBoxProfiles_SelectedIndexChanged;
+            comboBoxProfiles.SelectedIndexChanged -= comboBoxProfiles_SelectedIndexChanged; // remove event to prevent unnecessary refreshing
 
-            string sv = comboBoxProfiles.SelectedValue.ToString();
+            string sv = comboBoxProfiles.SelectedValue.ToString(); //save selected value
 
-            FillProfiles();
+            FillProfiles(); // refresh list in case entries was deleted\added
 
-            int index = FindByValue(comboBoxProfiles, sv);
+            int index = FindByValue(comboBoxProfiles, sv); // try find previous value
 
             if (index > -1)
-                comboBoxProfiles.SelectedValue = sv;
+            {
+                comboBoxProfiles.SelectedValue = sv; // if exists - set as selected
+                comboBoxProfiles.SelectedIndexChanged += comboBoxProfiles_SelectedIndexChanged; // restore event
+            }    
             else
-                comboBoxProfiles.SelectedIndex = 0;
-
-            comboBoxProfiles.SelectedIndexChanged += comboBoxProfiles_SelectedIndexChanged;
+            {
+                comboBoxProfiles.SelectedIndexChanged += comboBoxProfiles_SelectedIndexChanged; // restore event
+                comboBoxProfiles.SelectedIndex = 0; // if not - select first in the list
+            }
         }
 
         public void FillProfileSaves()
@@ -826,30 +1008,19 @@ namespace TS_SE_Tool
                     return;
                 }
 
-                comboBoxSaves.SelectedIndexChanged -= new EventHandler(comboBoxSaves_SelectedIndexChanged);
-
                 Globals.SavesHex = new string[0];
 
                 if (Globals.ProfilesHex.Count != 0)
                 {
-                    string SelectedFolder = Globals.ProfilesHex[comboBoxProfiles.SelectedIndex];
+                    string SelectedSaveFolder = Globals.ProfilesHex[comboBoxProfiles.SelectedIndex] + @"\save";
 
-                    List<string> includedFiles = new List<string>();
-
-                    includedFiles = Directory.GetFiles(SelectedFolder).Select(Path.GetFileName).ToList();
-
-                    if (includedFiles.Contains("game.sii"))
-                    {
-                        Globals.SavesHex = new string[1];
-                        Globals.SavesHex[0] = SelectedFolder;
-                    }
-                    else
-                    {
-                        SelectedFolder = Globals.ProfilesHex[comboBoxProfiles.SelectedIndex] + @"\save";
-                        Globals.SavesHex = Directory.GetDirectories(SelectedFolder).OrderByDescending(f => new FileInfo(f).LastWriteTime).ToArray();
-                    }
+                    if (Directory.Exists(SelectedSaveFolder))                    
+                        Globals.SavesHex = Directory.GetDirectories(SelectedSaveFolder).OrderByDescending(f => new FileInfo(f).LastWriteTime).ToArray();                    
+                    else                    
+                        Globals.SavesHex = new string[0];                    
                 }
 
+                //Setup combobox DataTable
                 DataTable combDT = new DataTable();
                 DataColumn dc = new DataColumn("savePath", typeof(string));
                 combDT.Columns.Add(dc);
@@ -861,15 +1032,16 @@ namespace TS_SE_Tool
                 dcDisplay.Expression = string.Format("IIF(savePath <> 'null', {1}, '-- not found --')", "savePath", "saveName");
                 combDT.Columns.Add(dcDisplay);
 
+                //if save folder contains any folders
                 if (Globals.SavesHex.Length > 0)
                 {
-
                     bool NotANumber = false;
 
+                    //Check if any of the initial folders is a valid save folder
                     foreach (string saveFolder in Globals.SavesHex)
                     {
                         if (!File.Exists(saveFolder + @"\game.sii") || !File.Exists(saveFolder + @"\info.sii"))
-                            continue;
+                            continue; //if folder does not contains essential files - skip it
 
                         string[] folders = saveFolder.Split(new string[] { "\\" }, StringSplitOptions.None);
 
@@ -920,28 +1092,10 @@ namespace TS_SE_Tool
 
                     }
 
-                    bool isFoundSaves = false;
-
+                    //Check if save folders was found
                     if (combDT.Rows.Count > 0)
-                        isFoundSaves = true;
-
-                    if (isFoundSaves)
                     {
                         comboBoxSaves.Enabled = true;
-                    }
-                    else
-                    {
-                        combDT.Rows.Add("null");
-                        comboBoxSaves.Enabled = false;
-                    }
-
-                    comboBoxSaves.ValueMember = "savePath";
-                    comboBoxSaves.DisplayMember = "DisplayMember"; //"saveName";
-
-                    if (isFoundSaves)
-                    {
-                        comboBoxSaves.SelectedIndexChanged += new EventHandler(comboBoxSaves_SelectedIndexChanged);
-
                         buttonProfilesAndSavesOpenSaveFolder.Enabled = true;
                         buttonMainDecryptSave.Enabled = true;
 
@@ -949,6 +1103,9 @@ namespace TS_SE_Tool
                     }
                     else
                     {
+                        combDT.Rows.Add("null"); //Add fake item to indicate zero saves found
+
+                        comboBoxSaves.Enabled = false;
                         buttonProfilesAndSavesOpenSaveFolder.Enabled = false;
                         buttonMainDecryptSave.Enabled = false;
                         buttonMainLoadSave.Enabled = false;
@@ -956,25 +1113,27 @@ namespace TS_SE_Tool
                         UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_No valid Saves was found");
                     }
 
+                    comboBoxSaves.ValueMember = "savePath";
+                    comboBoxSaves.DisplayMember = "DisplayMember";
+
                     comboBoxSaves.DataSource = combDT;
                 }
-                else
-                {
-                    combDT.Rows.Add("null");
+                else //if zero folders found in "save" folder
+                {                    
+                    combDT.Rows.Add("null"); //Add fake item to indicate zero saves found
+
                     comboBoxSaves.ValueMember = "savePath";
                     comboBoxSaves.DisplayMember = "DisplayMember";
 
                     comboBoxSaves.DataSource = combDT;
 
-                    comboBoxSaves.Enabled = false;
-
+                    //Visuals
                     comboBoxSaves.Enabled = false;
                     buttonProfilesAndSavesOpenSaveFolder.Enabled = false;
                     buttonMainDecryptSave.Enabled = false;
                     buttonMainLoadSave.Enabled = false;
 
                     UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "error_No Save file folders found");
-                    //MessageBox.Show("No Save file folders found");
                 }
             }
             catch
@@ -985,38 +1144,39 @@ namespace TS_SE_Tool
 
         private void comboBoxSaves_SelectedIndexChanged(object sender, EventArgs e)
         {
-            buttonMainDecryptSave.Enabled = true;
+            // Update save path
+            Globals.SelectedSavePath = Globals.SavesHex[comboBoxSaves.SelectedIndex];
+            Globals.SelectedSave = Globals.SelectedSavePath.Split(new string[] { "\\" }, StringSplitOptions.None).Last();
+            Globals.SelectedSaveName = GetCustomSaveFilename(Globals.SelectedSavePath);
 
-            DataRowView drv = (DataRowView)comboBoxPrevProfiles.SelectedItem;
+            // Update Profile path
+            Globals.SelectedProfilePath = Globals.ProfilesHex[comboBoxProfiles.SelectedIndex];
+            Globals.SelectedProfile = Globals.SelectedProfilePath.Split(new string[] { "\\" }, StringSplitOptions.None).Last();
+            Globals.SelectedProfileName = Utilities.TextUtilities.FromHexToString(Globals.SelectedProfile);
 
-            if (drv["ProfileType"].ToString() == "steam")
-            {
-                buttonMainLoadSave.Enabled = false;
-                buttonMainLoadSave.Text = "Disable Steam Cloud";
-
-                buttonMainLoadSave.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            }
-            else
-            {
-                buttonMainLoadSave.Enabled = true;
-                buttonMainLoadSave.Text = "Load";
-
-                buttonMainLoadSave.Font = new Font("Microsoft Sans Serif", 16F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            }                
+            CheckSaveControls();
         }
 
         private void comboBoxSaves_DropDown(object sender, EventArgs e)
         {
-            string sv = comboBoxSaves.SelectedValue.ToString();
+            comboBoxSaves.SelectedIndexChanged -= new EventHandler(comboBoxSaves_SelectedIndexChanged);
 
-            FillProfileSaves();
+            string sv = comboBoxSaves.SelectedValue.ToString(); //save selected value
 
-            int index = FindByValue(comboBoxSaves, sv);
+            FillProfileSaves(); // refresh list in case entries was deleted\added
+
+            int index = FindByValue(comboBoxSaves, sv); // try find previous value
 
             if (index > -1)
-                comboBoxSaves.SelectedValue = sv;
+            {
+                comboBoxSaves.SelectedValue = sv; // if exists - set as selected
+                comboBoxSaves.SelectedIndexChanged += new EventHandler(comboBoxSaves_SelectedIndexChanged);
+            }
             else
-                comboBoxSaves.SelectedIndex = 0;
+            {
+                comboBoxSaves.SelectedIndexChanged += new EventHandler(comboBoxSaves_SelectedIndexChanged);
+                comboBoxSaves.SelectedIndex = 0; // if not - select first in the list
+            }
         }
         //end Profile and Saves groupbox
         //end Main part controls

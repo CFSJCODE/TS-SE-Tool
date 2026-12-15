@@ -22,6 +22,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using System.Threading;
 
 namespace TS_SE_Tool
 {
@@ -218,8 +219,9 @@ namespace TS_SE_Tool
 
         internal Image freightMarketGetCompanyIcon(string _companyName, Brush _brush)
         {
-            if (File.Exists(@"img\" + GameType + @"\companies\" + _companyName + ".dds"))
-                return ExtImgLoader(new string[] { @"img\" + GameType + @"\companies\" + _companyName + ".dds" }, 100, 32, 0, 0)[0];
+            string filepath = @"img\" + GameType + @"\companies\" + _companyName + ".dds";
+            if (File.Exists(filepath))
+                return Utilities.Graphics_TSSET.ddsImgLoader(filepath, 100, 32).images[0];
             else
             {
                 string currentDirName = Directory.GetCurrentDirectory() + @"\img\" + GameType + @"\companies";
@@ -227,7 +229,7 @@ namespace TS_SE_Tool
                 string[] files = Directory.GetFiles(currentDirName, searchpattern);
 
                 if (files.Length > 0)
-                    return ExtImgLoader(new string[] { files[0] }, 100, 32, 0, 0)[0];
+                    return Utilities.Graphics_TSSET.ddsImgLoader(files[0], 100, 32).images[0];
                 else                
                     return freightMarketDrawCompanyIconAsText(_companyName, 100, 32, _brush, 12);                
             }
@@ -263,7 +265,7 @@ namespace TS_SE_Tool
         internal void freightMarketJobListDrawCityName(DrawItemEventArgs e, string _cityName, RectangleF _layout_rect, StringFormat _format, Brush _brush, bool _left)
         {
             string textToWrite = "", 
-                   countryName = CitiesList.Find(xc => xc.CityName == _cityName).Country;
+                   countryName = CitiesList.Find(xc => xc.CityName == _cityName)?.Country ?? "";
 
             int cityNameWidth = 0, countryNameWidth = 0;
 
@@ -273,10 +275,14 @@ namespace TS_SE_Tool
             //Country name translated
             if (countryName != "")
             {
+                textToWrite = "(";
+
                 if (CountriesDataList.ContainsKey(countryName))                
-                    textToWrite = "(" + CountriesDataList[countryName].ShortName + ")";                
+                    textToWrite += CountriesDataList[countryName].ShortName;                
                 else                
-                    textToWrite = "(" + countryName.First() + ")";
+                    textToWrite += countryName.First();
+
+                textToWrite += ")";
 
                 countryNameWidth = Convert.ToInt32(e.Graphics.MeasureString(textToWrite, BoldFont).Width);
 
@@ -559,11 +565,16 @@ namespace TS_SE_Tool
             if (comboBoxFreightMarketSourceCity.SelectedValue == null)
                 return;
 
-            string _sourceCityName = comboBoxFreightMarketSourceCity.SelectedValue.ToString();
+            string _sourceCityName = CBValue(comboBoxFreightMarketSourceCity);
 
             comboBoxFreightMarketSourceCompany.SelectedIndex = -1;
 
-            List<Company> sourceCompaniesList = CitiesList.Find(x => x.CityName == _sourceCityName).ReturnCompanies().FindAll(x => !x.Excluded);
+            City sourceCity = CitiesList.Find(x => x.CityName == _sourceCityName);
+
+            if (sourceCity == null)
+                return;
+
+            List<Company> sourceCompaniesList = sourceCity.ReturnCompanies().FindAll(x => !x.Excluded);
 
             DataTable combDT = new DataTable();
             DataColumn dc = new DataColumn("Company", typeof(string));
@@ -608,7 +619,7 @@ namespace TS_SE_Tool
 
                 triggerDestinationCompaniesUpdate();
 
-                if (comboBoxFreightMarketCompanies.SelectedValue.ToString() != "+all")
+                if (CBValue(comboBoxFreightMarketCompanies) != "+all")
                 {
                     comboBoxFreightMarketDestinationCompany.SelectedValue = comboBoxFreightMarketCompanies.SelectedValue;
                 }
@@ -636,7 +647,7 @@ namespace TS_SE_Tool
         private void triggerDestinationCitiesUpdate()
         {
             if (comboBoxFreightMarketCountries.SelectedIndex != -1 && comboBoxFreightMarketCompanies.SelectedIndex != -1)
-                SetupDestinationCities(!(comboBoxFreightMarketCountries.SelectedValue.ToString() == "+all"), !(comboBoxFreightMarketCompanies.SelectedValue.ToString() == "+all"));
+                SetupDestinationCities(!(CBValue(comboBoxFreightMarketCountries) == "+all"), !(CBValue(comboBoxFreightMarketCompanies) == "+all"));
         }
 
         private void SetupDestinationCities(bool _country_selected, bool _company_selected)
@@ -653,12 +664,12 @@ namespace TS_SE_Tool
 
             if (_country_selected)// && !checkBoxFreightMarketFilterDestination.Checked)
             {
-                if (comboBoxFreightMarketCountries.SelectedValue.ToString() == "+unsorted")
+                if (CBValue(comboBoxFreightMarketCountries) == "+unsorted")
                 {
                     cities = cities.FindAll(x => x.Country == "");
                 }
                 else
-                    cities = cities.FindAll(x => x.Country == comboBoxFreightMarketCountries.SelectedValue.ToString());
+                    cities = cities.FindAll(x => x.Country == CBValue(comboBoxFreightMarketCountries));
             }
 
             if (cities.Count > 0)
@@ -676,7 +687,7 @@ namespace TS_SE_Tool
                     else
                     if (_company_selected && checkBoxFreightMarketFilterDestination.Checked)
                     {
-                        companyList = companyList.FindAll(x => (x.CompanyName == comboBoxFreightMarketCompanies.SelectedValue.ToString()) && !x.Excluded);
+                        companyList = companyList.FindAll(x => (x.CompanyName == CBValue(comboBoxFreightMarketCompanies)) && !x.Excluded);
                     }
                     else
                     if (!(_company_selected || !checkBoxFreightMarketFilterDestination.Checked))
@@ -686,7 +697,7 @@ namespace TS_SE_Tool
                     else
                     if (_company_selected && !checkBoxFreightMarketFilterDestination.Checked)
                     {
-                        companyList = companyList.FindAll(x => x.CompanyName == comboBoxFreightMarketCompanies.SelectedValue.ToString());
+                        companyList = companyList.FindAll(x => x.CompanyName == CBValue(comboBoxFreightMarketCompanies));
                     }
 
                     if (companyList.Count > 0)
@@ -713,7 +724,7 @@ namespace TS_SE_Tool
 
             string prevValue = null;
             if (comboBoxFreightMarketDestinationCity.SelectedIndex > -1)
-                prevValue = comboBoxFreightMarketDestinationCity.SelectedValue.ToString();
+                prevValue = CBValue(comboBoxFreightMarketDestinationCity);
             comboBoxFreightMarketDestinationCity.DataSource = combDT;
 
             comboBoxFreightMarketDestinationCity.SelectedIndexChanged += comboBoxDestinationCity_SelectedIndexChanged;
@@ -742,17 +753,22 @@ namespace TS_SE_Tool
         //Destination companies
         private void triggerDestinationCompaniesUpdate()
         {
-            SetupDestinationCompanies(!(comboBoxFreightMarketCompanies.SelectedValue.ToString() == "+all"));
+            SetupDestinationCompanies(!(CBValue(comboBoxFreightMarketCompanies) == "+all"));
         }
 
         private void SetupDestinationCompanies(bool _company_selected)
         {
-            List<Company> CityCompanies = CitiesList.Find(x => x.CityName == comboBoxFreightMarketDestinationCity.SelectedValue.ToString()).ReturnCompanies();
+            City destinationCity = CitiesList.Find(x => x.CityName == CBValue(comboBoxFreightMarketDestinationCity));
+
+            if (destinationCity == null)
+                return;
+
+            List<Company> CityCompanies = destinationCity.ReturnCompanies();
             List<Company> RealCompanies = CityCompanies.FindAll(x => !x.Excluded);
 
             if (_company_selected && checkBoxFreightMarketFilterDestination.Checked)
             {
-                RealCompanies = RealCompanies.FindAll(x => (x.CompanyName == comboBoxFreightMarketCompanies.SelectedValue.ToString()));
+                RealCompanies = RealCompanies.FindAll(x => (x.CompanyName == CBValue(comboBoxFreightMarketCompanies)));
             }
 
             DataTable combDT = new DataTable();
@@ -793,30 +809,25 @@ namespace TS_SE_Tool
             dc = new DataColumn("CargoName", typeof(string));
             combDT.Columns.Add(dc);
 
-            foreach (Cargo tempitem in CargoesList)
+            foreach (Cargo Item in CargoesList)
             {
-                if (CargoLngDict.TryGetValue(tempitem.CargoName, out string value))
-                {
-                    if (value != null && value != "")
-                    {
-                        string str = tempitem.CargoName;
+                string strName = Item.CargoName;
+                string сapName = CultureInfo.InvariantCulture.TextInfo.ToTitleCase(strName.Replace('_', ' '));
 
-                        combDT.Rows.Add(str, value);
+                if (CargoLngDict.TryGetValue(Item.CargoName, out string trName))
+                {
+                    if (trName != null && trName != "")
+                    {
+                        combDT.Rows.Add(strName, trName);
                     }
                     else
                     {
-                        string str = tempitem.CargoName;
-                        string CapName = CultureInfo.InvariantCulture.TextInfo.ToTitleCase(str);
-
-                        combDT.Rows.Add(str, CapName);
+                        combDT.Rows.Add(strName, сapName + " -nt");
                     }
                 }
                 else
                 {
-                    string str = tempitem.CargoName;
-                    string CapName = CultureInfo.InvariantCulture.TextInfo.ToTitleCase(str);
-
-                    combDT.Rows.Add(str, CapName);
+                    combDT.Rows.Add(strName, сapName + " -new");
                 }
             }
 
@@ -837,8 +848,7 @@ namespace TS_SE_Tool
             if (e.Index < 0)
                 return;
 
-            //if ((e.State & DrawItemState.ComboBoxEdit) == DrawItemState.ComboBoxEdit)
-            //    return;
+            CultureInfo ci = Thread.CurrentThread.CurrentUICulture;
 
             ComboBox lst = sender as ComboBox;
 
@@ -862,7 +872,7 @@ namespace TS_SE_Tool
                 CargoDN = lst.GetItemText(lst.Items[e.Index]);
 
             if (CargoName.EndsWith("_c"))
-                CargoDN += " (Cont)";
+                CargoDN += " " + ResourceManagerMain.GetPlainString("CargoContainer", ci); ;
 
             string txt = CargoDN;
 
@@ -1089,21 +1099,22 @@ namespace TS_SE_Tool
             dc = new DataColumn("UnitsCount", typeof(int));
             combDT.Columns.Add(dc);
 
-            Cargo TempCargo = CargoesList.Find(x => x.CargoName == comboBoxFreightMarketCargoList.SelectedValue.ToString().Split(new char[] { ',' })[0]);
+            Cargo TempCargo = CargoesList.Find(x => x.CargoName == CBValue(comboBoxFreightMarketCargoList).Split(new char[] { ',' })[0]);
 
             foreach (TrailerDefinition tempitem in TempCargo.TrailerDefList)
             {
-                string value = null;
+                string translatedCargoName = null;
 
-                CargoLngDict.TryGetValue(tempitem.DefName, out value);
+                CargoLngDict.TryGetValue(tempitem.DefName, out translatedCargoName);
+                string CapName = "";
 
-                if (value != null && value != "")
+                if (translatedCargoName != null && translatedCargoName != "")
                 {
-                    combDT.Rows.Add(tempitem.DefName, value + " (" + tempitem.UnitsCount + "u)", tempitem.CargoType, tempitem.UnitsCount);
-                }
+                    CapName = translatedCargoName;
+                }   
                 else
                 {
-                    string CapName = CultureInfo.InvariantCulture.TextInfo.ToTitleCase(tempitem.DefName);
+                    CapName = CultureInfo.InvariantCulture.TextInfo.ToTitleCase(tempitem.DefName);
                     string[] CapNameArray = CapName.Split(new char[] { '.' });
 
                     CapName = "";
@@ -1111,9 +1122,11 @@ namespace TS_SE_Tool
                     {
                         CapName += CapNameArray[i] + " ";
                     }
+                }
 
-
-                    combDT.Rows.Add(tempitem.DefName, CapName + "(" + tempitem.UnitsCount + "u)", tempitem.CargoType, tempitem.UnitsCount);
+                foreach (CargoLoadVariants cargoVar in tempitem.CargoLoadVariants)
+                {
+                    combDT.Rows.Add(tempitem.DefName, CapName + "(" + cargoVar.UnitsCount + "u)", tempitem.CargoType, cargoVar.UnitsCount);
                 }
             }
 
@@ -1282,7 +1295,7 @@ namespace TS_SE_Tool
             dc = new DataColumn("VariantName", typeof(string));
             combDT.Columns.Add(dc);
 
-            List<string> TrailerVariants = TrailerDefinitionVariants[comboBoxFreightMarketTrailerDef.SelectedValue.ToString()];
+            List<string> TrailerVariants = TrailerDefinitionVariants[CBValue(comboBoxFreightMarketTrailerDef)];
 
             foreach (string tempitem in TrailerVariants)
             {
@@ -1426,8 +1439,8 @@ namespace TS_SE_Tool
             AddedJobsDictionary.Clear();
 
             listBoxFreightMarketAddedJobs.Items.Clear();
-            labelFreightMarketDistanceNumbers.Text = " - ";// + ProgSettingsV.DistanceMes;
-            buttonFreightMarketClearJobList.Enabled = false;
+
+            RefreshFreightMarketDistance();
         }
 
         private void checkBoxRandomDest_CheckedChanged(object sender, EventArgs e)
@@ -1453,14 +1466,14 @@ namespace TS_SE_Tool
 
                 #region SetupVariables
                 //Getting data from form controls
-                string SourceCity = comboBoxFreightMarketSourceCity.SelectedValue.ToString();
-                string SourceCompany = comboBoxFreightMarketSourceCompany.SelectedValue.ToString();
-                string DestinationCity = comboBoxFreightMarketDestinationCity.SelectedValue.ToString();
-                string DestinationCompany = comboBoxFreightMarketDestinationCompany.SelectedValue.ToString();
-                string Cargo = comboBoxFreightMarketCargoList.SelectedValue.ToString().Split(new char[] { ',' })[0];
-                string Urgency = comboBoxFreightMarketUrgency.SelectedValue.ToString();
-                string TrailerDefinition = comboBoxFreightMarketTrailerDef.SelectedValue.ToString();
-                string TrailerVariant = comboBoxFreightMarketTrailerVariant.SelectedValue.ToString();
+                string SourceCity = CBValue(comboBoxFreightMarketSourceCity);
+                string SourceCompany = CBValue(comboBoxFreightMarketSourceCompany);
+                string DestinationCity = CBValue(comboBoxFreightMarketDestinationCity);
+                string DestinationCompany = CBValue(comboBoxFreightMarketDestinationCompany);
+                string Cargo = CBValue(comboBoxFreightMarketCargoList).Split(new char[] { ',' })[0];
+                string Urgency = CBValue(comboBoxFreightMarketUrgency);
+                string TrailerDefinition = CBValue(comboBoxFreightMarketTrailerDef);
+                string TrailerVariant = CBValue(comboBoxFreightMarketTrailerVariant);
 
                 string SourceCityName = comboBoxFreightMarketSourceCity.Text;
                 string SourceCompanyName = comboBoxFreightMarketSourceCompany.Text;
@@ -1494,10 +1507,13 @@ namespace TS_SE_Tool
 
                 //True Distance
                 int TrueDistance = (int)(int.Parse(distance) * ProgSettingsV.TimeMultiplier);
+                bool _realDistance = true;
 
                 if (distance == "11111")
                 {
                     TrueDistance = (int)(5 * ProgSettingsV.TimeMultiplier);
+                    _realDistance = false;
+
                     unCertainRouteLength = "*";
                 }
                 //Time untill job expires
@@ -1506,7 +1522,7 @@ namespace TS_SE_Tool
 
                 //Creating Job data
                 JobAdded tempJobData = new JobAdded(SourceCity, SourceCompany, DestinationCity, DestinationCompany, Cargo, int.Parse(Urgency), CargoType,
-                    UnitsCount, TrueDistance, int.Parse(FerryTime), int.Parse(FerryPrice), ExpirationTime, TruckName, TrailerVariant, TrailerDefinition);
+                    UnitsCount, TrueDistance, int.Parse(FerryTime), int.Parse(FerryPrice), ExpirationTime, TruckName, TrailerVariant, TrailerDefinition, _realDistance);
 
                 //Settign start point for loopback route
                 if (JobsAmountAdded == 0)
@@ -1595,7 +1611,9 @@ namespace TS_SE_Tool
 
                     if (e.Y < rect.Bottom)
                     {
-                        contextMenuStripFreightMarketJobList.Show(listBoxFreightMarketAddedJobs, e.Location);
+                        contextMenuStripMainStateChange("FreightMarketCargoList");
+
+                        contextMenuStripMain.Show(listBoxFreightMarketAddedJobs, e.Location);
                         int index = listBoxFreightMarketAddedJobs.IndexFromPoint(e.Location);
                         listBoxFreightMarketAddedJobs.SelectedIndex = index;
                     }
@@ -1685,6 +1703,9 @@ namespace TS_SE_Tool
                 foreach (JobAdded tmpItem in listBoxFreightMarketAddedJobs.Items)
                 {
                     JobsTotalDistance += tmpItem.Distance;
+
+                    if (!tmpItem.realDistance)
+                        unCertainRouteLength = "*";
                 }
 
                 labelFreightMarketDistanceNumbers.Text = Math.Floor(JobsTotalDistance * DistanceMultiplier).ToString() + unCertainRouteLength + " " + ProgSettingsV.DistanceMes;
