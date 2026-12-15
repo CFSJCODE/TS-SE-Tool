@@ -265,7 +265,7 @@ namespace TS_SE_Tool
         internal void freightMarketJobListDrawCityName(DrawItemEventArgs e, string _cityName, RectangleF _layout_rect, StringFormat _format, Brush _brush, bool _left)
         {
             string textToWrite = "", 
-                   countryName = CitiesList.Find(xc => xc.CityName == _cityName).Country;
+                   countryName = CitiesList.Find(xc => xc.CityName == _cityName)?.Country ?? "";
 
             int cityNameWidth = 0, countryNameWidth = 0;
 
@@ -565,11 +565,16 @@ namespace TS_SE_Tool
             if (comboBoxFreightMarketSourceCity.SelectedValue == null)
                 return;
 
-            string _sourceCityName = comboBoxFreightMarketSourceCity.SelectedValue.ToString();
+            string _sourceCityName = CBValue(comboBoxFreightMarketSourceCity);
 
             comboBoxFreightMarketSourceCompany.SelectedIndex = -1;
 
-            List<Company> sourceCompaniesList = CitiesList.Find(x => x.CityName == _sourceCityName).ReturnCompanies().FindAll(x => !x.Excluded);
+            City sourceCity = CitiesList.Find(x => x.CityName == _sourceCityName);
+
+            if (sourceCity == null)
+                return;
+
+            List<Company> sourceCompaniesList = sourceCity.ReturnCompanies().FindAll(x => !x.Excluded);
 
             DataTable combDT = new DataTable();
             DataColumn dc = new DataColumn("Company", typeof(string));
@@ -614,7 +619,7 @@ namespace TS_SE_Tool
 
                 triggerDestinationCompaniesUpdate();
 
-                if (comboBoxFreightMarketCompanies.SelectedValue.ToString() != "+all")
+                if (CBValue(comboBoxFreightMarketCompanies) != "+all")
                 {
                     comboBoxFreightMarketDestinationCompany.SelectedValue = comboBoxFreightMarketCompanies.SelectedValue;
                 }
@@ -642,7 +647,7 @@ namespace TS_SE_Tool
         private void triggerDestinationCitiesUpdate()
         {
             if (comboBoxFreightMarketCountries.SelectedIndex != -1 && comboBoxFreightMarketCompanies.SelectedIndex != -1)
-                SetupDestinationCities(!(comboBoxFreightMarketCountries.SelectedValue.ToString() == "+all"), !(comboBoxFreightMarketCompanies.SelectedValue.ToString() == "+all"));
+                SetupDestinationCities(!(CBValue(comboBoxFreightMarketCountries) == "+all"), !(CBValue(comboBoxFreightMarketCompanies) == "+all"));
         }
 
         private void SetupDestinationCities(bool _country_selected, bool _company_selected)
@@ -659,12 +664,12 @@ namespace TS_SE_Tool
 
             if (_country_selected)// && !checkBoxFreightMarketFilterDestination.Checked)
             {
-                if (comboBoxFreightMarketCountries.SelectedValue.ToString() == "+unsorted")
+                if (CBValue(comboBoxFreightMarketCountries) == "+unsorted")
                 {
                     cities = cities.FindAll(x => x.Country == "");
                 }
                 else
-                    cities = cities.FindAll(x => x.Country == comboBoxFreightMarketCountries.SelectedValue.ToString());
+                    cities = cities.FindAll(x => x.Country == CBValue(comboBoxFreightMarketCountries));
             }
 
             if (cities.Count > 0)
@@ -682,7 +687,7 @@ namespace TS_SE_Tool
                     else
                     if (_company_selected && checkBoxFreightMarketFilterDestination.Checked)
                     {
-                        companyList = companyList.FindAll(x => (x.CompanyName == comboBoxFreightMarketCompanies.SelectedValue.ToString()) && !x.Excluded);
+                        companyList = companyList.FindAll(x => (x.CompanyName == CBValue(comboBoxFreightMarketCompanies)) && !x.Excluded);
                     }
                     else
                     if (!(_company_selected || !checkBoxFreightMarketFilterDestination.Checked))
@@ -692,7 +697,7 @@ namespace TS_SE_Tool
                     else
                     if (_company_selected && !checkBoxFreightMarketFilterDestination.Checked)
                     {
-                        companyList = companyList.FindAll(x => x.CompanyName == comboBoxFreightMarketCompanies.SelectedValue.ToString());
+                        companyList = companyList.FindAll(x => x.CompanyName == CBValue(comboBoxFreightMarketCompanies));
                     }
 
                     if (companyList.Count > 0)
@@ -719,7 +724,7 @@ namespace TS_SE_Tool
 
             string prevValue = null;
             if (comboBoxFreightMarketDestinationCity.SelectedIndex > -1)
-                prevValue = comboBoxFreightMarketDestinationCity.SelectedValue.ToString();
+                prevValue = CBValue(comboBoxFreightMarketDestinationCity);
             comboBoxFreightMarketDestinationCity.DataSource = combDT;
 
             comboBoxFreightMarketDestinationCity.SelectedIndexChanged += comboBoxDestinationCity_SelectedIndexChanged;
@@ -748,17 +753,22 @@ namespace TS_SE_Tool
         //Destination companies
         private void triggerDestinationCompaniesUpdate()
         {
-            SetupDestinationCompanies(!(comboBoxFreightMarketCompanies.SelectedValue.ToString() == "+all"));
+            SetupDestinationCompanies(!(CBValue(comboBoxFreightMarketCompanies) == "+all"));
         }
 
         private void SetupDestinationCompanies(bool _company_selected)
         {
-            List<Company> CityCompanies = CitiesList.Find(x => x.CityName == comboBoxFreightMarketDestinationCity.SelectedValue.ToString()).ReturnCompanies();
+            City destinationCity = CitiesList.Find(x => x.CityName == CBValue(comboBoxFreightMarketDestinationCity));
+
+            if (destinationCity == null)
+                return;
+
+            List<Company> CityCompanies = destinationCity.ReturnCompanies();
             List<Company> RealCompanies = CityCompanies.FindAll(x => !x.Excluded);
 
             if (_company_selected && checkBoxFreightMarketFilterDestination.Checked)
             {
-                RealCompanies = RealCompanies.FindAll(x => (x.CompanyName == comboBoxFreightMarketCompanies.SelectedValue.ToString()));
+                RealCompanies = RealCompanies.FindAll(x => (x.CompanyName == CBValue(comboBoxFreightMarketCompanies)));
             }
 
             DataTable combDT = new DataTable();
@@ -1089,7 +1099,7 @@ namespace TS_SE_Tool
             dc = new DataColumn("UnitsCount", typeof(int));
             combDT.Columns.Add(dc);
 
-            Cargo TempCargo = CargoesList.Find(x => x.CargoName == comboBoxFreightMarketCargoList.SelectedValue.ToString().Split(new char[] { ',' })[0]);
+            Cargo TempCargo = CargoesList.Find(x => x.CargoName == CBValue(comboBoxFreightMarketCargoList).Split(new char[] { ',' })[0]);
 
             foreach (TrailerDefinition tempitem in TempCargo.TrailerDefList)
             {
@@ -1285,7 +1295,7 @@ namespace TS_SE_Tool
             dc = new DataColumn("VariantName", typeof(string));
             combDT.Columns.Add(dc);
 
-            List<string> TrailerVariants = TrailerDefinitionVariants[comboBoxFreightMarketTrailerDef.SelectedValue.ToString()];
+            List<string> TrailerVariants = TrailerDefinitionVariants[CBValue(comboBoxFreightMarketTrailerDef)];
 
             foreach (string tempitem in TrailerVariants)
             {
@@ -1456,14 +1466,14 @@ namespace TS_SE_Tool
 
                 #region SetupVariables
                 //Getting data from form controls
-                string SourceCity = comboBoxFreightMarketSourceCity.SelectedValue.ToString();
-                string SourceCompany = comboBoxFreightMarketSourceCompany.SelectedValue.ToString();
-                string DestinationCity = comboBoxFreightMarketDestinationCity.SelectedValue.ToString();
-                string DestinationCompany = comboBoxFreightMarketDestinationCompany.SelectedValue.ToString();
-                string Cargo = comboBoxFreightMarketCargoList.SelectedValue.ToString().Split(new char[] { ',' })[0];
-                string Urgency = comboBoxFreightMarketUrgency.SelectedValue.ToString();
-                string TrailerDefinition = comboBoxFreightMarketTrailerDef.SelectedValue.ToString();
-                string TrailerVariant = comboBoxFreightMarketTrailerVariant.SelectedValue.ToString();
+                string SourceCity = CBValue(comboBoxFreightMarketSourceCity);
+                string SourceCompany = CBValue(comboBoxFreightMarketSourceCompany);
+                string DestinationCity = CBValue(comboBoxFreightMarketDestinationCity);
+                string DestinationCompany = CBValue(comboBoxFreightMarketDestinationCompany);
+                string Cargo = CBValue(comboBoxFreightMarketCargoList).Split(new char[] { ',' })[0];
+                string Urgency = CBValue(comboBoxFreightMarketUrgency);
+                string TrailerDefinition = CBValue(comboBoxFreightMarketTrailerDef);
+                string TrailerVariant = CBValue(comboBoxFreightMarketTrailerVariant);
 
                 string SourceCityName = comboBoxFreightMarketSourceCity.Text;
                 string SourceCompanyName = comboBoxFreightMarketSourceCompany.Text;

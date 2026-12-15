@@ -83,15 +83,18 @@ namespace TS_SE_Tool
                 bool GameSFrootFolder = false, GameSFprofileFolder = false, GameSFsaveFolder = false;
 
                 //Determinate folder type
-                if (includedFolders.Contains("profiles"))
+                //Game home ("...\Euro Truck Simulator 2") or a "profiles" folder itself
+                //(its sub folders hold profile.sii) are both listed as profile roots.
+                if (includedFolders.Any(x => x.StartsWith("profiles", StringComparison.OrdinalIgnoreCase)) ||
+                    SubfoldersContain(SelectedfolderPath, "profile.sii"))
                 {
                     GameSFrootFolder = true;
                 }
-                if (includedFiles.Contains("profile.sii"))
+                else if (includedFiles.Contains("profile.sii"))
                 {
                     GameSFprofileFolder = true;
                 }
-                if (includedFiles.Contains("game.sii"))
+                else if (includedFiles.Contains("game.sii") || SubfoldersContain(SelectedfolderPath, "game.sii"))
                 {
                     GameSFsaveFolder = true;
                 }
@@ -100,11 +103,25 @@ namespace TS_SE_Tool
                 radioButtonProfileFolderType.Checked = GameSFprofileFolder;
                 radioButtonSaveFolderType.Checked = GameSFsaveFolder;
 
-                if (radioButtonRootFolderType.Checked || radioButtonProfileFolderType.Checked || radioButtonSaveFolderType.Checked)
-                {
-                    buttonAddCustomPath.Enabled = true;
-                    groupBoxFolderType.Enabled = true;
-                }
+                if (!GameSFrootFolder && !GameSFprofileFolder && !GameSFsaveFolder)
+                    radioButtonUnknownFolderType.Checked = true;
+
+                //The type can always be corrected by hand. Before, an undetected folder
+                //left every button disabled with no way forward (upstream #79, #98).
+                groupBoxFolderType.Enabled = true;
+                buttonAddCustomPath.Enabled = !radioButtonUnknownFolderType.Checked;
+            }
+        }
+
+        private static bool SubfoldersContain(string _folder, string _file)
+        {
+            try
+            {
+                return Directory.GetDirectories(_folder).Any(x => File.Exists(System.IO.Path.Combine(x, _file)));
+            }
+            catch
+            {
+                return false;
             }
         }
 
@@ -160,7 +177,7 @@ namespace TS_SE_Tool
         private void radioButtonFolderType_CheckedChanged(object sender, EventArgs e)
         {
             RadioButton a = sender as RadioButton;
-            if(a.Checked & a.Name != "radioButton4" & (radioButtonGameTypeETS2.Checked || radioButtonGameTypeATS.Checked))
+            if (a.Checked && a != radioButtonUnknownFolderType && SelectedfolderPath != null && (radioButtonGameTypeETS2.Checked || radioButtonGameTypeATS.Checked))
                 buttonAddCustomPath.Enabled = true;
             else
                 buttonAddCustomPath.Enabled = false;

@@ -80,7 +80,7 @@ namespace TS_SE_Tool
             if (MainForm != null && MainForm.InvokeRequired)        // we are in a different thread to the main window
                 MainForm.Invoke(new AddStatusMessageDelegate(ThreadSafeStatusMessage), new object[] { _status, _message, _option });     // call self from main thread
             else
-                OnNewStatusMessage(_status, _message, _option);
+                OnNewStatusMessage?.Invoke(_status, _message, _option);
         }
         
         public static DialogResult ShowMessageBox(FormMain _this, string _text, string _caption, MessageBoxButtons _buttons )
@@ -112,6 +112,19 @@ namespace TS_SE_Tool
 
     public partial class FormMain
     {
+        /// <summary>
+        /// Repairs wheels without changing how many wheels the vehicle has.
+        /// The wear arrays must keep one entry per wheel: emptying them made the
+        /// written save inconsistent and the game dropped the trailer's cargo (upstream #140).
+        /// </summary>
+        internal static List<Save.DataFormat.SCS_Float> ZeroedWear(List<Save.DataFormat.SCS_Float> _wear)
+        {
+            if (_wear == null)
+                return new List<Save.DataFormat.SCS_Float>();
+
+            return _wear.Select(x => (Save.DataFormat.SCS_Float)0f).ToList();
+        }
+
         void UpdateStatusBarMessage_OnNewStatusMessage(SMStatus _status)
         {
             UpdateStatusBarMessage_OnNewStatusMessage(_status, null, null);
@@ -178,10 +191,12 @@ namespace TS_SE_Tool
                 //load -> write -> reload cycle line for line (see OriginalBlockMerge).
                 //Attributes newer than this build are preserved rather than dropped, so the
                 //versions in between are structurally safe as well.
-                SupportedSavefileVersionETS2 = new int[] { 61, 97 }; //Supported save version
-                SupportedGameVersionETS2 = "1.43.x - 1.49.x"; //Last game version Tested on
+                //Raised to 105 (game 1.62.x, the format TruckCraft targets). ETS2 and ATS share
+                //savefile numbering. Newer versions still load after a confirmation.
+                SupportedSavefileVersionETS2 = new int[] { 61, 105 }; //Supported save version
+                SupportedGameVersionETS2 = "1.43.x - 1.62.x"; //Last game version Tested on
                 //SupportedSavefileVersionATS;
-                SupportedGameVersionATS = "1.43.x - 1.5x (savefile 97)"; //Last game version Tested on
+                SupportedGameVersionATS = "1.43.x - 1.62.x"; //Last game version Tested on
 
                 comboBoxRootFolders.FlatStyle =
                 comboBoxProfiles.FlatStyle =
@@ -1310,6 +1325,14 @@ namespace TS_SE_Tool
         }
         
         //Get translation line
+        //"prefix_Text" keys fall back to "Text"; plain text without a prefix is shown as is
+        private static string UntranslatedText(string _key)
+        {
+            string[] parts = _key.Split(new char[] { '_' }, 2);
+
+            return parts.Length > 1 ? parts[1] : _key;
+        }
+
         private string GetranslatedString(string _key)
         {
             if (_key == "")
@@ -1326,11 +1349,11 @@ namespace TS_SE_Tool
                 if (resultString != null)
                     return resultString;
                 else
-                    return _key.Split(new char[] { '_' }, 2)[1];
+                    return UntranslatedText(_key);
             }
             catch
             {
-                return _key.Split(new char[] { '_' }, 2)[1];
+                return UntranslatedText(_key);
             }
         }
 
@@ -1395,6 +1418,18 @@ namespace TS_SE_Tool
         //Language End
                 
         //Extra
+        //SelectedValue is null while a combobox is being refilled (language change,
+        //empty filter results); reading it then crashed the Freight market (upstream #118)
+        private static string CBValue(ComboBox _comboBox)
+        {
+            object value = _comboBox?.SelectedValue;
+
+            if (value == null || value is DataRowView)
+                return "";
+
+            return value.ToString();
+        }
+
         //Search index in CB by Value
         private int FindByValue (ComboBox _inputComboBox, string _value)
         {

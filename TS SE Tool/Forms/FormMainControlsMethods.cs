@@ -227,15 +227,16 @@ namespace TS_SE_Tool
             // Change Load button properties based on Profile type
             if (drv["ProfileType"].ToString() == "steam")
             {
-                buttonMainLoadSave.Enabled = false;
-                buttonMainLoadSave.Text = ResourceManagerMain.GetString(buttonMainLoadSave.Name + "SteamCloud"); // Disable Steam Cloud
+                //Steam Cloud profiles can be edited; sync may overwrite the edit, so the
+                //help text stays visible and loading asks for confirmation (upstream #136).
+                buttonMainLoadSave.Enabled = true;
+                buttonMainLoadSave.Text = ResourceManagerMain.GetString(buttonMainLoadSave.Name); // Load
 
-                buttonMainLoadSave.Font = new Font(loadButtonFont.FontFamily, 12f, FontStyle.Bold);
+                buttonMainLoadSave.Font = new Font(loadButtonFont.FontFamily, 18F, FontStyle.Bold);
 
                 labelHelpText.Visible = true;
-                SteamSelectedToggler = false;
-                SteamSelectedTimer.Start();
-                SteamSelectedTimer.Enabled = true;
+                SteamSelectedTimer.Stop();
+                SteamSelectedTimer.Enabled = false;
             }
             else
             {
@@ -442,6 +443,21 @@ namespace TS_SE_Tool
         internal static BackgroundWorker workerLoadSaveFile;
         private void LoadSaveFile_Click(object sender, EventArgs e)
         {
+            DataRowView rootRow = comboBoxRootFolders.SelectedItem as DataRowView;
+
+            if (rootRow != null && rootRow["ProfileType"].ToString() == "steam")
+            {
+                DialogResult steamDR = MessageBox.Show(
+                    "This profile is stored in Steam Cloud." + Environment.NewLine + Environment.NewLine +
+                    "Steam can replace an edited save with its cloud copy. Before saving changes, close the game and " +
+                    "turn off Steam Cloud for this profile in the game's profile settings (or move the profile to local)." + Environment.NewLine + Environment.NewLine +
+                    "Load this save anyway?",
+                    "Steam Cloud profile", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+                if (steamDR != DialogResult.Yes)
+                    return;
+            }
+
             //Initial State Setup 
             ToggleMainControlsAccess(false);
             ToggleControlsAccess(false);
@@ -535,96 +551,141 @@ namespace TS_SE_Tool
             }
         }
 
-        public void FillRootFoldersPaths()
+        //Returns (game home folder, list prefix, profile type) for every existing location.
+        private List<Tuple<string, string, string>> FindGameHomeFolders(out string _docError, out string _steamError)
         {
-            try
+            List<Tuple<string, string, string>> result = new List<Tuple<string, string, string>>();
+            HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            string gameFolder = dictionaryProfiles[GameType].TrimStart('\\');
+
+            void addHome(string _path, string _prefix, string _type)
             {
-                string MyDocumentsPath = "",
-                       RemoteUserdataDirectory = "",
-                       SteamError = "", MyDocError = "";
-
-                bool SteamFolderExist = false, MyDocFolderExist = true;
-
                 try
                 {
-                    //string SteamInstallPath = Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath", null).ToString();
-                    string SteamInstallPath = Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Valve\Steam", "InstallPath", null).ToString();
+                    if (string.IsNullOrEmpty(_path) || !Directory.Exists(_path))
+                        return;
 
-                    if (SteamInstallPath == null)
+                    string full = Path.GetFullPath(_path).TrimEnd('\\');
+
+                    if (seen.Add(full))
+                        result.Add(new Tuple<string, string, string>(full, _prefix, _type));
+                }
+                catch
+                { }
+            }
+
+            //Documents, including OneDrive redirection
+            List<string> documents = new List<string>
+            {
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Documents"),
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "OneDrive", "Documents")
+            };
+
+            foreach (string variable in new[] { "OneDrive", "OneDriveConsumer", "OneDriveCommercial" })
+            {
+                string oneDrive = Environment.GetEnvironmentVariable(variable);
+
+                if (!string.IsNullOrEmpty(oneDrive))
+                    documents.Add(Path.Combine(oneDrive, "Documents"));
+            }
+
+            foreach (string document in documents.Where(x => !string.IsNullOrEmpty(x)))
+            {
+                bool oneDriveDocuments = document.IndexOf("OneDrive", StringComparison.OrdinalIgnoreCase) >= 0;
+                addHome(Path.Combine(document, gameFolder), oneDriveDocuments ? "[L OneDrive]" : "[L]", "local");
+            }
+
+            int localCount = result.Count;
+            _docError = localCount == 0 ? "Folder in \"My documents\" for - " + GameType + " game does not exist." : "";
+
+            //Steam Cloud: every account of every Steam install
+            List<string> steamRoots = new List<string>();
+
+            void addSteamRoot(object _value)
+            {
+                string value = _value as string;
+
+                if (!string.IsNullOrEmpty(value))
+                    steamRoots.Add(value.Replace('/', '\\'));
+            }
+
+            try { addSteamRoot(Registry.GetValue(@"HKEY_CURRENT_USER\Software\Valve\Steam", "SteamPath", null)); } catch { }
+            try { addSteamRoot(Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Valve\Steam", "InstallPath", null)); } catch { }
+            try { addSteamRoot(Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath", null)); } catch { }
+
+            string programFilesX86 = Environment.GetEnvironmentVariable("ProgramFiles(x86)");
+
+            if (!string.IsNullOrEmpty(programFilesX86))
+                steamRoots.Add(Path.Combine(programFilesX86, "Steam"));
+
+            string gameID = GameType == "ETS2" ? "227300" : "270880";
+
+            List<string> steamHomes = new List<string>();
+
+            foreach (string steamRoot in steamRoots.Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    string userdata = Path.Combine(steamRoot, "userdata");
+
+                    if (!Directory.Exists(userdata))
+                        continue;
+
+                    foreach (string userDir in Directory.GetDirectories(userdata).OrderByDescending(f => new DirectoryInfo(f).LastWriteTime))
                     {
-                        //unknown steam path
-                        SteamError = "Can not detect Steam install folder.";
-                    }
-                    else
-                    {
-                        string SteamCloudPath = SteamInstallPath + @"\userdata";
-                        if (!Directory.Exists(SteamCloudPath))
-                        {
-                            //no userdata
-                            SteamError = "No userdata in Steam folder.";
-                        }
-                        else
-                        {
-                            string[] userdatadirectories = Directory.GetDirectories(SteamCloudPath);
+                        if (!Path.GetFileName(userDir).All(Char.IsDigit))
+                            continue;
 
-                            if (userdatadirectories.Length == 0)
-                            {
-                                //no steam user directories
-                                SteamError = "No user folders found in Steam folder.";
-                            }
-                            else
-                            {
-                                //DateTime lastHigh = DateTime.Now;
+                        string remote = Path.Combine(userDir, gameID, "remote");
 
-                                string[] CurrentUserDirs = Directory.GetDirectories(SteamCloudPath).OrderByDescending(f => new FileInfo(f).LastWriteTime).ToArray();
-                                string CurrentUserDir = "";
-
-                                foreach (string tmpDir in CurrentUserDirs)
-                                {
-                                    string tmp = Path.GetFileName(tmpDir);
-
-                                    if (tmp.All(Char.IsDigit))
-                                    {
-                                        CurrentUserDir = tmpDir;
-                                        break;
-                                    }
-                                }
-
-                                string GameID = "";
-                                if (GameType == "ETS2")
-                                    GameID = @"\227300"; //ETS2
-                                else
-                                    GameID = @"\270880"; //ATS
-
-                                if (!Directory.Exists(CurrentUserDir + GameID))
-                                {
-                                    SteamError = "Game folder for - " + GameType + "game in Steam folder does not exist.";
-                                }
-                                else
-                                {
-                                    RemoteUserdataDirectory = CurrentUserDir + GameID + @"\remote";
-                                    SteamFolderExist = true;
-                                }
-                            }
-                        }
+                        if (Directory.Exists(remote))
+                            steamHomes.Add(remote);
                     }
                 }
                 catch
                 { }
+            }
 
-                if (!SteamFolderExist)
+            foreach (string remote in steamHomes)
+            {
+                //with several Steam accounts show which one a folder belongs to
+                string accountID = Directory.GetParent(Directory.GetParent(remote).FullName).Name;
+                addHome(remote, steamHomes.Count > 1 ? "[S " + accountID + "]" : "[S]", "steam");
+            }
+
+            if (steamRoots.Count == 0)
+                _steamError = "Can not detect Steam install folder.";
+            else if (result.Count == localCount)
+                _steamError = "Game folder for - " + GameType + " game in Steam folder does not exist.";
+            else
+                _steamError = "";
+
+            return result;
+        }
+
+        public void FillRootFoldersPaths()
+        {
+            try
+            {
+                string SteamError = "", MyDocError = "";
+
+                //Every place the game can keep its home folder: Documents (also when it is
+                //redirected to OneDrive) and every Steam account's cloud folder in every
+                //Steam install. Before, only the most recently used Steam account was read,
+                //so profiles of other accounts were missing (upstream #74, #99, #101, #131, #135).
+                //Search locations follow TruckCraft's discovery (Apache-2.0, github.com/chrissts/TruckCraft).
+                List<Tuple<string, string, string>> gameHomes = FindGameHomeFolders(out MyDocError, out SteamError);
+
+                bool MyDocFolderExist = gameHomes.Any(x => x.Item3 == "local");
+                bool SteamFolderExist = gameHomes.Any(x => x.Item3 == "steam");
+
+                if (!SteamFolderExist && SteamError != "")
                     IO_Utilities.LogWriter(SteamError);
-                //
 
-                MyDocumentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) + dictionaryProfiles[GameType];
-
-                if (!Directory.Exists(MyDocumentsPath))
-                {
-                    MyDocError = "Folder in \"My documents\" for - " + GameType + " game does not exist.";
-                    MyDocFolderExist = false;
+                if (!MyDocFolderExist && MyDocError != "")
                     IO_Utilities.LogWriter(MyDocError);
-                }
-                //
 
                 //Setup combobox DataTable
                 DataTable combDT = new DataTable();
@@ -641,68 +702,38 @@ namespace TS_SE_Tool
                 List<string> tempList = new List<string>();
 
                 // Standart folders
-                if (MyDocFolderExist || SteamFolderExist)
+                foreach (Tuple<string, string, string> home in gameHomes)
+                {
+                    string homePath = home.Item1, prefix = home.Item2, type = home.Item3;
+
                     if (checkBoxProfilesAndSavesProfileBackups.Checked)
                     {
                         //If backups selected
-                        //My docs Profiles
-                        if (MyDocFolderExist)
-                            foreach (string folder in Directory.GetDirectories(MyDocumentsPath))
+                        foreach (string folder in Directory.GetDirectories(homePath))
+                        {
+                            if (Path.GetFileName(folder).StartsWith("profiles"))
                             {
-                                if (Path.GetFileName(folder).StartsWith("profiles")) //Documents
+                                if (Directory.GetDirectories(folder).Count() > 0)
                                 {
-                                    if (Directory.Exists(folder) && Directory.GetDirectories(folder).Count() > 0)
-                                    {
-                                        combDT.Rows.Add(folder, "[L] " + Path.GetFileName(folder), "local");
-                                        tempList.Add(folder);
-                                    }
+                                    combDT.Rows.Add(folder, prefix + " " + Path.GetFileName(folder), type);
+                                    tempList.Add(folder);
                                 }
                             }
-
-                        //Steam Profiles
-                        if (SteamFolderExist)
-                            foreach (string folder in Directory.GetDirectories(RemoteUserdataDirectory))
-                            {
-                                if (Path.GetFileName(folder).StartsWith("profiles")) //Steam
-                                {
-                                    if (Directory.Exists(folder) && Directory.GetDirectories(folder).Count() > 0)
-                                    {
-                                        combDT.Rows.Add(folder, "[S] " + Path.GetFileName(folder), "steam");
-                                        tempList.Add(folder);
-                                    }
-                                }
-                            }
+                        }
                     }
                     else
                     {
                         //Without backups
-                        string folder = "";
+                        string folder = Path.Combine(homePath, "profiles");
 
-                        //My docs Profiles
-                        if (MyDocFolderExist)
+                        if (Directory.Exists(folder) && Directory.GetDirectories(folder).Count() > 0)
                         {
-                            folder = MyDocumentsPath + @"\profiles";
-
-                            if (Directory.Exists(folder) && Directory.GetDirectories(folder).Count() > 0)
-                            {
-                                combDT.Rows.Add(folder, "[L] profiles", "local");
-                                tempList.Add(folder);
-                            }
-                        }
-
-                        //Steam Profiles
-                        if (SteamFolderExist)
-                        {
-                            folder = RemoteUserdataDirectory + @"\profiles";
-
-                            if (Directory.Exists(folder) && Directory.GetDirectories(folder).Count() > 0)
-                            {
-                                combDT.Rows.Add(folder, "[S] profiles", "steam");
-                                tempList.Add(folder);
-                            }
+                            combDT.Rows.Add(folder, prefix + " profiles", type);
+                            tempList.Add(folder);
                         }
                     }
-                
+                }
+
                 // Custom folders
                 int cpIndex = 0;
                 if (ProgSettingsV.CustomPaths.Keys.Contains(GameType))
@@ -751,9 +782,14 @@ namespace TS_SE_Tool
                     comboBoxProfiles.Enabled = false;
                     comboBoxSaves.Enabled = false;
 
-                    MessageBox.Show("Standart Save folders does not exist for this game - " + GameType + "." + Environment.NewLine + 
-                                    MyDocError + Environment.NewLine + SteamError + Environment.NewLine +
-                                    "Check game installation, Start game and Refresh profiles list or Add Custom paths.");
+                    //A modal box here opened while the splash screen was still in front, so it
+                    //could end up hidden and the tool looked frozen / only ran in the background
+                    //(upstream #74, #99, #110, #135, #139). Report it in the status bar instead.
+                    IO_Utilities.LogWriter("Standart Save folders does not exist for this game - " + GameType + "." + Environment.NewLine +
+                                    MyDocError + Environment.NewLine + SteamError);
+
+                    UpdateStatusBarMessage.ShowStatusMessage(SMStatus.Error, "message_No " + GameType +
+                        " profiles found. Start the game once, then Refresh, or add a Custom path.");
                 }
             }
             catch
